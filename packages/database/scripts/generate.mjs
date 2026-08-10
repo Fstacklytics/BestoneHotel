@@ -27,12 +27,12 @@ const generator = config.generators[0] || {
   output: null,
   config: {},
   binaryTargets: [],
-  previewFeatures: []
+  previewFeatures: [],
 };
 
 generator.output = {
   value: outputDir,
-  fromEnvVar: null
+  fromEnvVar: null,
 };
 
 // Create dummy engine file if not exists
@@ -43,9 +43,12 @@ if (!existsSync(dummyEngine)) {
 
 // Find client generator-build index.js
 let clientGenPath;
+let clientVersion = '6.4.1'; // fallback if the package.json cannot be resolved
 try {
   const resolved = import.meta.resolve('@prisma/client/package.json');
-  clientGenPath = join(dirname(fileURLToPath(resolved)), 'generator-build/index.js');
+  const clientPkgPath = fileURLToPath(resolved);
+  clientVersion = JSON.parse(readFileSync(clientPkgPath, 'utf8')).version;
+  clientGenPath = join(dirname(clientPkgPath), 'generator-build/index.js');
 } catch {
   clientGenPath = resolve(repoRoot, 'node_modules/@prisma/client/generator-build/index.js');
 }
@@ -57,7 +60,13 @@ if (!existsSync(clientGenPath)) {
     const entries = readdirSync(pnpmDir);
     const clientEntry = entries.find((e) => e.startsWith('@prisma+client@'));
     if (clientEntry) {
-      clientGenPath = join(pnpmDir, clientEntry, 'node_modules/@prisma/client/generator-build/index.js');
+      const clientPkgPath = join(pnpmDir, clientEntry, 'node_modules/@prisma/client/package.json');
+      clientVersion = JSON.parse(readFileSync(clientPkgPath, 'utf8')).version;
+      clientGenPath = join(
+        pnpmDir,
+        clientEntry,
+        'node_modules/@prisma/client/generator-build/index.js',
+      );
     }
   }
 }
@@ -67,7 +76,7 @@ console.log(`Generating Prisma client with generator at: ${clientGenPath}...`);
 await new Promise((resolvePromise, rejectPromise) => {
   const proc = spawn(process.execPath, [clientGenPath], {
     stdio: ['pipe', 'pipe', 'pipe'],
-    cwd: pkgRoot
+    cwd: pkgRoot,
   });
 
   let responded = false;
@@ -107,12 +116,12 @@ await new Promise((resolvePromise, rejectPromise) => {
       datasources: config.datasources,
       binaryPaths: {
         libqueryEngine: {
-          'debian-openssl-3.0.x': dummyEngine
-        }
+          'debian-openssl-3.0.x': dummyEngine,
+        },
       },
-      version: '6.4.1',
-      postinstall: false
-    }
+      version: clientVersion,
+      postinstall: false,
+    },
   };
 
   proc.stdin.write(JSON.stringify(generateReq) + '\n');
@@ -122,7 +131,7 @@ await new Promise((resolvePromise, rejectPromise) => {
 // Copy generated client to all relevant .prisma/client directories
 const targetDirs = [
   resolve(repoRoot, 'node_modules/.prisma/client'),
-  resolve(pkgRoot, 'node_modules/.prisma/client')
+  resolve(pkgRoot, 'node_modules/.prisma/client'),
 ];
 
 const pnpmDir = resolve(repoRoot, 'node_modules/.pnpm');

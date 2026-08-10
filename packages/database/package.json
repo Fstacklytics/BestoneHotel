@@ -6,9 +6,9 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/generate.mjs && tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
-    "type-check": "tsc -p tsconfig.json --noEmit",
+    "type-check": "node scripts/generate.mjs && tsc -p tsconfig.json --noEmit",
     "test": "tsx --test test/database.test.ts",
     "db:generate": "node scripts/generate.mjs",
     "db:migrate": "node scripts/migrate.mjs",

@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "test": "turbo test",
     "prepare": "husky",
+    "postinstall": "node packages/database/scripts/generate.mjs",
     "secrets:generate": "node scripts/generate-security-secrets.mjs"
   },
   "lint-staged": {
