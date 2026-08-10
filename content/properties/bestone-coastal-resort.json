@@ -1,0 +1,18 @@
+{
+  "sanityId": "property-bestone-coastal-resort",
+  "slug": "bestone-coastal-resort",
+  "displayName": "Bestone Coastal Sanctuary",
+  "location": "Lamu Archipelago, Kenya",
+  "region": "Indian Ocean Coast",
+  "tagline": "Barefoot sophistication along pristine turquoise shores",
+  "description": "An intimate oceanfront retreat where Swahili architectural heritage meets understated modern luxury. Featuring ocean-facing villas, dhow sailing expeditions, and fresh coral reef gastronomy.",
+  "status": "active",
+  "timezone": "Africa/Nairobi",
+  "currency": "USD",
+  "heroImage": "/uploads/coastal-hero.jpg",
+  "amenities": [
+    { "label": "Private Dhow Cruises", "description": "Sunset sailing across archipelago channels" },
+    { "label": "Direct Beach Access", "description": "Secluded coral sand beaches and private cabanas" },
+    { "label": "Seafood Cellar & Grill", "description": "Daily catches prepared with coastal spices" }
+  ]
+}

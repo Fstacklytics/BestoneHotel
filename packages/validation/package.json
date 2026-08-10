@@ -9,9 +9,12 @@
     "build": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "type-check": "tsc -p tsconfig.json --noEmit",
-    "test": "echo validation package has no tests yet"
+    "test": "tsx --test test/validation.test.ts"
   },
   "dependencies": {
     "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
   }
 }

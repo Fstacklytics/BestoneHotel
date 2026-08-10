@@ -13,6 +13,9 @@
     "build": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "type-check": "tsc -p tsconfig.json --noEmit",
-    "test": "echo security package has no tests yet"
+    "test": "tsx --test test/security.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
   }
 }

@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@bestone/ui', '@bestone/types', '@bestone/security', '@bestone/validation'],
-  async headers() {
+  headers() {
     return [
       {
         source: '/:path*',

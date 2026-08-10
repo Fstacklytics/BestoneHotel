@@ -1,0 +1,104 @@
+backend:
+  name: github
+  repo: Fstacklytics/BestoneHotel
+  branch: main
+  base_url: https://api.github.com
+
+media_folder: "apps/web/public/uploads"
+public_folder: "/uploads"
+
+display_url: https://www.bestonehotel.com
+logo_url: /favicon.ico
+
+collections:
+  - name: "settings"
+    label: "Brand Settings"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: "brand"
+        label: "Global Brand Settings"
+        file: "content/settings/brand.json"
+        fields:
+          - { name: "brandName", label: "Brand Name", widget: "string", default: "Bestone Hotel" }
+          - { name: "tagline", label: "Tagline", widget: "string", default: "Timeless Sanctuary & Refined Hospitality" }
+          - { name: "defaultThemeMode", label: "Default Theme Mode", widget: "select", options: ["light", "dark", "editorialDark"], default: "light" }
+          - { name: "defaultReserveCtaLabel", label: "Reserve CTA Label", widget: "string", default: "Reserve a Stay" }
+          - { name: "ibeGlobalMode", label: "IBE Global Mode", widget: "select", options: ["disabled", "enabled"], default: "disabled" }
+          - { name: "contactEmail", label: "Contact Email", widget: "string", default: "reservations@bestonehotel.com" }
+          - { name: "contactPhone", label: "Contact Phone", widget: "string", default: "+1 800 555 0199" }
+
+  - name: "properties"
+    label: "Properties"
+    folder: "content/properties"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { name: "sanityId", label: "Property ID", widget: "string" }
+      - { name: "slug", label: "Slug", widget: "string" }
+      - { name: "displayName", label: "Display Name", widget: "string" }
+      - { name: "location", label: "Location", widget: "string" }
+      - { name: "region", label: "Region / Country", widget: "string" }
+      - { name: "tagline", label: "Tagline", widget: "string" }
+      - { name: "description", label: "Description", widget: "text" }
+      - { name: "status", label: "Status", widget: "select", options: ["active", "coming_soon", "archived"], default: "active" }
+      - { name: "timezone", label: "Timezone", widget: "string", default: "Africa/Nairobi" }
+      - { name: "currency", label: "Currency", widget: "string", default: "USD" }
+      - { name: "heroImage", label: "Hero Image", widget: "image" }
+      - name: "amenities"
+        label: "Amenities"
+        widget: "list"
+        fields:
+          - { name: "label", label: "Amenity Name", widget: "string" }
+          - { name: "description", label: "Amenity Description", widget: "string", required: false }
+
+  - name: "rooms"
+    label: "Rooms & Suites"
+    folder: "content/rooms"
+    create: true
+    slug: "{{propertySlug}}-{{slug}}"
+    format: "json"
+    fields:
+      - { name: "sanityId", label: "Room ID", widget: "string" }
+      - { name: "propertySlug", label: "Property Slug", widget: "string" }
+      - { name: "slug", label: "Slug", widget: "string" }
+      - { name: "title", label: "Room Title", widget: "string" }
+      - { name: "category", label: "Category", widget: "select", options: ["suite", "room", "villa", "penthouse"] }
+      - { name: "description", label: "Description", widget: "text" }
+      - { name: "maxGuests", label: "Max Guests", widget: "number", default: 2 }
+      - { name: "sizeSquareMeters", label: "Size (m²)", widget: "number", required: false }
+      - { name: "startingRateUsd", label: "Starting Rate (USD)", widget: "number", required: false }
+      - { name: "heroImage", label: "Hero Image", widget: "image" }
+      - name: "gallery"
+        label: "Photo Gallery"
+        widget: "list"
+        field: { name: "image", label: "Image", widget: "image" }
+
+  - name: "stories"
+    label: "Stories & Journal"
+    folder: "content/stories"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { name: "slug", label: "Slug", widget: "string" }
+      - { name: "title", label: "Story Title", widget: "string" }
+      - { name: "publishedAt", label: "Published Date", widget: "datetime" }
+      - { name: "author", label: "Author", widget: "string" }
+      - { name: "excerpt", label: "Excerpt", widget: "text" }
+      - { name: "heroImage", label: "Hero Image", widget: "image" }
+      - { name: "body", label: "Body Content (Markdown)", widget: "markdown" }
+
+  - name: "legal"
+    label: "Legal Pages"
+    folder: "content/legal"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { name: "slug", label: "Page Slug", widget: "string" }
+      - { name: "title", label: "Page Title", widget: "string" }
+      - { name: "lastUpdated", label: "Last Updated Date", widget: "date" }
+      - { name: "content", label: "Page Content (Markdown)", widget: "markdown" }
