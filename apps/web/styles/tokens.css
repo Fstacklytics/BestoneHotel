@@ -1,0 +1,42 @@
+:root {
+  --color-surface: 255 248 245;
+  --color-surface-elevated: 255 255 255;
+  --color-surface-subtle: 255 241 232;
+  --color-text-primary: 34 26 20;
+  --color-text-secondary: 81 68 58;
+  --color-accent: 205 127 50;
+  --color-accent-readable: 135 82 28;
+  --color-accent-soft: 255 220 193;
+  --color-accent-deep: 107 59 4;
+  --color-border-subtle: 214 195 182;
+  --color-border-accent: 173 102 25;
+  --color-success: 67 98 56;
+  --color-warning: 135 82 28;
+  --color-error: 186 26 26;
+  --font-display: Georgia;
+  --font-body: Georgia;
+  --font-accent: Arial;
+  --space-editorial-gutter: clamp(1.5rem, 5vw, 5rem);
+  --ease-luxury-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxury-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-luxury-shift: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-luxury-precise: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-luxury-slow-reveal: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+[data-theme='dark'] {
+  --color-surface: 25 18 12;
+  --color-surface-elevated: 49 40 34;
+  --color-surface-subtle: 34 26 20;
+  --color-text-primary: 239 224 213;
+  --color-text-secondary: 214 195 182;
+  --color-accent: 205 127 50;
+  --color-accent-readable: 255 183 121;
+  --color-accent-soft: 107 59 4;
+  --color-accent-deep: 255 220 193;
+  --color-border-subtle: 81 68 58;
+  --color-border-accent: 255 183 121;
+  --color-success: 195 203 151;
+  --color-warning: 255 183 121;
+  --color-error: 255 180 171;
+}

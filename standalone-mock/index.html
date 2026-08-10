@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestone Hotel — Standalone UI Mock</title>
+  <style>
+    :root {
+      --surface: #fff8f5;
+      --surface-elevated: #ffffff;
+      --surface-subtle: #fff1e8;
+      --text: #221a14;
+      --muted: #51443a;
+      --line: #d6c3b6;
+      --accent: #cd7f32;
+      --accent-readable: #87521c;
+      --accent-soft: #ffdcc1;
+      --dark: #19120c;
+      --dark-panel: #261e18;
+      --dark-text: #efe0d5;
+      --error: #ba1a1a;
+      --success: #435f38;
+      --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-shift: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --gutter: clamp(1.25rem, 4vw, 4rem);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--surface); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--surface);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.dark { background: var(--dark); color: var(--dark-text); }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    :focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 4px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 91%, transparent);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      height: 78px;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .brand {
+      font-size: 1.8rem;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .navlinks {
+      display: flex;
+      gap: 1.6rem;
+      align-items: center;
+    }
+    .navlinks a, .eyebrow, .micro, .footer-title, .admin-nav a {
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 700;
+    }
+    .navlinks a { color: var(--muted); transition: color 260ms var(--ease-shift); }
+    .navlinks a:hover { color: var(--accent-readable); }
+    .reserve-link, .btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--accent-readable);
+      padding: .78rem 1.15rem;
+      background: var(--accent-readable);
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 360ms var(--ease-shift), background 260ms var(--ease-shift), border-color 260ms var(--ease-shift);
+    }
+    .reserve-link:hover, .btn:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn.secondary { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn.secondary:hover { border-color: var(--accent-readable); background: transparent; }
+    .btn.ghost { background: transparent; color: var(--muted); border-color: transparent; }
+
+    main { min-height: 70vh; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 78px);
+      display: flex;
+      align-items: flex-end;
+      background:
+        radial-gradient(circle at 78% 12%, rgba(205,127,50,.26), transparent 32%),
+        linear-gradient(135deg, var(--surface), var(--surface-subtle));
+    }
+    .hero.dark-hero {
+      color: var(--dark-text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(205,127,50,.30), transparent 34%),
+        linear-gradient(135deg, #19120c, #372f28);
+    }
+    .hero-inner, .section, .grid-section, .footer-inner {
+      max-width: var(--max);
+      width: 100%;
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+    .hero-inner { padding-top: 7rem; padding-bottom: 7rem; }
+    .eyebrow { color: var(--accent-readable); margin: 0 0 1.2rem; }
+    .hero.dark-hero .eyebrow { color: #ffb779; }
+    h1, h2, h3 { font-weight: 400; margin: 0; letter-spacing: -0.035em; }
+    h1 { font-size: clamp(4rem, 9vw, 8.8rem); line-height: .9; max-width: 980px; }
+    h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: 1; }
+    h3 { font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.05; }
+    p { color: var(--muted); line-height: 1.72; font-size: 1.03rem; }
+    .lead { max-width: 680px; font-size: 1.18rem; margin-top: 1.8rem; }
+    .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.3rem; }
+
+    .section { padding-top: 6rem; padding-bottom: 6rem; }
+    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card {
+      background: color-mix(in srgb, var(--surface-elevated) 86%, transparent);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 80px rgba(34,26,20,.06);
+      overflow: hidden;
+    }
+    .card-body { padding: 1.5rem; }
+    .media {
+      min-height: 260px;
+      background:
+        radial-gradient(circle at 25% 15%, rgba(205,127,50,.32), transparent 28%),
+        linear-gradient(135deg, var(--surface-subtle), #d6c3b6);
+      transition: transform 700ms var(--ease-shift);
+    }
+    .card:hover .media { transform: scale(1.025); }
+    .status {
+      display: inline-flex;
+      border: 1px solid var(--accent-readable);
+      background: color-mix(in srgb, var(--accent-soft) 48%, transparent);
+      color: var(--accent-readable);
+      padding: .35rem .65rem;
+      font-family: Arial, sans-serif;
+      font-size: .62rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .status.neutral { border-color: var(--line); color: var(--muted); background: transparent; }
+    .status.error { border-color: var(--error); color: var(--error); background: transparent; }
+    .meta-row { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+    .text-link { color: var(--accent-readable); font-family: Arial, sans-serif; font-size: .72rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .fact { border: 1px solid var(--line); padding: 1.1rem; }
+    .fact p { margin: .35rem 0 0; color: var(--text); }
+
+    .form-card { max-width: 860px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); }
+    .steps { display: flex; gap: .65rem; color: var(--muted); margin-bottom: 1.8rem; }
+    .steps span.active { color: var(--accent-readable); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    label { display: block; font-family: Arial, sans-serif; font-size: .84rem; font-weight: 700; letter-spacing: .04em; margin-bottom: .45rem; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      min-height: 48px;
+      padding: .8rem .9rem;
+      color: var(--text);
+    }
+    textarea { min-height: 125px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    .notice { border: 1px solid var(--accent-readable); background: var(--surface-elevated); padding: 1.2rem; }
+    .success { border-color: var(--success); }
+
+    .admin-layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 78px); }
+    .admin-side { border-right: 1px solid var(--line); background: var(--surface-subtle); padding: 2rem; }
+    .admin-nav { display: grid; gap: .35rem; margin-top: 2rem; }
+    .admin-nav a { padding: .9rem 1rem; color: var(--muted); border: 1px solid transparent; }
+    .admin-nav a:hover { color: var(--accent-readable); border-color: var(--line); }
+    .admin-main { padding: clamp(1.5rem, 4vw, 3rem); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface-elevated); border: 1px solid var(--line); }
+    th, td { padding: 1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--surface-subtle); color: var(--muted); font-family: Arial, sans-serif; font-size: .68rem; text-transform: uppercase; letter-spacing: .16em; }
+
+    footer { margin-top: 5rem; border-top: 1px solid var(--line); background: var(--surface-subtle); }
+    .footer-inner { padding-top: 4rem; padding-bottom: 4rem; display: grid; grid-template-columns: 1.3fr 2fr; gap: 3rem; }
+    .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .footer-title { color: var(--accent-readable); }
+    .footer-cols a { display: block; color: var(--muted); margin: .75rem 0; }
+    .copyright { border-top: 1px solid var(--line); padding: 1.25rem var(--gutter); text-align: center; color: var(--muted); font-family: Arial, sans-serif; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+
+    .cookie { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 80; max-width: 720px; margin: 0 auto; background: var(--surface-elevated); border: 1px solid var(--line); padding: 1rem; box-shadow: 0 18px 70px rgba(34,26,20,.18); display: none; }
+    .cookie.show { display: block; }
+
+    @media (max-width: 860px) {
+      .nav { height: auto; min-height: 72px; align-items: flex-start; flex-direction: column; padding-top: 1rem; padding-bottom: 1rem; }
+      .navlinks { flex-wrap: wrap; gap: 1rem; }
+      h1 { font-size: clamp(3.4rem, 15vw, 5rem); }
+      .split, .cards, .cards.two, .detail-grid, .form-grid, .footer-inner, .footer-cols, .admin-layout { grid-template-columns: 1fr; }
+      .admin-side { position: static; border-right: 0; border-bottom: 1px solid var(--line); }
+      table { min-width: 760px; }
+      .table-wrap { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main id="app"></main>
+  <footer id="footer"></footer>
+  <div class="cookie" id="cookie"><p style="margin:0 0 .7rem">This standalone mock uses no tracking and no backend. Cookie controls are visual only.</p><button class="btn secondary" onclick="hideCookie()">Accept Preview</button></div>
+
+  <script>
+    const properties = [
+      { slug:'bestone-aspen', name:'Bestone Aspen', status:'Open', loc:'Aspen, Colorado, US', tagline:'An alpine house of silence, firelight, and snow.', tone:'#1f2a2e' },
+      { slug:'bestone-lamu', name:'Bestone Lamu', status:'Coming Soon', loc:'Lamu, Kenya', tagline:'A coastal sanctuary of coral stone, carved shade, and ocean air.', tone:'#243d3a' },
+      { slug:'bestone-townhouse', name:'Bestone Townhouse', status:'Seasonal Closure', loc:'London, United Kingdom', tagline:'A private city house for art, conversation, and discretion.', tone:'#2b2020' }
+    ];
+    const rooms = [
+      { slug:'summit-suite', property:'bestone-aspen', name:'The Summit Suite', category:'Suite', desc:'A high-floor suite with a private terrace, hearth, and uninterrupted alpine views.', size:'920 sq ft', guests:'2 adults · 1 child', bed:'One king bed', rate:'USD 1,850' },
+      { slug:'courtyard-room', property:'bestone-aspen', name:'Courtyard Room', category:'Room', desc:'A serene room facing the snow garden, designed for shorter alpine stays.', size:'Upon inquiry', guests:'2 adults', bed:'One queen bed', rate:null },
+      { slug:'coral-villa', property:'bestone-lamu', name:'Coral Villa', category:'Villa', desc:'A forthcoming private villa shaped by carved shade, ocean air, and stillness.', size:'1,500 sq ft', guests:'4 adults · 2 children', bed:'Two king bedrooms', rate:null }
+    ];
+    const stories = [
+      { slug:'fire-and-snow', title:'Fire and Snow: The Rituals of an Alpine Evening', cat:'Destinations', excerpt:'An editorial meditation on slow arrivals, hearth rituals, and the quiet theatre of winter hospitality.' },
+      { slug:'coral-shade', title:'Coral Shade and Ocean Air', cat:'Culture', excerpt:'A preview of the coastal craft language informing the forthcoming Bestone Lamu retreat.' }
+    ];
+
+    function link(hash, label, cls='') { return `<a class="${cls}" href="#${hash}">${label}</a>`; }
+    function setChrome() {
+      document.getElementById('topbar').innerHTML = `<nav class="nav"><a class="brand" href="#/">Bestone</a><div class="navlinks">${link('/collection','Collection')}${link('/hotels','Hotels')}${link('/stories','Stories')}${link('/about','About')}${link('/admin/dashboard','Admin')}</div>${link('/reserve','Reserve','reserve-link')}</nav>`;
+      document.getElementById('footer').innerHTML = `<div class="footer-inner"><div><div class="brand">Bestone</div><p>A premium collection of deeply personal hotels, shaped by place, ritual, and quiet service.</p></div><div class="footer-cols"><div><div class="footer-title">Collection</div>${link('/collection','All Properties')}${link('/stories','Stories')}${link('/reserve','Reserve')}</div><div><div class="footer-title">Bestone</div>${link('/about','About')}${link('/press','Press')}${link('/careers','Careers')}${link('/contact','Contact')}</div><div><div class="footer-title">Legal</div>${link('/privacy','Privacy')}${link('/terms','Terms')}${link('/cookies','Cookies')}${link('/accessibility','Accessibility')}</div></div></div><div class="copyright">© 2026 Bestone Hotel. Standalone UI mock. Manual inquiries only.</div>`;
+    }
+    function statusBadge(status) { return `<span class="status ${status==='Open'?'':'neutral'}">${status}</span>`; }
+    function propertyCard(p) { return `<article class="card"><div class="media"></div><div class="card-body"><div class="meta-row"><div><p class="eyebrow">${p.loc}</p><h3>${p.name}</h3></div>${statusBadge(p.status)}</div><p>${p.tagline}</p>${link('/hotels/'+p.slug,'Discover','text-link')}</div></article>`; }
+    function roomCard(r) { return `<article class="card"><div class="media"></div><div class="card-body"><p class="eyebrow">${r.category}</p><h3>${r.name}</h3><p>${r.desc}</p><p class="micro">${r.guests} · ${r.size}</p>${r.rate?`<p>${r.rate} <small>display-only, subject to availability</small></p>`:''}${link('/hotels/'+r.property+'/rooms-and-suites/'+r.slug,'View Details','text-link')}</div></article>`; }
+    function storyCard(s) { return `<article class="card"><div class="card-body"><p class="eyebrow">${s.cat}</p><h3>${s.title}</h3><p>${s.excerpt}</p>${link('/stories/'+s.slug,'Read Story','text-link')}</div></article>`; }
+    function hero(eyebrow,title,lead,actions='',dark=false) { return `<section class="hero ${dark?'dark-hero':''}"><div class="hero-inner"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="lead">${lead}</p>${actions?`<div class="cta-row">${actions}</div>`:''}</div></section>`; }
+    function editorial(eyebrow,title,body) { return `<section class="section split"><div><p class="eyebrow">${eyebrow}</p><h2>${title}</h2></div><div><p>${body}</p></div></section>`; }
+
+    const pages = {
+      '/': () => `${hero('Bestone Hotel','A quieter expression of luxury hospitality.','A premium collection of deeply personal hotels, shaped by place, ritual, and the kind of service that does not announce itself.',`${link('/collection','Explore the Collection','btn')}${link('/reserve','Reserve a Stay','btn secondary')}`)}${editorial('Collection','Properties with their own sense of weather, texture, and time.','Each Bestone address is treated as a microsite within the larger collection, with its own visual identity and editorial rhythm.')}<section class="grid-section cards">${properties.map(propertyCard).join('')}</section>${editorial('Philosophy','Hospitality composed as atmosphere.','Bestone is built around manual, attentive inquiry rather than transactional booking patterns. In Phase 1, every reservation conversation is intentionally handled by the team.')}<section class="section cards two">${stories.map(storyCard).join('')}</section>${reserveCta()}`,
+      '/collection': () => `${hero('Collection','The Bestone collection.','A multi-property hospitality collection presented through editorial context rather than booking-engine templates.') }<section class="grid-section cards">${properties.map(propertyCard).join('')}</section>`,
+      '/hotels': () => pages['/collection'](),
+      '/stories': () => `${hero('Stories','Editorial journeys from the Bestone collection.','A considered archive of destinations, rituals, culture, and the quiet craft of hospitality.')}<section class="grid-section cards two">${stories.map(storyCard).join('')}</section>`,
+      '/about': () => simple('About','The philosophy of Bestone.','Bestone is a fictional luxury hospitality platform prototype focused on editorial storytelling and manual inquiry capture.'),
+      '/press': () => simple('Press','Bestone in the press.','Press recognition, selected quotes, and media contact information would be curated here.'),
+      '/careers': () => simple('Careers','Careers with Bestone.','A culture-led careers page for future hospitality roles.'),
+      '/contact': () => simple('Contact','Contact Bestone.','Brand and property contact details would be presented here.'),
+      '/privacy': () => legal('Privacy policy'),
+      '/terms': () => legal('Terms and conditions'),
+      '/cookies': () => legal('Cookie policy'),
+      '/accessibility': () => legal('Accessibility statement')
+    };
+
+    function propertyPage(slug) {
+      const p = properties.find(x=>x.slug===slug) || properties[0];
+      const rs = rooms.filter(r=>r.property===p.slug);
+      return `${hero('Property · '+p.loc,p.name,p.tagline,`${link('/hotels/'+p.slug+'/reserve','Reserve at '+p.name,'btn')}${link('/hotels/'+p.slug+'/rooms-and-suites','Rooms & Suites','btn secondary')}`,true)}${editorial('The Property','A place-specific expression within the Bestone collection.','This microsite uses property context and visual language. Phase 1 remains a manual inquiry experience with no live booking engine.')}<section class="grid-section"><div class="meta-row"><div><p class="eyebrow">Rooms & Suites</p><h2>Featured accommodations</h2></div>${link('/hotels/'+p.slug+'/rooms-and-suites','View All','text-link')}</div><div class="cards">${rs.map(roomCard).join('') || '<div class="notice">Rooms are being prepared.</div>'}</div></section><section class="grid-section cards two"><article class="card"><div class="card-body"><p class="eyebrow">Dining</p><h3>The Hearth Room</h3><p>A candlelit room for mountain produce, open-fire cooking, and cellar-led evenings.</p>${link('/hotels/'+p.slug+'/dining','Explore Dining','text-link')}</div></article><article class="card"><div class="card-body"><p class="eyebrow">Experiences</p><h3>Snowfield Breakfast</h3><p>A private morning beyond the treeline with thermos coffee, wool blankets, and alpine breakfast.</p>${link('/hotels/'+p.slug+'/experiences','Explore Experiences','text-link')}</div></article></section>${reserveCta(p.slug)}`;
+    }
+    function roomsPage(slug) { const p=properties.find(x=>x.slug===slug)||properties[0]; const rs=rooms.filter(r=>r.property===p.slug); return `${hero(p.name,'Rooms and suites.','Static accommodation content only. Rates are indicative where shown, and availability is confirmed manually.')}<section class="grid-section cards">${rs.map(roomCard).join('') || '<div class="notice">Rooms are being prepared.</div>'}</section>`; }
+    function roomDetail(slug, roomSlug) { const p=properties.find(x=>x.slug===slug)||properties[0]; const r=rooms.find(x=>x.slug===roomSlug)||rooms[0]; return `${hero(p.name,r.name,r.desc,link('/hotels/'+p.slug+'/reserve?room='+r.slug,'Inquire About This Room','btn'))}<section class="grid-section detail-grid"><div class="fact"><span class="micro">Category</span><p>${r.category}</p></div><div class="fact"><span class="micro">Guests</span><p>${r.guests}</p></div><div class="fact"><span class="micro">Size</span><p>${r.size}</p></div><div class="fact"><span class="micro">Bed</span><p>${r.bed}</p></div></section>${r.rate?`<section class="section"><div class="notice"><strong>${r.rate}</strong><p>Rates are indicative and subject to availability. Please submit an inquiry and our reservations team will confirm current options.</p></div></section>`:''}${editorial('Accommodation','Designed for privacy, proportion, and a slower sense of arrival.','The room detail route is informational in Phase 1. Guests submit inquiries rather than triggering a live booking engine.')}${reserveCta(p.slug,r.slug)}`; }
+    function offering(slug,type) { const p=properties.find(x=>x.slug===slug)||properties[0]; const title={dining:'Dining.',experiences:'Experiences.',wellness:'Wellness.','events-and-weddings':'Events and weddings.',gallery:'Gallery.'}[type]||'Property'; return `${hero(p.name,title,'Curated static property content for the standalone mock. Arrangements are handled by manual inquiry.')}<section class="grid-section cards two"><article class="card"><div class="media"></div><div class="card-body"><p class="eyebrow">${type}</p><h3>${title.replace('.','')}</h3><p>Editorial content appears here with property-specific pacing and no backend integration.</p></div></article><article class="card"><div class="card-body"><p class="eyebrow">Manual Inquiry</p><h3>Speak with the property team.</h3><p>No live booking, payment, or availability engine is used in this mock.</p>${link('/hotels/'+p.slug+'/reserve','Submit Inquiry','text-link')}</div></article></section>`; }
+    function reserveCta(slug='', room='') { const href = slug ? `/hotels/${slug}/reserve${room?'?room='+room:''}` : '/reserve'; return `<section class="section"><div class="notice"><p class="eyebrow">Manual Inquiry</p><h2>Begin a personal conversation with Bestone reservations.</h2><p>Phase 1 captures secure manual inquiries only. Our team will confirm availability, rates, and arrangements directly.</p>${link(href,'Submit Inquiry','btn')}</div></section>`; }
+    function reservePage(slug) { const p = properties.find(x=>x.slug===slug); return `${hero(p?p.name:'Reserve','Begin a personal inquiry.','This standalone form is visual only. It does not submit to a backend and does not create a booking confirmation.')}<section class="section"><form class="card form-card" onsubmit="mockSubmit(event)"><div class="steps"><span class="active">Stay</span><span>—</span><span>Guest</span><span>—</span><span>Review</span></div><div class="form-grid"><div><label>Property</label><select>${properties.map(x=>`<option ${p&&x.slug===p.slug?'selected':''}>${x.name}</option>`).join('')}</select></div><div><label>Arrival</label><input type="date" required></div><div><label>Departure</label><input type="date" required></div><div><label>Adults</label><input type="number" value="2" min="1"></div><div><label>First Name</label><input required placeholder="Alexandra"></div><div><label>Last Name</label><input required placeholder="Whitmore"></div><div><label>Email</label><input type="email" required placeholder="guest@example.com"></div><div><label>Preferred Contact</label><select><option>Email</option><option>Phone</option><option>WhatsApp</option></select></div><div class="full"><label>Special Requests</label><textarea placeholder="Share any preferences, occasions, or questions."></textarea></div><div class="full"><label><input style="width:auto;min-height:auto" type="checkbox" required> I consent to being contacted about this inquiry.</label></div></div><div class="cta-row"><button class="btn" type="submit">Submit Inquiry Preview</button></div><div id="form-result"></div></form></section>`; }
+    function storyDetail(slug) { const s=stories.find(x=>x.slug===slug)||stories[0]; return `${hero(s.cat,s.title,s.excerpt)}${editorial('Editorial Note','A field note from the Bestone editorial desk.','This standalone mock demonstrates article routing and layout without CMS or backend integration.')}`; }
+    function admin(page='dashboard') { const rows = `<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Guest</th><th>Property</th><th>Stay</th><th>Status</th></tr></thead><tbody><tr><td>${link('/admin/inquiries/inq-001','BES-2026-004721','text-link')}</td><td>A. Whitmore</td><td>Bestone Aspen</td><td>2026-12-18 → 2026-12-24</td><td>${statusBadge('Open')}</td></tr><tr><td>BES-2026-004722</td><td>M. Okafor</td><td>Bestone Lamu</td><td>2027-01-08 → 2027-01-15</td><td>${statusBadge('Seasonal Closure')}</td></tr></tbody></table></div>`; const titles={dashboard:'Reservations dashboard.',inquiries:'Manual inquiry management.',users:'Admin users.',exports:'Controlled inquiry exports.',audit:'Audit log viewer.',settings:'Operational settings.','login':'Secure sign in.','mfa':'Verify access.'}; if(page==='login'||page==='mfa') return `${hero('Bestone Admin',titles[page],'Authentication and MFA are visual-only in this standalone mock.')}`; return `<div class="admin-layout"><aside class="admin-side"><div class="brand">Bestone Admin</div><p>Manual inquiry operations only.</p><nav class="admin-nav">${['dashboard','inquiries','users','exports','audit','settings'].map(x=>link('/admin/'+x,x)).join('')}</nav></aside><section class="admin-main"><p class="eyebrow">Operations</p><h1>${titles[page]||'Admin'}</h1><p class="lead">This admin mock uses local static data and masked guest details.</p>${page==='dashboard'?`<div class="cards" style="margin:2rem 0"><div class="card card-body"><p class="eyebrow">Total</p><h2>2</h2></div><div class="card card-body"><p class="eyebrow">Open</p><h2>2</h2></div><div class="card card-body"><p class="eyebrow">Properties</p><h2>2</h2></div></div>${rows}`:page==='inquiries'?rows:page==='inq-001'?`<div class="card card-body"><p class="eyebrow">Inquiry Detail</p><h2>BES-2026-004721</h2><p>Guest: A. Whitmore · a••••••@example.com · masked PII only.</p><p>Special request preview: quiet suite with fireplace and airport transfer assistance.</p></div>`:`<div class="notice"><p>${titles[page]} scaffold. Production wiring remains separate.</p></div>`}</section></div>`; }
+    function simple(eyebrow,title,body){ return `${hero(eyebrow,title,body)}${reserveCta()}`; }
+    function legal(title){ return simple('Legal',title,'This is standalone legal-page placeholder copy for UI review only.'); }
+    function mockSubmit(e){ e.preventDefault(); document.getElementById('form-result').innerHTML = `<div class="notice success" style="margin-top:1rem"><p class="eyebrow">Inquiry Received</p><h3>BES-2026-004721</h3><p>This is a visual confirmation only and not a booking confirmation.</p></div>`; }
+    function route() {
+      setChrome();
+      const hash = location.hash.replace(/^#/, '') || '/';
+      let html = '';
+      const parts = hash.split('/').filter(Boolean);
+      if (pages[hash]) html = pages[hash]();
+      else if (parts[0]==='hotels' && parts[1] && !parts[2]) html = propertyPage(parts[1]);
+      else if (parts[0]==='hotels' && parts[2]==='rooms-and-suites' && !parts[3]) html = roomsPage(parts[1]);
+      else if (parts[0]==='hotels' && parts[2]==='rooms-and-suites' && parts[3]) html = roomDetail(parts[1], parts[3]);
+      else if (parts[0]==='hotels' && ['dining','experiences','wellness','events-and-weddings','gallery'].includes(parts[2])) html = offering(parts[1], parts[2]);
+      else if (parts[0]==='hotels' && parts[2]==='reserve') html = reservePage(parts[1]);
+      else if (parts[0]==='stories' && parts[1]) html = storyDetail(parts[1]);
+      else if (parts[0]==='admin') html = admin(parts[2] ? parts[2] : parts[1] || 'dashboard');
+      else html = simple('Not Found','This passage is not part of the collection.','Every intended link in this standalone mock should resolve.');
+      document.getElementById('app').innerHTML = html;
+      document.body.classList.toggle('dark', hash.includes('dark-mode'));
+      window.scrollTo(0,0);
+      if(!localStorage.getItem('bestoneMockCookie')) document.getElementById('cookie').classList.add('show');
+    }
+    function hideCookie(){ localStorage.setItem('bestoneMockCookie','1'); document.getElementById('cookie').classList.remove('show'); }
+    window.addEventListener('hashchange', route);
+    route();
+  </script>
+</body>
+</html>

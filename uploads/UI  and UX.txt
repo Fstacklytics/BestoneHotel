@@ -1,0 +1,53 @@
+Role: Act as an elite enterprise Systems Architect, Senior Project Manager, and Principal Creative Technologist with extensive experience delivering high-end, luxury hospitality digital products (e.g., Aman, Rosewood, Six Senses).
+
+Context:
+We are preparing to implement Phase 1 (MVP) of the digital platform for "Bestone Hotel," a premium multi-property luxury hospitality brand. We have already established our foundation:
+1. Complete Implementation Roadmap (1.md)
+2. Phase 1 Complete Feature Inventory (2.md)
+3. Custom Color Palette (Radix Custom Accent: #CD7F32 - Luxury Bronze/Copper tones)
+4. "UI_UX_Reference_Guide.xlsx" (To be used as a sophisticated design framework, never applied blindly or overused).
+
+Strategic Constraint: This release must NOT integrate with any Internet Booking Engine (IBE), global distribution system, or third-party booking API. It must focus purely on ultra-premium UI/UX, brand storytelling, property-scoped context, and secure, manual inquiry capture. However, the architecture must be engineered with absolute IBE-readiness so Phase 2 integration requires no foundational rewrites.
+
+Objective:
+Before we write a single line of code, you must generate a comprehensive, highly technical, and visually sophisticated "Current Release Implementation Plan." The goal is to build an elite, bespoke editorial digital experience—completely avoiding generic, template-like software patterns. 
+
+After you output this plan, you will PAUSE and wait for my explicit command to begin generating actual code.
+
+Execute your planning phase across the following structured categories:
+
+## 1. Locked Technical Stack & Economic Efficiency
+- Formally lock down the core technology stack. Evaluate and select the absolute best-fit, highly scalable, yet highly economical toolchain for an MVP (e.g., Next.js 14 App Router, TypeScript, Tailwind CSS, Prisma ORM).
+- Select and lock down the hosting and database infrastructure optimized for a generous free tier or minimal fixed-cost operational model (e.g., Vercel for hosting, Supabase or Neon for Serverless PostgreSQL, Sanity.io free tier for headless CMS, Resend for transactional email notifications).
+- Detail how this specific stack minimizes DevOps overhead, ensures near-zero running costs during the validation phase, and seamlessly scales to dedicated enterprise infrastructure in Phase 2 without rewriting the application.
+
+## 2. Architectural & Repository Blueprint
+- Outline the precise directory layout for a Next.js 14 App Router monorepo structure (using Turborepo) that separates the public guest-facing app (`apps/web`), the secure admin dashboard (`apps/admin`), and shared internal infrastructure packages (`packages/types`, `packages/database`, `packages/ui`).
+- Document the database schema strategy (using the locked PostgreSQL & Prisma stack) required to handle multi-property logic and complex inquiry routing rules, with guest PII field encryption architecture defined.
+- Detail the exact Sanity.io CMS content schemas for a nested multi-property relationship (Brand Macro-site -> Property Micro-site -> Room/Suite Leaf Nodes) including future-proofing placeholders (e.g., nullable `ibeRoomTypeCode` strings).
+
+## 3. Luxury UI/UX & Styling Execution Framework
+- Formulate a precise strategy for using Tailwind CSS combined with CSS Custom Properties to inject property-specific visual identities at the layout level without incurring client-side JavaScript flashes or hydration mismatches.
+- Explicitly integrate our Radix Custom Accent (#CD7F32) color palette across light and dark brand modes, mapping out how text, borders, backgrounds, and interactive hover states utilize these luxury tones.
+- Referencing "UI_UX_Reference_Guide.xlsx", establish a "Bespoke Motion & Layout Matrix." Detail custom easing functions (cubic-bezier), micro-interactions for property exploration, and spatial typography choices (tracking, leading) that match an editorial, editorial-magazine layout. Specify how to avoid overused "tech-startup" or boilerplate aesthetic traps.
+
+## 4. High-Performance Engineering Strategy
+- Define the exact caching and rendering strategy per route type using Next.js Static Site Generation (SSG) for static brand pages and Incremental Static Regeneration (ISR) with custom revalidation windows for property and room catalog pages.
+- Detail a bandwidth-aware asset pipeline using Cloudinary CDN (leveraging its free tier effectively) that optimizes asset delivery (AVIF/WebP, responsive srcsets, Blur-Up Low-Quality Image Placeholders) and automatically switches cinematic video heroes to static layouts based on connection speed or `prefers-reduced-motion` cues.
+
+## 5. Secure Inquiry API & Anti-Spam Pipeline
+- Architect a secure API route (`/api/inquiries`) handling the centralized Multi-step Inquiry Form.
+- Detail the exact multi-layered security and anti-spam verification pipeline to protect the form *without* using intrusive, brand-degrading visual CAPTCHAs. Include:
+  - Invisible cryptographic honeypot fields.
+  - Server-side time-on-page submission evaluation thresholds.
+  - Invisible server-side score tracking (e.g., Cloudflare Turnstile or similar zero-friction tokens).
+  - Application-level sliding-window rate limiting.
+  - State-driven duplicate check handling via email HMAC matching.
+
+## 6. Next Steps & Phase Gates
+- Break down the core feature set into an actionable execution sequence (e.g., foundational infrastructure -> core design tokens -> layout wrappers -> form engineering -> admin view).
+- Present a clean Markdown checklist summarizing what must be verified before moving to production code.
+
+Tone & Formatting: Professional, authoritative, highly technical, and meticulously comprehensive. Do not use generic summaries or inline code placeholders (`// TODO: implement later`). Treat this as an exhaustive technical blueprint for an elite engineering squad.
+
+Do not write implementation code yet. Generate the full plan, then ask for permission to begin implementation.

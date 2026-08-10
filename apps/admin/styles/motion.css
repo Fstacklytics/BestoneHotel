@@ -1,0 +1,46 @@
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.luxury-reveal {
+  animation: luxury-reveal 760ms var(--ease-luxury-slow-reveal) both;
+}
+
+@keyframes luxury-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-reveal='true'] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms var(--ease-luxury-enter),
+    transform 520ms var(--ease-luxury-enter);
+}
+
+[data-reveal='true'][data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='true'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

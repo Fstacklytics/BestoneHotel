@@ -1,0 +1,66 @@
+{
+  "extends": "../../packages/config/typescript/nextjs.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@bestone/types": [
+        "../../packages/types/src/index.ts"
+      ],
+      "@bestone/types/*": [
+        "../../packages/types/src/*"
+      ],
+      "@bestone/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@bestone/ui/*": [
+        "../../packages/ui/src/*"
+      ],
+      "@bestone/validation": [
+        "../../packages/validation/src/index.ts"
+      ],
+      "@bestone/validation/*": [
+        "../../packages/validation/src/*"
+      ],
+      "@bestone/security": [
+        "../../packages/security/src/index.ts"
+      ],
+      "@bestone/security/*": [
+        "../../packages/security/src/*"
+      ],
+      "@bestone/security/server": [
+        "../../packages/security/src/server/index.ts"
+      ],
+      "@bestone/database": [
+        "../../packages/database/src/index.ts"
+      ],
+      "@bestone/database/*": [
+        "../../packages/database/src/*"
+      ],
+      "@bestone/config": [
+        "../../packages/config/src/index.ts"
+      ],
+      "@bestone/config/*": [
+        "../../packages/config/src/*"
+      ],
+      "@bestone/email": [
+        "../../packages/email/src/index.ts"
+      ],
+      "@bestone/email/*": [
+        "../../packages/email/src/*"
+      ]
+    },
+    "esModuleInterop": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

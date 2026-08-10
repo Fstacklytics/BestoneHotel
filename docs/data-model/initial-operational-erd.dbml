@@ -1,0 +1,349 @@
+// Bestone Hotel — Initial Operational ERD
+// Phase 1 scope: operational database for inquiries, admin access, routing, audit, and security signals.
+// Public editorial content remains in Sanity. Guest PII is not stored in Sanity.
+
+Project bestone_hotel_phase_1 {
+  database_type: "PostgreSQL"
+  note: "Operational schema for manual inquiry capture and admin workflows. No IBE, PMS, GDS, payment, or live availability integration in Phase 1."
+}
+
+Enum inquiry_status {
+  submitted
+  acknowledged
+  under_review
+  responded
+  awaiting_guest
+  converted
+  lost
+  duplicate
+  spam
+}
+
+Enum admin_role {
+  super_admin
+  property_manager
+  reservations_agent
+  content_editor
+}
+
+Enum audit_actor_type {
+  system
+  admin
+  public_guest
+  webhook
+}
+
+Enum email_status {
+  queued
+  sent
+  failed
+  bounced
+  suppressed
+}
+
+Enum routing_rule_status {
+  active
+  inactive
+}
+
+Table properties {
+  id uuid [pk]
+  sanity_id varchar [not null, unique]
+  slug varchar [not null, unique]
+  display_name varchar [not null]
+  status varchar [not null]
+  timezone varchar [not null]
+  currency char(3) [not null]
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Note: "Operational property reference. Sanity remains public content source of truth."
+}
+
+Table property_operational_configs {
+  id uuid [pk]
+  property_id uuid [not null, unique, ref: > properties.id]
+  inquiry_enabled boolean [not null, default: true]
+  default_response_hours integer [not null, default: 24]
+  escalation_enabled boolean [not null, default: false]
+  central_fallback_recipient_group_id uuid
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table admin_user_profiles {
+  id uuid [pk]
+  supabase_user_id uuid [not null, unique]
+  email varchar [not null, unique]
+  display_name varchar [not null]
+  role admin_role [not null]
+  is_active boolean [not null, default: true]
+  mfa_required boolean [not null, default: true]
+  last_login_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table property_admin_access {
+  id uuid [pk]
+  admin_user_id uuid [not null, ref: > admin_user_profiles.id]
+  property_id uuid [not null, ref: > properties.id]
+  created_at timestamptz [not null]
+
+  indexes {
+    (admin_user_id, property_id) [unique]
+  }
+}
+
+Table reservation_inquiries {
+  id uuid [pk]
+  reference_number varchar [not null, unique]
+  property_id uuid [not null, ref: > properties.id]
+  target_room_sanity_id varchar
+  target_room_name varchar
+  status inquiry_status [not null, default: "submitted"]
+  channel varchar [not null, default: "web_form"]
+
+  guest_first_name_encrypted bytea [not null]
+  guest_last_name_encrypted bytea [not null]
+  guest_email_encrypted bytea [not null]
+  guest_phone_encrypted bytea
+  guest_email_hmac varchar [not null]
+  guest_last_name_hmac varchar
+  guest_country char(2) [not null]
+  preferred_contact varchar [not null]
+  preferred_contact_time_encrypted bytea
+
+  check_in_date date [not null]
+  check_out_date date [not null]
+  nights integer [not null]
+  adults integer [not null]
+  children integer [not null, default: 0]
+  children_ages integer[]
+  special_occasion varchar
+  special_requests_encrypted bytea
+  budget_indicator varchar
+  package_interest text[]
+
+  utm_source varchar
+  utm_medium varchar
+  utm_campaign varchar
+  referrer varchar
+  user_agent_hash varchar
+  ip_address_hash varchar [not null]
+  session_hash varchar [not null]
+
+  gdpr_consent boolean [not null]
+  gdpr_consent_at timestamptz [not null]
+  marketing_opt_in boolean [not null, default: false]
+  data_retention_expires_at timestamptz [not null]
+
+  assigned_to_admin_user_id uuid [ref: > admin_user_profiles.id]
+  follow_up_at timestamptz
+  responded_at timestamptz
+  submitted_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    property_id
+    status
+    submitted_at
+    guest_email_hmac
+    (property_id, status, submitted_at)
+    (check_in_date, check_out_date)
+  }
+}
+
+Table inquiry_status_history {
+  id uuid [pk]
+  inquiry_id uuid [not null, ref: > reservation_inquiries.id]
+  previous_status inquiry_status
+  next_status inquiry_status [not null]
+  actor_admin_user_id uuid [ref: > admin_user_profiles.id]
+  actor_type audit_actor_type [not null]
+  reason text
+  created_at timestamptz [not null]
+
+  indexes {
+    inquiry_id
+    created_at
+  }
+}
+
+Table inquiry_internal_notes {
+  id uuid [pk]
+  inquiry_id uuid [not null, ref: > reservation_inquiries.id]
+  author_admin_user_id uuid [not null, ref: > admin_user_profiles.id]
+  note_encrypted bytea [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    inquiry_id
+    author_admin_user_id
+  }
+}
+
+Table inquiry_recipient_groups {
+  id uuid [pk]
+  property_id uuid [ref: > properties.id]
+  name varchar [not null]
+  description text
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table inquiry_recipients {
+  id uuid [pk]
+  group_id uuid [not null, ref: > inquiry_recipient_groups.id]
+  email varchar [not null]
+  display_name varchar
+  is_active boolean [not null, default: true]
+  receives_escalations boolean [not null, default: false]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    group_id
+  }
+}
+
+Table inquiry_routing_rules {
+  id uuid [pk]
+  property_id uuid [ref: > properties.id]
+  name varchar [not null]
+  priority integer [not null]
+  status routing_rule_status [not null, default: "active"]
+  inquiry_type varchar
+  room_category varchar
+  special_occasion varchar
+  budget_indicator varchar
+  guest_country char(2)
+  recipient_group_id uuid [not null, ref: > inquiry_recipient_groups.id]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    property_id
+    priority
+    status
+  }
+}
+
+Table inquiry_routing_evaluations {
+  id uuid [pk]
+  inquiry_id uuid [not null, ref: > reservation_inquiries.id]
+  matched_rule_id uuid [ref: > inquiry_routing_rules.id]
+  recipient_group_id uuid [not null, ref: > inquiry_recipient_groups.id]
+  evaluation_summary jsonb [not null]
+  created_at timestamptz [not null]
+
+  indexes {
+    inquiry_id
+    matched_rule_id
+  }
+}
+
+Table email_notifications {
+  id uuid [pk]
+  inquiry_id uuid [ref: > reservation_inquiries.id]
+  recipient_type varchar [not null]
+  recipient_email varchar [not null]
+  template_key varchar [not null]
+  provider_message_id varchar
+  status email_status [not null, default: "queued"]
+  error_message text
+  sent_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    inquiry_id
+    status
+    created_at
+  }
+}
+
+Table spam_signals {
+  id uuid [pk]
+  inquiry_id uuid [ref: > reservation_inquiries.id]
+  form_intent_id uuid
+  ip_address_hash varchar [not null]
+  session_hash varchar
+  honeypot_triggered boolean [not null, default: false]
+  time_on_page_ms integer
+  turnstile_success boolean
+  turnstile_action varchar
+  rate_limit_triggered boolean [not null, default: false]
+  risk_score numeric
+  classification varchar [not null]
+  metadata jsonb
+  created_at timestamptz [not null]
+
+  indexes {
+    ip_address_hash
+    classification
+    created_at
+  }
+}
+
+Table form_intents {
+  id uuid [pk]
+  nonce varchar [not null, unique]
+  route_context varchar [not null]
+  property_slug varchar
+  room_slug varchar
+  issued_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  consumed_at timestamptz
+  session_hash varchar
+  created_at timestamptz [not null]
+
+  indexes {
+    nonce
+    expires_at
+    session_hash
+  }
+}
+
+Table audit_logs {
+  id uuid [pk]
+  actor_type audit_actor_type [not null]
+  actor_admin_user_id uuid [ref: > admin_user_profiles.id]
+  action varchar [not null]
+  resource_type varchar [not null]
+  resource_id uuid
+  property_id uuid [ref: > properties.id]
+  inquiry_id uuid [ref: > reservation_inquiries.id]
+  ip_address_hash varchar
+  metadata jsonb
+  created_at timestamptz [not null]
+
+  indexes {
+    actor_admin_user_id
+    action
+    resource_type
+    property_id
+    inquiry_id
+    created_at
+  }
+}
+
+Table admin_session_audits {
+  id uuid [pk]
+  admin_user_id uuid [ref: > admin_user_profiles.id]
+  event_type varchar [not null]
+  ip_address_hash varchar
+  user_agent_hash varchar
+  success boolean [not null]
+  metadata jsonb
+  created_at timestamptz [not null]
+
+  indexes {
+    admin_user_id
+    event_type
+    created_at
+  }
+}

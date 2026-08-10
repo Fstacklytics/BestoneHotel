@@ -1,0 +1,24 @@
+{
+  "name": "@bestone/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev --port 3333",
+    "build": "sanity build",
+    "start": "sanity start",
+    "lint": "eslint .",
+    "type-check": "tsc -p tsconfig.json --noEmit",
+    "test": "echo studio tests not configured yet"
+  },
+  "dependencies": {
+    "@sanity/vision": "^3.68.3",
+    "sanity": "^3.68.3",
+    "styled-components": "^6.1.13"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

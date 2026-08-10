@@ -1,0 +1,410 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InquiryStatus {
+  submitted
+  acknowledged
+  under_review
+  responded
+  awaiting_guest
+  converted
+  lost
+  duplicate
+  spam
+}
+
+enum AdminRole {
+  super_admin
+  property_manager
+  reservations_agent
+  content_editor
+}
+
+enum AuditActorType {
+  system
+  admin
+  public_guest
+  webhook
+}
+
+enum EmailStatus {
+  queued
+  sent
+  failed
+  bounced
+  suppressed
+}
+
+enum RoutingRuleStatus {
+  active
+  inactive
+}
+
+model Property {
+  id          String   @id @default(uuid()) @db.Uuid
+  sanityId    String   @unique @map("sanity_id")
+  slug        String   @unique
+  displayName String   @map("display_name")
+  status      String
+  timezone    String
+  currency    String   @db.Char(3)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  operationalConfig PropertyOperationalConfig?
+  adminAccess       PropertyAdminAccess[]
+  inquiries         ReservationInquiry[]
+  recipientGroups   InquiryRecipientGroup[]
+  routingRules      InquiryRoutingRule[]
+  auditLogs         AuditLog[]
+
+  @@map("properties")
+}
+
+model PropertyOperationalConfig {
+  id                              String   @id @default(uuid()) @db.Uuid
+  propertyId                      String   @unique @map("property_id") @db.Uuid
+  inquiryEnabled                  Boolean  @default(true) @map("inquiry_enabled")
+  defaultResponseHours            Int      @default(24) @map("default_response_hours")
+  escalationEnabled               Boolean  @default(false) @map("escalation_enabled")
+  centralFallbackRecipientGroupId String?  @map("central_fallback_recipient_group_id") @db.Uuid
+  createdAt                       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  property                      Property               @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  centralFallbackRecipientGroup InquiryRecipientGroup? @relation("FallbackRecipientGroup", fields: [centralFallbackRecipientGroupId], references: [id], onDelete: SetNull)
+
+  @@map("property_operational_configs")
+}
+
+model AdminUserProfile {
+  id             String    @id @default(uuid()) @db.Uuid
+  supabaseUserId String    @unique @map("supabase_user_id") @db.Uuid
+  email          String    @unique
+  displayName    String    @map("display_name")
+  role           AdminRole
+  isActive       Boolean   @default(true) @map("is_active")
+  mfaRequired    Boolean   @default(true) @map("mfa_required")
+  lastLoginAt    DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  propertyAccess       PropertyAdminAccess[]
+  assignedInquiries    ReservationInquiry[]  @relation("AssignedInquiries")
+  statusHistoryActions InquiryStatusHistory[]
+  internalNotes        InquiryInternalNote[]
+  auditLogs            AuditLog[]
+  sessionAudits        AdminSessionAudit[]
+
+  @@map("admin_user_profiles")
+}
+
+model PropertyAdminAccess {
+  id          String   @id @default(uuid()) @db.Uuid
+  adminUserId String   @map("admin_user_id") @db.Uuid
+  propertyId  String   @map("property_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  adminUser AdminUserProfile @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  property  Property         @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([adminUserId, propertyId])
+  @@index([propertyId])
+  @@map("property_admin_access")
+}
+
+model ReservationInquiry {
+  id              String        @id @default(uuid()) @db.Uuid
+  referenceNumber String        @unique @map("reference_number")
+  propertyId      String        @map("property_id") @db.Uuid
+  targetRoomSanityId String?    @map("target_room_sanity_id")
+  targetRoomName  String?       @map("target_room_name")
+  status          InquiryStatus @default(submitted)
+  channel         String        @default("web_form")
+
+  // Encrypted PII payloads are AES-256-GCM envelopes stored as JSONB.
+  guestFirstNameEncrypted        Json    @map("guest_first_name_encrypted") @db.JsonB
+  guestLastNameEncrypted         Json    @map("guest_last_name_encrypted") @db.JsonB
+  guestEmailEncrypted            Json    @map("guest_email_encrypted") @db.JsonB
+  guestPhoneEncrypted            Json?   @map("guest_phone_encrypted") @db.JsonB
+  guestEmailHmac                 String  @map("guest_email_hmac")
+  guestLastNameHmac              String? @map("guest_last_name_hmac")
+  guestCountry                   String  @map("guest_country") @db.Char(2)
+  preferredContact               String  @map("preferred_contact")
+  preferredContactTimeEncrypted  Json?   @map("preferred_contact_time_encrypted") @db.JsonB
+
+  checkInDate   DateTime @map("check_in_date") @db.Date
+  checkOutDate  DateTime @map("check_out_date") @db.Date
+  nights        Int
+  adults        Int
+  children      Int      @default(0)
+  childrenAges  Int[]    @map("children_ages")
+  specialOccasion          String? @map("special_occasion")
+  specialRequestsEncrypted Json?   @map("special_requests_encrypted") @db.JsonB
+  budgetIndicator          String? @map("budget_indicator")
+  packageInterest          String[] @map("package_interest")
+
+  utmSource     String? @map("utm_source")
+  utmMedium     String? @map("utm_medium")
+  utmCampaign   String? @map("utm_campaign")
+  referrer      String?
+  userAgentHash String? @map("user_agent_hash")
+  ipAddressHash String  @map("ip_address_hash")
+  sessionHash   String  @map("session_hash")
+
+  gdprConsent            Boolean  @map("gdpr_consent")
+  gdprConsentAt          DateTime @map("gdpr_consent_at") @db.Timestamptz(6)
+  marketingOptIn         Boolean  @default(false) @map("marketing_opt_in")
+  dataRetentionExpiresAt DateTime @map("data_retention_expires_at") @db.Timestamptz(6)
+
+  assignedToAdminUserId String?   @map("assigned_to_admin_user_id") @db.Uuid
+  followUpAt            DateTime? @map("follow_up_at") @db.Timestamptz(6)
+  respondedAt           DateTime? @map("responded_at") @db.Timestamptz(6)
+  submittedAt           DateTime  @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  property            Property               @relation(fields: [propertyId], references: [id], onDelete: Restrict)
+  assignedToAdminUser AdminUserProfile?      @relation("AssignedInquiries", fields: [assignedToAdminUserId], references: [id], onDelete: SetNull)
+  statusHistory       InquiryStatusHistory[]
+  internalNotes       InquiryInternalNote[]
+  routingEvaluations  InquiryRoutingEvaluation[]
+  emailNotifications  EmailNotification[]
+  spamSignals         SpamSignal[]
+  auditLogs           AuditLog[]
+
+  @@index([propertyId])
+  @@index([status])
+  @@index([submittedAt])
+  @@index([guestEmailHmac])
+  @@index([propertyId, status, submittedAt])
+  @@index([checkInDate, checkOutDate])
+  @@map("reservation_inquiries")
+}
+
+model InquiryStatusHistory {
+  id               String        @id @default(uuid()) @db.Uuid
+  inquiryId        String        @map("inquiry_id") @db.Uuid
+  previousStatus   InquiryStatus? @map("previous_status")
+  nextStatus       InquiryStatus  @map("next_status")
+  actorAdminUserId String?       @map("actor_admin_user_id") @db.Uuid
+  actorType        AuditActorType @map("actor_type")
+  reason           String?
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  inquiry        ReservationInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  actorAdminUser AdminUserProfile?  @relation(fields: [actorAdminUserId], references: [id], onDelete: SetNull)
+
+  @@index([inquiryId])
+  @@index([createdAt])
+  @@map("inquiry_status_history")
+}
+
+model InquiryInternalNote {
+  id                String   @id @default(uuid()) @db.Uuid
+  inquiryId         String   @map("inquiry_id") @db.Uuid
+  authorAdminUserId String   @map("author_admin_user_id") @db.Uuid
+  noteEncrypted     Json     @map("note_encrypted") @db.JsonB
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  inquiry         ReservationInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  authorAdminUser AdminUserProfile   @relation(fields: [authorAdminUserId], references: [id], onDelete: Restrict)
+
+  @@index([inquiryId])
+  @@index([authorAdminUserId])
+  @@map("inquiry_internal_notes")
+}
+
+model InquiryRecipientGroup {
+  id          String   @id @default(uuid()) @db.Uuid
+  propertyId  String?  @map("property_id") @db.Uuid
+  name        String
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  property                    Property?                    @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  recipients                  InquiryRecipient[]
+  routingRules                InquiryRoutingRule[]
+  routingEvaluations          InquiryRoutingEvaluation[]
+  fallbackOperationalConfigs  PropertyOperationalConfig[]  @relation("FallbackRecipientGroup")
+
+  @@index([propertyId])
+  @@map("inquiry_recipient_groups")
+}
+
+model InquiryRecipient {
+  id                  String   @id @default(uuid()) @db.Uuid
+  groupId             String   @map("group_id") @db.Uuid
+  email               String
+  displayName         String?  @map("display_name")
+  isActive            Boolean  @default(true) @map("is_active")
+  receivesEscalations Boolean  @default(false) @map("receives_escalations")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  group InquiryRecipientGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId])
+  @@map("inquiry_recipients")
+}
+
+model InquiryRoutingRule {
+  id               String            @id @default(uuid()) @db.Uuid
+  propertyId       String?           @map("property_id") @db.Uuid
+  name             String
+  priority         Int
+  status           RoutingRuleStatus @default(active)
+  inquiryType      String?           @map("inquiry_type")
+  roomCategory     String?           @map("room_category")
+  specialOccasion  String?           @map("special_occasion")
+  budgetIndicator  String?           @map("budget_indicator")
+  guestCountry     String?           @map("guest_country") @db.Char(2)
+  recipientGroupId String            @map("recipient_group_id") @db.Uuid
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  property       Property?               @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  recipientGroup InquiryRecipientGroup   @relation(fields: [recipientGroupId], references: [id], onDelete: Restrict)
+  evaluations    InquiryRoutingEvaluation[]
+
+  @@index([propertyId])
+  @@index([priority])
+  @@index([status])
+  @@map("inquiry_routing_rules")
+}
+
+model InquiryRoutingEvaluation {
+  id                String   @id @default(uuid()) @db.Uuid
+  inquiryId         String   @map("inquiry_id") @db.Uuid
+  matchedRuleId     String?  @map("matched_rule_id") @db.Uuid
+  recipientGroupId  String   @map("recipient_group_id") @db.Uuid
+  evaluationSummary Json     @map("evaluation_summary") @db.JsonB
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  inquiry        ReservationInquiry  @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  matchedRule    InquiryRoutingRule? @relation(fields: [matchedRuleId], references: [id], onDelete: SetNull)
+  recipientGroup InquiryRecipientGroup @relation(fields: [recipientGroupId], references: [id], onDelete: Restrict)
+
+  @@index([inquiryId])
+  @@index([matchedRuleId])
+  @@map("inquiry_routing_evaluations")
+}
+
+model EmailNotification {
+  id                String      @id @default(uuid()) @db.Uuid
+  inquiryId         String?     @map("inquiry_id") @db.Uuid
+  recipientType     String      @map("recipient_type")
+  recipientEmail    String      @map("recipient_email")
+  templateKey       String      @map("template_key")
+  providerMessageId String?     @map("provider_message_id")
+  status            EmailStatus @default(queued)
+  errorMessage      String?     @map("error_message")
+  sentAt            DateTime?   @map("sent_at") @db.Timestamptz(6)
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  inquiry ReservationInquiry? @relation(fields: [inquiryId], references: [id], onDelete: SetNull)
+
+  @@index([inquiryId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("email_notifications")
+}
+
+model SpamSignal {
+  id                  String   @id @default(uuid()) @db.Uuid
+  inquiryId           String?  @map("inquiry_id") @db.Uuid
+  formIntentId        String?  @map("form_intent_id") @db.Uuid
+  ipAddressHash       String   @map("ip_address_hash")
+  sessionHash         String?  @map("session_hash")
+  honeypotTriggered   Boolean  @default(false) @map("honeypot_triggered")
+  timeOnPageMs        Int?     @map("time_on_page_ms")
+  turnstileSuccess    Boolean? @map("turnstile_success")
+  turnstileAction     String?  @map("turnstile_action")
+  rateLimitTriggered  Boolean  @default(false) @map("rate_limit_triggered")
+  riskScore           Decimal? @map("risk_score") @db.Decimal(5, 2)
+  classification      String
+  metadata            Json?    @db.JsonB
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  inquiry    ReservationInquiry? @relation(fields: [inquiryId], references: [id], onDelete: SetNull)
+  formIntent FormIntent?         @relation(fields: [formIntentId], references: [id], onDelete: SetNull)
+
+  @@index([ipAddressHash])
+  @@index([classification])
+  @@index([createdAt])
+  @@map("spam_signals")
+}
+
+model FormIntent {
+  id           String    @id @default(uuid()) @db.Uuid
+  nonce        String    @unique
+  routeContext String    @map("route_context")
+  propertySlug String?   @map("property_slug")
+  roomSlug     String?   @map("room_slug")
+  issuedAt     DateTime  @map("issued_at") @db.Timestamptz(6)
+  expiresAt    DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt   DateTime? @map("consumed_at") @db.Timestamptz(6)
+  sessionHash  String?   @map("session_hash")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  spamSignals SpamSignal[]
+
+  @@index([nonce])
+  @@index([expiresAt])
+  @@index([sessionHash])
+  @@map("form_intents")
+}
+
+model AuditLog {
+  id               String         @id @default(uuid()) @db.Uuid
+  actorType        AuditActorType @map("actor_type")
+  actorAdminUserId String?        @map("actor_admin_user_id") @db.Uuid
+  action           String
+  resourceType     String         @map("resource_type")
+  resourceId       String?        @map("resource_id") @db.Uuid
+  propertyId       String?        @map("property_id") @db.Uuid
+  inquiryId        String?        @map("inquiry_id") @db.Uuid
+  ipAddressHash    String?        @map("ip_address_hash")
+  metadata         Json?          @db.JsonB
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actorAdminUser AdminUserProfile?  @relation(fields: [actorAdminUserId], references: [id], onDelete: SetNull)
+  property       Property?          @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  inquiry        ReservationInquiry? @relation(fields: [inquiryId], references: [id], onDelete: SetNull)
+
+  @@index([actorAdminUserId])
+  @@index([action])
+  @@index([resourceType])
+  @@index([propertyId])
+  @@index([inquiryId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model AdminSessionAudit {
+  id             String   @id @default(uuid()) @db.Uuid
+  adminUserId    String?  @map("admin_user_id") @db.Uuid
+  eventType      String   @map("event_type")
+  ipAddressHash  String?  @map("ip_address_hash")
+  userAgentHash  String?  @map("user_agent_hash")
+  success        Boolean
+  metadata       Json?    @db.JsonB
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  adminUser AdminUserProfile? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+
+  @@index([adminUserId])
+  @@index([eventType])
+  @@index([createdAt])
+  @@map("admin_session_audits")
+}
