@@ -2,7 +2,11 @@ backend:
   name: github
   repo: Fstacklytics/BestoneHotel
   branch: main
-  base_url: https://api.github.com
+  # Native GitHub OAuth handled by Next.js routes:
+  #   GET /api/auth            -> redirect to GitHub
+  #   GET /api/auth/callback   -> exchange code for token
+  base_url: https://www.bestonehotel.com
+  auth_endpoint: api/auth
 
 media_folder: "apps/web/public/uploads"
 public_folder: "/uploads"

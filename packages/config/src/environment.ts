@@ -27,6 +27,9 @@ export const serverEnvironmentSchema = z.object({
   RESEND_API_KEY: optionalNonEmpty,
   RESEND_FROM_EMAIL: z.string().email().optional().or(z.literal('')),
 
+  GITHUB_OAUTH_CLIENT_ID: optionalNonEmpty,
+  GITHUB_OAUTH_CLIENT_SECRET: optionalNonEmpty,
+
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optionalNonEmpty,
 
@@ -40,7 +43,7 @@ export const serverEnvironmentSchema = z.object({
   PII_ENCRYPTION_KEY_VERSION: z.coerce.number().int().positive().default(1),
   PII_HMAC_PEPPER_BASE64: optionalNonEmpty,
   CSRF_HMAC_SECRET_BASE64: optionalNonEmpty,
-  FORM_INTENT_HMAC_SECRET_BASE64: optionalNonEmpty
+  FORM_INTENT_HMAC_SECRET_BASE64: optionalNonEmpty,
 });
 
 export type ServerEnvironment = z.infer<typeof serverEnvironmentSchema>;
