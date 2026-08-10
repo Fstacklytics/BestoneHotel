@@ -16,9 +16,7 @@ export function PageShell({ eyebrow, title, description, children }: PageShellPr
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="max-w-4xl font-display text-editorial-title">
-          {title}
-        </h1>
+        <h1 className="max-w-4xl font-display text-editorial-title">{title}</h1>
         {description ? (
           <p className="mt-8 max-w-2xl text-lg leading-8 text-text-secondary">{description}</p>
         ) : null}

@@ -1,6 +1,14 @@
 import { Card } from '@bestone/ui';
 
-export function MetricCard({ label, value, detail }: { label: string; value: string | number; detail: string }) {
+export function MetricCard({
+  label,
+  value,
+  detail,
+}: {
+  label: string;
+  value: string | number;
+  detail: string;
+}) {
   return (
     <Card className="space-y-3">
       <p className="text-xs uppercase tracking-[0.2em] text-accent-readable">{label}</p>

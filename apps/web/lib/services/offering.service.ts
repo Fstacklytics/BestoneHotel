@@ -4,13 +4,17 @@ import {
   experiencesByPropertySlugQuery,
   fetchFromSanity,
   filterDiningVenueSummaries,
-  filterExperienceSummaries
+  filterExperienceSummaries,
 } from '@/lib/cms';
 import { mockDiningVenues, mockExperiences } from '../mocks/content-data';
 import { simulateLatency } from './simulated-latency';
 
-export async function getDiningVenuesByPropertySlug(propertySlug: string): Promise<DiningVenueSummary[]> {
-  const cmsVenues = await fetchFromSanity<unknown[]>(diningVenuesByPropertySlugQuery, { propertySlug });
+export async function getDiningVenuesByPropertySlug(
+  propertySlug: string,
+): Promise<DiningVenueSummary[]> {
+  const cmsVenues = await fetchFromSanity<unknown[]>(diningVenuesByPropertySlugQuery, {
+    propertySlug,
+  });
   const mappedVenues = filterDiningVenueSummaries(cmsVenues);
 
   if (mappedVenues && mappedVenues.length > 0) {
@@ -21,9 +25,11 @@ export async function getDiningVenuesByPropertySlug(propertySlug: string): Promi
   return mockDiningVenues.filter((venue) => venue.propertySlug === propertySlug);
 }
 
-export async function getExperiencesByPropertySlug(propertySlug: string): Promise<ExperienceSummary[]> {
+export async function getExperiencesByPropertySlug(
+  propertySlug: string,
+): Promise<ExperienceSummary[]> {
   const cmsExperiences = await fetchFromSanity<unknown[]>(experiencesByPropertySlugQuery, {
-    propertySlug
+    propertySlug,
   });
   const mappedExperiences = filterExperienceSummaries(cmsExperiences);
 

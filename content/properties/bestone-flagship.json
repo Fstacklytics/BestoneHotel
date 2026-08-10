@@ -11,8 +11,17 @@
   "currency": "USD",
   "heroImage": "/uploads/flagship-hero.jpg",
   "amenities": [
-    { "label": "Private Butler Service", "description": "Dedicated round-the-clock bespoke service" },
-    { "label": "Botanical Spa & Thermal Suites", "description": "Holistic treatments inspired by native botanicals" },
-    { "label": "Rooftop Observatory Lounge", "description": "Panoramic skyline views and rare vintage cellars" }
+    {
+      "label": "Private Butler Service",
+      "description": "Dedicated round-the-clock bespoke service"
+    },
+    {
+      "label": "Botanical Spa & Thermal Suites",
+      "description": "Holistic treatments inspired by native botanicals"
+    },
+    {
+      "label": "Rooftop Observatory Lounge",
+      "description": "Panoramic skyline views and rare vintage cellars"
+    }
   ]
 }

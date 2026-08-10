@@ -19,7 +19,11 @@ export function createBase64UrlHmac(value: string, keyMaterial: HmacKeyMaterial)
   return toBase64Url(createHmac('sha256', key).update(value, 'utf8').digest());
 }
 
-export function verifyBase64UrlHmac(value: string, signature: string, keyMaterial: HmacKeyMaterial): boolean {
+export function verifyBase64UrlHmac(
+  value: string,
+  signature: string,
+  keyMaterial: HmacKeyMaterial,
+): boolean {
   const expected = fromBase64Url(createBase64UrlHmac(value, keyMaterial));
   const actual = fromBase64Url(signature);
 

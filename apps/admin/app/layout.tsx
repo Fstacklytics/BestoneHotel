@@ -4,12 +4,12 @@ import './globals.css';
 export const metadata: Metadata = {
   title: {
     default: 'Bestone Admin',
-    template: '%s | Bestone Admin'
+    template: '%s | Bestone Admin',
   },
   robots: {
     index: false,
-    follow: false
-  }
+    follow: false,
+  },
 };
 
 export default function AdminRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

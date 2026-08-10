@@ -8,7 +8,7 @@ const navItems = [
   { href: '/exports', label: 'Exports' },
   { href: '/users', label: 'Users' },
   { href: '/audit', label: 'Audit' },
-  { href: '/settings', label: 'Settings' }
+  { href: '/settings', label: 'Settings' },
 ] as const;
 
 export function AdminShell({ profile, children }: { profile: AdminProfile; children: ReactNode }) {
@@ -37,10 +37,15 @@ export function AdminShell({ profile, children }: { profile: AdminProfile; child
         <header className="sticky top-0 z-30 border-b border-border-subtle bg-surface/90 backdrop-blur-xl">
           <div className="flex min-h-20 items-center justify-between gap-6 px-6 md:px-10">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-accent-readable">{profile.role.replaceAll('_', ' ')}</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-accent-readable">
+                {profile.role.replaceAll('_', ' ')}
+              </p>
               <p className="mt-1 text-sm text-text-secondary">Signed in as {profile.displayName}</p>
             </div>
-            <Link href="/login" className="text-xs font-semibold uppercase tracking-[0.16em] text-text-secondary hover:text-accent-readable">
+            <Link
+              href="/login"
+              className="text-xs font-semibold uppercase tracking-[0.16em] text-text-secondary hover:text-accent-readable"
+            >
               Sign out preview
             </Link>
           </div>

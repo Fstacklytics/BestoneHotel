@@ -25,13 +25,13 @@ export class InquiryRepository {
         guestEmailHmac: input.guestEmailHmac,
         propertyId: input.propertyId,
         checkInDate: input.checkInDate,
-        submittedAt: { gte: input.submittedAfter }
+        submittedAt: { gte: input.submittedAfter },
       },
       select: {
         id: true,
         referenceNumber: true,
-        status: true
-      }
+        status: true,
+      },
     });
   }
 
@@ -44,10 +44,10 @@ export class InquiryRepository {
           ? {
               submittedAt: {
                 ...(filter.submittedFrom ? { gte: filter.submittedFrom } : {}),
-                ...(filter.submittedTo ? { lte: filter.submittedTo } : {})
-              }
+                ...(filter.submittedTo ? { lte: filter.submittedTo } : {}),
+              },
             }
-          : {})
+          : {}),
       },
       orderBy: { submittedAt: 'desc' },
       take: filter.take,
@@ -64,8 +64,8 @@ export class InquiryRepository {
         adults: true,
         children: true,
         submittedAt: true,
-        assignedToAdminUserId: true
-      }
+        assignedToAdminUserId: true,
+      },
     });
   }
 

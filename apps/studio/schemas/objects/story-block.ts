@@ -18,19 +18,45 @@ export const storyBlock = defineType({
           { title: 'Split Text / Image', value: 'splitTextImage' },
           { title: 'Pull Quote', value: 'pullQuote' },
           { title: 'Image Gallery', value: 'imageGallery' },
-          { title: 'CTA', value: 'cta' }
-        ]
+          { title: 'CTA', value: 'cta' },
+        ],
       },
-      validation: (rule) => rule.required()
+      validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string', validation: (rule) => rule.max(80) }),
-    defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (rule) => rule.max(160) }),
+    defineField({
+      name: 'eyebrow',
+      title: 'Eyebrow',
+      type: 'string',
+      validation: (rule) => rule.max(80),
+    }),
+    defineField({
+      name: 'heading',
+      title: 'Heading',
+      type: 'string',
+      validation: (rule) => rule.max(160),
+    }),
     defineField({ name: 'body', title: 'Body', type: 'array', of: [{ type: 'block' }] }),
     defineField({ name: 'image', title: 'Image', type: 'captionedImage' }),
-    defineField({ name: 'images', title: 'Images', type: 'array', of: [{ type: 'captionedImage' }] }),
-    defineField({ name: 'quote', title: 'Quote', type: 'text', rows: 3, validation: (rule) => rule.max(500) }),
-    defineField({ name: 'quoteAttribution', title: 'Quote Attribution', type: 'string', validation: (rule) => rule.max(120) }),
-    defineField({ name: 'cta', title: 'CTA', type: 'ctaBlock' })
+    defineField({
+      name: 'images',
+      title: 'Images',
+      type: 'array',
+      of: [{ type: 'captionedImage' }],
+    }),
+    defineField({
+      name: 'quote',
+      title: 'Quote',
+      type: 'text',
+      rows: 3,
+      validation: (rule) => rule.max(500),
+    }),
+    defineField({
+      name: 'quoteAttribution',
+      title: 'Quote Attribution',
+      type: 'string',
+      validation: (rule) => rule.max(120),
+    }),
+    defineField({ name: 'cta', title: 'CTA', type: 'ctaBlock' }),
   ],
   preview: {
     select: { title: 'heading', subtitle: 'kind', media: 'image.image' },
@@ -38,8 +64,8 @@ export const storyBlock = defineType({
       return {
         title: (typeof selection.title === 'string' ? selection.title : null) || 'Editorial block',
         subtitle: typeof selection.subtitle === 'string' ? selection.subtitle : '',
-        media: selection.media as PreviewValue['media']
+        media: selection.media as PreviewValue['media'],
       };
-    }
-  }
+    },
+  },
 });

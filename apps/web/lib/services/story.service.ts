@@ -5,7 +5,7 @@ import {
   filterStorySummaries,
   isStorySummary,
   storiesQuery,
-  storyBySlugQuery
+  storyBySlugQuery,
 } from '@/lib/cms';
 import { mockStories } from '../mocks/content-data';
 import { MockServiceError, simulateLatency } from './simulated-latency';

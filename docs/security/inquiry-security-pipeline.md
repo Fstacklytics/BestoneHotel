@@ -70,13 +70,13 @@ Created primitives:
 
 ## Bot Handling Rules
 
-| Signal | Handling |
-|---|---|
-| Honeypot populated | Classify as spam or fake success. |
-| Submit under minimum time threshold | High risk; suppress if combined with other signals. |
-| Turnstile failure | Reject or suppress depending aggregate risk. |
-| Rate limit exceeded | Refined 429 for likely human; fake success for clear bot. |
-| Duplicate detected | Return original reference number where appropriate. |
+| Signal                              | Handling                                                  |
+| ----------------------------------- | --------------------------------------------------------- |
+| Honeypot populated                  | Classify as spam or fake success.                         |
+| Submit under minimum time threshold | High risk; suppress if combined with other signals.       |
+| Turnstile failure                   | Reject or suppress depending aggregate risk.              |
+| Rate limit exceeded                 | Refined 429 for likely human; fake success for clear bot. |
+| Duplicate detected                  | Return original reference number where appropriate.       |
 
 ## PII Rules
 

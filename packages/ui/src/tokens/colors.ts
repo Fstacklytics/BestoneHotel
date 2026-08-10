@@ -13,7 +13,7 @@ export const bestoneColorTokens = {
     borderAccent: '173 102 25',
     success: '67 98 56',
     warning: '135 82 28',
-    error: '186 26 26'
+    error: '186 26 26',
   },
   dark: {
     surface: '25 18 12',
@@ -29,6 +29,6 @@ export const bestoneColorTokens = {
     borderAccent: '255 183 121',
     success: '195 203 151',
     warning: '255 183 121',
-    error: '255 180 171'
-  }
+    error: '255 180 171',
+  },
 } as const;

@@ -1,7 +1,11 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { parseServerEnvironment } from '@bestone/config';
-import { createCsrfTokenPair, createSignedFormIntent, verifySignedFormIntent } from '@bestone/security/server';
+import {
+  createCsrfTokenPair,
+  createSignedFormIntent,
+  verifySignedFormIntent,
+} from '@bestone/security/server';
 import { createHoneypotFieldName } from '@/lib/server/inquiry-form-security';
 
 export const runtime = 'nodejs';
@@ -32,7 +36,7 @@ export function GET(request: NextRequest) {
         routeContext: 'inquiry',
         ttlMs: 20 * 60 * 1000,
         ...(propertySlug ? { propertySlug } : {}),
-        ...(roomSlug ? { roomSlug } : {})
+        ...(roomSlug ? { roomSlug } : {}),
       },
       { keyBase64: formIntentSecret },
     );
@@ -43,14 +47,14 @@ export function GET(request: NextRequest) {
     }
 
     const honeypotFieldName = createHoneypotFieldName(verifiedIntent.payload, {
-      keyBase64: formIntentSecret
+      keyBase64: formIntentSecret,
     });
 
     const response = NextResponse.json({
       csrfToken: csrf.formToken,
       formIntent,
       honeypotFieldName,
-      expiresAt: verifiedIntent.payload.expiresAt
+      expiresAt: verifiedIntent.payload.expiresAt,
     });
 
     response.cookies.set('bestone.csrf', csrf.cookieToken, {
@@ -58,7 +62,7 @@ export function GET(request: NextRequest) {
       sameSite: 'strict',
       secure: env.NEXT_PUBLIC_APP_ENV === 'production',
       path: '/',
-      maxAge: 20 * 60
+      maxAge: 20 * 60,
     });
 
     return response;

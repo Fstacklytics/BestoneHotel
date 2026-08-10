@@ -40,7 +40,7 @@ export function encryptPii(plaintext: string, keyMaterial: PiiEncryptionKey): En
     keyVersion: keyMaterial.version,
     ivBase64: iv.toString('base64'),
     ciphertextBase64: ciphertext.toString('base64'),
-    authTagBase64: authTag.toString('base64')
+    authTagBase64: authTag.toString('base64'),
   };
 }
 
@@ -56,13 +56,13 @@ export function decryptPii(payload: EncryptedPiiPayload, keyMaterial: PiiEncrypt
 
   const key = decodeKey(keyMaterial.keyBase64);
   const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(payload.ivBase64, 'base64'), {
-    authTagLength: GCM_AUTH_TAG_BYTES
+    authTagLength: GCM_AUTH_TAG_BYTES,
   });
 
   decipher.setAuthTag(Buffer.from(payload.authTagBase64, 'base64'));
 
   return Buffer.concat([
     decipher.update(Buffer.from(payload.ciphertextBase64, 'base64')),
-    decipher.final()
+    decipher.final(),
   ]).toString('utf8');
 }

@@ -22,44 +22,44 @@ DATABASE_URL='postgresql://user:password@localhost:5432/bestone' npx pnpm@9.15.0
 
 ## Build Results
 
-| App | Result |
-|---|---|
-| Web | Passed |
-| Admin | Passed |
-| Database Prisma validate | Passed |
-| Prisma client generate | Passed |
-| Web type-check | Passed after strict optional fixes |
-| Admin type-check | Passed |
+| App                      | Result                             |
+| ------------------------ | ---------------------------------- |
+| Web                      | Passed                             |
+| Admin                    | Passed                             |
+| Database Prisma validate | Passed                             |
+| Prisma client generate   | Passed                             |
+| Web type-check           | Passed after strict optional fixes |
+| Admin type-check         | Passed                             |
 
 ## Web Routes Reviewed via Runtime HTTP
 
-| Route | HTTP | Primary Heading |
-|---|---:|---|
-| `/` | 200 | A quieter expression of luxury hospitality. |
-| `/collection` | 200 | The Bestone collection. |
-| `/hotels/bestone-aspen` | 200 | Bestone Aspen |
-| `/hotels/bestone-aspen/rooms-and-suites` | 200 | Rooms and suites. |
-| `/hotels/bestone-aspen/rooms-and-suites/summit-suite` | 200 | The Summit Suite |
-| `/hotels/bestone-aspen/dining` | 200 | Dining. |
-| `/hotels/bestone-aspen/experiences` | 200 | Experiences. |
-| `/hotels/bestone-aspen/gallery` | 200 | Gallery. |
-| `/reserve` | 200 | Begin a personal inquiry. |
-| `/stories` | 200 | Editorial journeys from the Bestone collection. |
-| `/dev/design-system` | 200 | Bestone design system foundation. |
+| Route                                                 | HTTP | Primary Heading                                 |
+| ----------------------------------------------------- | ---: | ----------------------------------------------- |
+| `/`                                                   |  200 | A quieter expression of luxury hospitality.     |
+| `/collection`                                         |  200 | The Bestone collection.                         |
+| `/hotels/bestone-aspen`                               |  200 | Bestone Aspen                                   |
+| `/hotels/bestone-aspen/rooms-and-suites`              |  200 | Rooms and suites.                               |
+| `/hotels/bestone-aspen/rooms-and-suites/summit-suite` |  200 | The Summit Suite                                |
+| `/hotels/bestone-aspen/dining`                        |  200 | Dining.                                         |
+| `/hotels/bestone-aspen/experiences`                   |  200 | Experiences.                                    |
+| `/hotels/bestone-aspen/gallery`                       |  200 | Gallery.                                        |
+| `/reserve`                                            |  200 | Begin a personal inquiry.                       |
+| `/stories`                                            |  200 | Editorial journeys from the Bestone collection. |
+| `/dev/design-system`                                  |  200 | Bestone design system foundation.               |
 
 ## Admin Routes Reviewed via Runtime HTTP
 
-| Route | HTTP | Primary Heading |
-|---|---:|---|
-| `/login` | 200 | Secure sign in. |
-| `/mfa` | 200 | Verify access. |
-| `/dashboard` | 200 | Reservations dashboard. |
-| `/inquiries` | 200 | Manual inquiry management. |
-| `/inquiries/inq-001` | 200 | BES-2026-004721 |
-| `/users` | 200 | Admin users. |
-| `/exports` | 200 | Controlled inquiry exports. |
-| `/audit` | 200 | Audit log viewer. |
-| `/settings` | 200 | Operational settings. |
+| Route                | HTTP | Primary Heading             |
+| -------------------- | ---: | --------------------------- |
+| `/login`             |  200 | Secure sign in.             |
+| `/mfa`               |  200 | Verify access.              |
+| `/dashboard`         |  200 | Reservations dashboard.     |
+| `/inquiries`         |  200 | Manual inquiry management.  |
+| `/inquiries/inq-001` |  200 | BES-2026-004721             |
+| `/users`             |  200 | Admin users.                |
+| `/exports`           |  200 | Controlled inquiry exports. |
+| `/audit`             |  200 | Audit log viewer.           |
+| `/settings`          |  200 | Operational settings.       |
 
 ## Inquiry Form Intent Endpoint
 

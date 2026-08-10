@@ -31,11 +31,14 @@ export function createBestoneSanityClient(): SanityClient | null {
     apiVersion: '2026-06-13',
     useCdn: process.env.NEXT_PUBLIC_APP_ENV !== 'development',
     ...(process.env.SANITY_API_READ_TOKEN ? { token: process.env.SANITY_API_READ_TOKEN } : {}),
-    perspective: 'published'
+    perspective: 'published',
   });
 }
 
-export async function fetchFromSanity<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
+export async function fetchFromSanity<T>(
+  query: string,
+  params: Record<string, unknown> = {},
+): Promise<T | null> {
   const client = createBestoneSanityClient();
 
   if (!client) {

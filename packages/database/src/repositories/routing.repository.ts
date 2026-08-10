@@ -16,10 +16,10 @@ export class RoutingRepository {
     return this.db.inquiryRoutingRule.findMany({
       where: {
         status: 'active',
-        OR: [{ propertyId }, { propertyId: null }]
+        OR: [{ propertyId }, { propertyId: null }],
       },
       orderBy: { priority: 'asc' },
-      include: { recipientGroup: { include: { recipients: true } } }
+      include: { recipientGroup: { include: { recipients: true } } },
     });
   }
 
@@ -27,10 +27,10 @@ export class RoutingRepository {
     return this.db.inquiryRecipientGroup.findFirst({
       where: {
         propertyId,
-        isActive: true
+        isActive: true,
       },
       include: { recipients: true },
-      orderBy: { createdAt: 'asc' }
+      orderBy: { createdAt: 'asc' },
     });
   }
 }

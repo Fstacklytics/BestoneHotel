@@ -15,7 +15,7 @@ type PropertyStyle = CSSProperties & {
 
 export default async function PropertyLayout({
   children,
-  params
+  params,
 }: Readonly<{ children: ReactNode; params: { propertySlug: string } }>) {
   try {
     const property = await getPropertyBySlug(params.propertySlug);
@@ -24,7 +24,7 @@ export default async function PropertyLayout({
       '--color-accent-readable': hexToRgbTriplet(property.visualIdentity.primaryColor),
       '--font-display': property.visualIdentity.headingFont,
       '--font-body': property.visualIdentity.bodyFont,
-      '--font-accent': property.visualIdentity.accentFont
+      '--font-accent': property.visualIdentity.accentFont,
     };
 
     return (

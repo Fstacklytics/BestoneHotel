@@ -4,7 +4,7 @@ import {
   fetchFromSanity,
   filterPropertySummaries,
   isPropertySummary,
-  propertyBySlugQuery
+  propertyBySlugQuery,
 } from '@/lib/cms';
 import { mockProperties } from '../mocks/content-data';
 import { MockServiceError, simulateLatency } from './simulated-latency';

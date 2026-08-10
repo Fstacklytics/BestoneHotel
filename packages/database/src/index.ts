@@ -9,5 +9,5 @@ export interface DatabasePackageBoundary {
 
 export const databasePackageBoundary: DatabasePackageBoundary = {
   purpose: 'operational-data-access',
-  phase: 'database-schema'
+  phase: 'database-schema',
 };

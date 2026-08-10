@@ -20,17 +20,17 @@ This execution pass creates the initial source-of-truth planning artifacts:
 
 ## Current Execution Status
 
-| Area | Status |
-|---|---|
-| Stack decision | Drafted |
-| No-IBE boundary | Drafted |
-| Security model | Drafted |
-| Domain model | Drafted |
-| Access matrix | Drafted |
-| Query access patterns | Drafted |
-| Operational ERD | Drafted in DBML |
-| Security principles mapping | Drafted |
-| Phase gate checklist | Drafted |
+| Area                        | Status          |
+| --------------------------- | --------------- |
+| Stack decision              | Drafted         |
+| No-IBE boundary             | Drafted         |
+| Security model              | Drafted         |
+| Domain model                | Drafted         |
+| Access matrix               | Drafted         |
+| Query access patterns       | Drafted         |
+| Operational ERD             | Drafted in DBML |
+| Security principles mapping | Drafted         |
+| Phase gate checklist        | Drafted         |
 
 ## Required Review Before Phase 1 Scaffold
 

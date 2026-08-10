@@ -6,17 +6,25 @@ import { getPropertyBySlug, getRoomByPropertyAndSlug } from '@/lib/services';
 
 export const revalidate = 120;
 
-export default async function RoomPage({ params }: Readonly<{ params: { propertySlug: string; roomSlug: string } }>) {
+export default async function RoomPage({
+  params,
+}: Readonly<{ params: { propertySlug: string; roomSlug: string } }>) {
   try {
     const [property, room] = await Promise.all([
       getPropertyBySlug(params.propertySlug),
-      getRoomByPropertyAndSlug(params.propertySlug, params.roomSlug)
+      getRoomByPropertyAndSlug(params.propertySlug, params.roomSlug),
     ]);
 
     return (
       <main>
-        <PageShell eyebrow={property.displayName} title={room.name} description={room.shortDescription}>
-          <CtaLink href={`/hotels/${property.slug}/reserve?room=${encodeURIComponent(room.slug)}`}>Inquire About This Room</CtaLink>
+        <PageShell
+          eyebrow={property.displayName}
+          title={room.name}
+          description={room.shortDescription}
+        >
+          <CtaLink href={`/hotels/${property.slug}/reserve?room=${encodeURIComponent(room.slug)}`}>
+            Inquire About This Room
+          </CtaLink>
         </PageShell>
 
         <section className="mx-auto grid max-w-6xl gap-6 px-6 pb-16 md:grid-cols-4 md:px-10">
@@ -26,15 +34,21 @@ export default async function RoomPage({ params }: Readonly<{ params: { property
           </div>
           <div className="border border-border-subtle p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-accent-readable">Guests</p>
-            <p className="mt-2 text-text-primary">{room.maxAdults} adults · {room.maxChildren} children</p>
+            <p className="mt-2 text-text-primary">
+              {room.maxAdults} adults · {room.maxChildren} children
+            </p>
           </div>
           <div className="border border-border-subtle p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-accent-readable">Size</p>
-            <p className="mt-2 text-text-primary">{room.squareFeet ? `${room.squareFeet} sq ft` : 'Upon inquiry'}</p>
+            <p className="mt-2 text-text-primary">
+              {room.squareFeet ? `${room.squareFeet} sq ft` : 'Upon inquiry'}
+            </p>
           </div>
           <div className="border border-border-subtle p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-accent-readable">Views</p>
-            <p className="mt-2 text-text-primary">{room.viewTypes.join(', ') || 'Curated by property'}</p>
+            <p className="mt-2 text-text-primary">
+              {room.viewTypes.join(', ') || 'Curated by property'}
+            </p>
           </div>
         </section>
 
@@ -42,9 +56,14 @@ export default async function RoomPage({ params }: Readonly<{ params: { property
           <section className="mx-auto max-w-6xl px-6 pb-8 md:px-10">
             <div className="border border-border-accent bg-surface-elevated p-6">
               <p className="text-sm text-text-secondary">
-                {room.displayRate.qualifier}: <span className="font-semibold text-text-primary">{room.displayRate.currency} {room.displayRate.amount.toLocaleString()}</span>
+                {room.displayRate.qualifier}:{' '}
+                <span className="font-semibold text-text-primary">
+                  {room.displayRate.currency} {room.displayRate.amount.toLocaleString()}
+                </span>
               </p>
-              <p className="mt-2 text-xs leading-6 text-text-secondary">{room.displayRate.disclaimer}</p>
+              <p className="mt-2 text-xs leading-6 text-text-secondary">
+                {room.displayRate.disclaimer}
+              </p>
             </div>
           </section>
         ) : null}

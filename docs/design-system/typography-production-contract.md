@@ -17,11 +17,11 @@ apps/admin/assets/fonts
 
 Expected production families:
 
-| Role | Family | Weights |
-|---|---|---|
-| Display | Approved Bestone display serif | 300, 400 |
-| Body | Approved Bestone text face | 400, 500 |
-| Accent/UI | Approved Bestone UI sans | 500, 600 |
+| Role      | Family                         | Weights  |
+| --------- | ------------------------------ | -------- |
+| Display   | Approved Bestone display serif | 300, 400 |
+| Body      | Approved Bestone text face     | 400, 500 |
+| Accent/UI | Approved Bestone UI sans       | 500, 600 |
 
 ## Implementation Target
 
@@ -58,15 +58,15 @@ Components should migrate from arbitrary text utilities to these semantic tokens
 
 ## Kerning / Tracking Rules
 
-| Role | Line-height | Letter-spacing | Weight |
-|---|---:|---:|---:|
-| Hero H1 | 0.9 | -0.045em | 300 |
-| Editorial title | 1.0 | -0.035em | 300 |
-| Section heading | 1.04 | -0.03em | 300 |
-| Body editorial | 1.75 | 0 | 400 |
-| Caption luxury | 1.55 | 0.02em | 400 |
-| Eyebrow | 1.4 | 0.20em | 600 |
-| CTA | 1.0 | 0.13em | 600 |
+| Role            | Line-height | Letter-spacing | Weight |
+| --------------- | ----------: | -------------: | -----: |
+| Hero H1         |         0.9 |       -0.045em |    300 |
+| Editorial title |         1.0 |       -0.035em |    300 |
+| Section heading |        1.04 |        -0.03em |    300 |
+| Body editorial  |        1.75 |              0 |    400 |
+| Caption luxury  |        1.55 |         0.02em |    400 |
+| Eyebrow         |         1.4 |         0.20em |    600 |
+| CTA             |         1.0 |         0.13em |    600 |
 
 ## Acceptance Criteria
 

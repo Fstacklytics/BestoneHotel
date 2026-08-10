@@ -57,17 +57,17 @@ apps/admin/lib/mocks/admin-data.ts
 
 ## Future Swap Plan
 
-| Mock Service | Future Source |
-|---|---|
-| `property.service.ts` | Sanity + operational property reference where needed |
-| `room.service.ts` | Sanity |
-| `story.service.ts` | Sanity |
-| `gallery.service.ts` | Sanity + Cloudinary delivery helpers |
-| `offering.service.ts` | Sanity |
-| `inquiry.service.ts` | `/api/inquiries` secure API route |
-| `auth.service.ts` | Supabase Auth + app RBAC profile lookup |
-| `admin-inquiry.service.ts` | Prisma repositories + RBAC enforcement |
-| `admin-user.service.ts` | Prisma repositories + Super Admin authorization |
+| Mock Service               | Future Source                                        |
+| -------------------------- | ---------------------------------------------------- |
+| `property.service.ts`      | Sanity + operational property reference where needed |
+| `room.service.ts`          | Sanity                                               |
+| `story.service.ts`         | Sanity                                               |
+| `gallery.service.ts`       | Sanity + Cloudinary delivery helpers                 |
+| `offering.service.ts`      | Sanity                                               |
+| `inquiry.service.ts`       | `/api/inquiries` secure API route                    |
+| `auth.service.ts`          | Supabase Auth + app RBAC profile lookup              |
+| `admin-inquiry.service.ts` | Prisma repositories + RBAC enforcement               |
+| `admin-user.service.ts`    | Prisma repositories + Super Admin authorization      |
 
 ## Security Notes
 

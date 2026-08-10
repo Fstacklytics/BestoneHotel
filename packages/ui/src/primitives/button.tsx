@@ -13,7 +13,7 @@ const toneClasses: Record<ButtonTone, string> = {
   secondary:
     'border border-border-subtle bg-transparent text-text-primary hover:border-accent-readable transition-colors duration-300 ease-luxury-shift',
   ghost:
-    'border border-transparent bg-transparent text-text-secondary hover:text-accent-readable transition-colors duration-300 ease-luxury-shift'
+    'border border-transparent bg-transparent text-text-secondary hover:text-accent-readable transition-colors duration-300 ease-luxury-shift',
 };
 
 export function Button({ tone = 'primary', className = '', children, ...props }: ButtonProps) {

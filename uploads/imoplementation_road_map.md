@@ -1,4 +1,5 @@
 # Bestone Hotel — Complete Implementation Roadmap
+
 ### Premium Multi-Property Digital Platform | Phase 1 (MVP) Through Scale
 
 ---
@@ -10,6 +11,7 @@
 ## Phase 1: Discovery & Architecture Design
 
 ### Overview
+
 This phase establishes the intellectual and technical foundation upon which all subsequent work is built. No line of code is written without a ratified architecture. The output is a living blueprint — version-controlled, peer-reviewed, and signed off by all principal stakeholders before development begins.
 
 ---
@@ -27,6 +29,7 @@ This phase establishes the intellectual and technical foundation upon which all 
 ### 1.2 Information Architecture & Sitemap Design
 
 **Global Navigation Hierarchy:**
+
 ```
 bestone.com/
 ├── [Brand Landing — Hero Experience]
@@ -65,21 +68,21 @@ bestone.com/
 ```typescript
 // Core Property Entity
 interface Property {
-  id: string;                          // UUID v4 — future IBE foreign key anchor
-  slug: string;                        // URL-safe identifier e.g. "bestone-aspen"
-  legalName: string;                   // Official business name
-  displayName: string;                 // Brand-facing name e.g. "Bestone Aspen"
-  tagline: string;                     // Single-line brand descriptor
-  brand: "bestone";                    // Supports future multi-brand expansion
-  status: "active" | "coming_soon" | "seasonal_closure" | "archived";
+  id: string; // UUID v4 — future IBE foreign key anchor
+  slug: string; // URL-safe identifier e.g. "bestone-aspen"
+  legalName: string; // Official business name
+  displayName: string; // Brand-facing name e.g. "Bestone Aspen"
+  tagline: string; // Single-line brand descriptor
+  brand: 'bestone'; // Supports future multi-brand expansion
+  status: 'active' | 'coming_soon' | 'seasonal_closure' | 'archived';
   locale: {
     address: PostalAddress;
-    coordinates: GeoCoordinates;       // lat/lng for future map integrations
-    timezone: string;                  // IANA timezone identifier
-    currency: CurrencyCode;            // ISO 4217 — IBE readiness
-    locale: string;                    // BCP 47 language tag
+    coordinates: GeoCoordinates; // lat/lng for future map integrations
+    timezone: string; // IANA timezone identifier
+    currency: CurrencyCode; // ISO 4217 — IBE readiness
+    locale: string; // BCP 47 language tag
   };
-  identity: PropertyIdentity;          // Visual brand identity
+  identity: PropertyIdentity; // Visual brand identity
   amenities: AmenityCategory[];
   rooms: Room[];
   diningVenues: DiningVenue[];
@@ -89,7 +92,7 @@ interface Property {
   media: MediaLibrary;
   seo: SEOConfiguration;
   inquiryConfiguration: InquiryConfig; // Phase 1 inquiry routing rules
-  ibeConfiguration?: IBEConfig;        // Phase 2+ — nullable in Phase 1
+  ibeConfiguration?: IBEConfig; // Phase 2+ — nullable in Phase 1
   metadata: EntityMetadata;
 }
 
@@ -99,26 +102,26 @@ interface PropertyIdentity {
   secondaryColor: HexColor;
   accentColor: HexColor;
   fontFamily: {
-    heading: string;                   // e.g., "Cormorant Garamond"
-    body: string;                      // e.g., "Jost"
-    accent: string;                    // e.g., "Playfair Display SC"
+    heading: string; // e.g., "Cormorant Garamond"
+    body: string; // e.g., "Jost"
+    accent: string; // e.g., "Playfair Display SC"
   };
   logoVariants: {
     primary: MediaAsset;
     reversed: MediaAsset;
     monogram: MediaAsset;
   };
-  heroNarrative: string;              // Long-form property story for hero overlay
+  heroNarrative: string; // Long-form property story for hero overlay
 }
 
 // Room Entity — Structured for future IBE rate plan mapping
 interface Room {
-  id: string;                          // UUID v4
-  propertyId: string;                  // Foreign key to Property
+  id: string; // UUID v4
+  propertyId: string; // Foreign key to Property
   slug: string;
   name: string;
-  category: RoomCategory;              // "suite" | "deluxe" | "signature" | "villa"
-  ibeRoomTypeCode?: string;            // NULLABLE — future IBE room type code field
+  category: RoomCategory; // "suite" | "deluxe" | "signature" | "villa"
+  ibeRoomTypeCode?: string; // NULLABLE — future IBE room type code field
   squareFeet: number;
   maxOccupancy: OccupancySpec;
   bedConfiguration: BedConfig[];
@@ -127,11 +130,12 @@ interface Room {
   featuredAmenities: string[];
   description: RichTextContent;
   media: MediaLibrary;
-  startingFromRate?: {                 // Display-only, non-live pricing (Phase 1)
+  startingFromRate?: {
+    // Display-only, non-live pricing (Phase 1)
     amount: number;
     currency: CurrencyCode;
-    qualifier: string;                 // e.g., "Starting from, per night"
-    disclaimer: string;               // "Rates subject to availability. Contact us to reserve."
+    qualifier: string; // e.g., "Starting from, per night"
+    disclaimer: string; // "Rates subject to availability. Contact us to reserve."
   };
   seo: SEOConfiguration;
 }
@@ -142,43 +146,43 @@ interface Room {
 ```typescript
 // Reservation Inquiry — Primary lead capture entity
 interface ReservationInquiry {
-  id: string;                          // UUID v4
-  referenceNumber: string;             // Human-readable e.g. "BES-2024-000847"
+  id: string; // UUID v4
+  referenceNumber: string; // Human-readable e.g. "BES-2024-000847"
   submittedAt: ISO8601DateTime;
   status: InquiryStatus;
-  channel: "web_form" | "email" | "phone_callback";
-  
+  channel: 'web_form' | 'email' | 'phone_callback';
+
   // Property targeting
   targetPropertyId: string;
   targetPropertyName: string;
-  targetRoomId?: string;               // If guest came from room detail page
+  targetRoomId?: string; // If guest came from room detail page
   targetRoomName?: string;
-  
+
   // Guest profile
   guest: {
     firstName: string;
     lastName: string;
-    email: string;                     // Encrypted at rest
-    phone?: string;                    // Encrypted at rest
-    country: string;                   // ISO 3166-1 alpha-2
-    preferredContactMethod: "email" | "phone" | "whatsapp";
+    email: string; // Encrypted at rest
+    phone?: string; // Encrypted at rest
+    country: string; // ISO 3166-1 alpha-2
+    preferredContactMethod: 'email' | 'phone' | 'whatsapp';
     preferredContactTime?: string;
   };
-  
+
   // Stay parameters
   stayDetails: {
     checkInDate: ISO8601Date;
     checkOutDate: ISO8601Date;
-    nights: number;                    // Computed, stored for query performance
+    nights: number; // Computed, stored for query performance
     adults: number;
     children: number;
     childrenAges?: number[];
     specialOccasion?: OccasionType;
-    specialRequests?: string;          // Max 2000 chars, sanitized
-    budgetIndicator?: BudgetRange;     // Optional qualification field
-    packageInterest?: string[];        // e.g., ["honeymoon", "spa_package"]
+    specialRequests?: string; // Max 2000 chars, sanitized
+    budgetIndicator?: BudgetRange; // Optional qualification field
+    packageInterest?: string[]; // e.g., ["honeymoon", "spa_package"]
   };
-  
+
   // Attribution & analytics
   attribution: {
     utmSource?: string;
@@ -186,36 +190,36 @@ interface ReservationInquiry {
     utmCampaign?: string;
     referrer?: string;
     userAgent: string;
-    ipAddress: string;                 // Hashed for GDPR compliance
+    ipAddress: string; // Hashed for GDPR compliance
     sessionId: string;
   };
-  
+
   // Compliance
   compliance: {
     gdprConsentGiven: boolean;
     gdprConsentTimestamp: ISO8601DateTime;
     marketingOptIn: boolean;
-    dataRetentionExpiry: ISO8601Date;  // Default: 36 months post-submission
+    dataRetentionExpiry: ISO8601Date; // Default: 36 months post-submission
   };
-  
+
   // CRM readiness
-  crmSyncStatus?: "pending" | "synced" | "failed" | "not_applicable";
-  crmRecordId?: string;                // Phase 2 CRM integration hook
-  assignedTo?: string;                 // Staff member UUID for Phase 2 assignment
-  internalNotes?: string;             // Staff-only field, not logged in audit trail as guest data
+  crmSyncStatus?: 'pending' | 'synced' | 'failed' | 'not_applicable';
+  crmRecordId?: string; // Phase 2 CRM integration hook
+  assignedTo?: string; // Staff member UUID for Phase 2 assignment
+  internalNotes?: string; // Staff-only field, not logged in audit trail as guest data
   followUpScheduledAt?: ISO8601DateTime;
 }
 
-type InquiryStatus = 
-  | "submitted"          // Initial state
-  | "acknowledged"       // Auto-confirmation sent
-  | "under_review"       // Staff reviewing
-  | "responded"          // Staff has replied
-  | "awaiting_guest"     // Awaiting guest response
-  | "converted"          // Booking confirmed
-  | "lost"               // Guest did not proceed
-  | "duplicate"          // Identified as duplicate submission
-  | "spam";              // Flagged by honeypot or rate limiter
+type InquiryStatus =
+  | 'submitted' // Initial state
+  | 'acknowledged' // Auto-confirmation sent
+  | 'under_review' // Staff reviewing
+  | 'responded' // Staff has replied
+  | 'awaiting_guest' // Awaiting guest response
+  | 'converted' // Booking confirmed
+  | 'lost' // Guest did not proceed
+  | 'duplicate' // Identified as duplicate submission
+  | 'spam'; // Flagged by honeypot or rate limiter
 ```
 
 ---
@@ -224,21 +228,21 @@ type InquiryStatus =
 
 #### Technology Stack Selection & Rationale
 
-| Layer | Technology | Rationale |
-|---|---|---|
-| **Frontend Framework** | Next.js 14 (App Router) | SSG/ISR for performance, SEO, and scalable routing |
-| **Language** | TypeScript (strict mode) | Type safety across all entity models |
-| **Styling** | Tailwind CSS + CSS Custom Properties | Per-property theming via CSS variables |
-| **CMS** | Sanity.io (hosted) | Structured content, GROQ queries, real-time preview |
-| **Database** | PostgreSQL 16 (via Supabase or RDS) | ACID compliance for inquiry records |
-| **ORM** | Prisma | Type-safe DB access, migration management |
-| **File Storage** | Cloudinary | Luxury-grade image transformation pipeline |
-| **Email Service** | Postmark | Transactional email with delivery guarantees |
-| **Auth (Admin)** | NextAuth.js + Supabase Auth | Secure admin dashboard access |
-| **Hosting** | Vercel (Edge Network) | Global CDN, ISR, preview deployments |
-| **Search** | Algolia (Phase 2 placeholder) | Property/experience search capability |
-| **Monitoring** | Datadog + Sentry | Performance + error tracking |
-| **Analytics** | Plausible Analytics | Privacy-compliant, GDPR-safe |
+| Layer                  | Technology                           | Rationale                                           |
+| ---------------------- | ------------------------------------ | --------------------------------------------------- |
+| **Frontend Framework** | Next.js 14 (App Router)              | SSG/ISR for performance, SEO, and scalable routing  |
+| **Language**           | TypeScript (strict mode)             | Type safety across all entity models                |
+| **Styling**            | Tailwind CSS + CSS Custom Properties | Per-property theming via CSS variables              |
+| **CMS**                | Sanity.io (hosted)                   | Structured content, GROQ queries, real-time preview |
+| **Database**           | PostgreSQL 16 (via Supabase or RDS)  | ACID compliance for inquiry records                 |
+| **ORM**                | Prisma                               | Type-safe DB access, migration management           |
+| **File Storage**       | Cloudinary                           | Luxury-grade image transformation pipeline          |
+| **Email Service**      | Postmark                             | Transactional email with delivery guarantees        |
+| **Auth (Admin)**       | NextAuth.js + Supabase Auth          | Secure admin dashboard access                       |
+| **Hosting**            | Vercel (Edge Network)                | Global CDN, ISR, preview deployments                |
+| **Search**             | Algolia (Phase 2 placeholder)        | Property/experience search capability               |
+| **Monitoring**         | Datadog + Sentry                     | Performance + error tracking                        |
+| **Analytics**          | Plausible Analytics                  | Privacy-compliant, GDPR-safe                        |
 
 #### Architecture Diagram (Described)
 
@@ -280,6 +284,7 @@ type InquiryStatus =
 ### 1.5 Security Posture Design
 
 **Threat Model for Phase 1:**
+
 - **Primary attack surfaces:** Inquiry form submission endpoint, admin dashboard, CMS webhook endpoints
 - **Data sensitivity classification:** Guest PII (High), inquiry content (Medium), property content (Low)
 
@@ -333,7 +338,9 @@ Infrastructure:
 ---
 
 ### Estimated Timeline — Phase 1
+
 **Duration: 4 Weeks (Weeks 1–4)**
+
 - Week 1: Stakeholder workshops, brand immersion, competitor audit
 - Week 2: IA design, data modeling, architecture drafting
 - Week 3: Security posture design, stack validation, ADR writing
@@ -343,26 +350,26 @@ Infrastructure:
 
 ### Critical Dependencies & Risks — Phase 1
 
-| Risk | Severity | Likelihood | Mitigation |
-|---|---|---|---|
-| Stakeholder unavailability during brand workshops | High | Medium | Schedule all sessions at project kickoff, record all workshops, require minimum quorum for sign-off |
-| Brand identity assets not production-ready (low-res logos, incomplete guidelines) | High | High | Asset audit in Week 1; contract creative agency for asset production if gap exists |
-| Multi-property scope creep (additional properties added mid-discovery) | Medium | Medium | Lock property count at Phase Gate; additional properties are documented as Phase 1.5 scope |
-| Disagreement on CMS platform (internal IT preference vs. headless CMS) | Medium | Low | Present scored evaluation matrix of 3 CMS options (Sanity, Contentful, Prismic) in ADR |
-| GDPR/privacy requirements discovered late causing rework | High | Low | Engage privacy counsel in Week 1; integrate compliance requirements into data model before any code |
+| Risk                                                                              | Severity | Likelihood | Mitigation                                                                                          |
+| --------------------------------------------------------------------------------- | -------- | ---------- | --------------------------------------------------------------------------------------------------- |
+| Stakeholder unavailability during brand workshops                                 | High     | Medium     | Schedule all sessions at project kickoff, record all workshops, require minimum quorum for sign-off |
+| Brand identity assets not production-ready (low-res logos, incomplete guidelines) | High     | High       | Asset audit in Week 1; contract creative agency for asset production if gap exists                  |
+| Multi-property scope creep (additional properties added mid-discovery)            | Medium   | Medium     | Lock property count at Phase Gate; additional properties are documented as Phase 1.5 scope          |
+| Disagreement on CMS platform (internal IT preference vs. headless CMS)            | Medium   | Low        | Present scored evaluation matrix of 3 CMS options (Sanity, Contentful, Prismic) in ADR              |
+| GDPR/privacy requirements discovered late causing rework                          | High     | Low        | Engage privacy counsel in Week 1; integrate compliance requirements into data model before any code |
 
 ---
 
 ### Required Team Roles — Phase 1
 
-| Role | Allocation | Responsibility |
-|---|---|---|
-| Principal Systems Architect | 100% | Data modeling, architecture decisions, ADR authorship |
-| Senior Project Manager | 100% | Workshop facilitation, stakeholder management, risk register |
-| Lead UX Strategist | 75% | IA design, persona mapping, journey mapping |
-| Senior Security Engineer | 50% | Threat modeling, security controls specification |
-| DevOps / Infrastructure Engineer | 50% | Monorepo setup, CI/CD, IaC templates |
-| Brand Consultant (Client-side) | 25% | Brand validation, asset provision |
+| Role                             | Allocation | Responsibility                                               |
+| -------------------------------- | ---------- | ------------------------------------------------------------ |
+| Principal Systems Architect      | 100%       | Data modeling, architecture decisions, ADR authorship        |
+| Senior Project Manager           | 100%       | Workshop facilitation, stakeholder management, risk register |
+| Lead UX Strategist               | 75%        | IA design, persona mapping, journey mapping                  |
+| Senior Security Engineer         | 50%        | Threat modeling, security controls specification             |
+| DevOps / Infrastructure Engineer | 50%        | Monorepo setup, CI/CD, IaC templates                         |
+| Brand Consultant (Client-side)   | 25%        | Brand validation, asset provision                            |
 
 ---
 
@@ -371,6 +378,7 @@ Infrastructure:
 ## Phase 2: MVP / Phase 1 Development
 
 ### Overview
+
 This phase transforms the architectural blueprint into a functioning, production-quality digital product. Development is sprint-based (2-week sprints), with a living staging environment updated continuously. The final output is a feature-complete, performance-optimized, fully content-managed platform ready for QA entry.
 
 ---
@@ -494,17 +502,17 @@ model Property {
 model ReservationInquiry {
   id              String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   referenceNumber String        @unique @default(dbgenerated("'BES-' || TO_CHAR(NOW(), 'YYYY') || '-' || LPAD(nextval('inquiry_ref_seq')::TEXT, 6, '0')"))
-  
+
   // Property association
   property        Property      @relation(fields: [propertyId], references: [id])
   propertyId      String        @db.Uuid
   targetRoomId    String?       // Sanity room document ID (no FK — CMS managed)
   targetRoomName  String?
-  
+
   // Status
   status          InquiryStatus @default(submitted)
   channel         String        @default("web_form")
-  
+
   // Guest PII — encrypted at column level via application-layer encryption
   // Raw values NEVER stored in plaintext
   guestFirstName      String
@@ -515,7 +523,7 @@ model ReservationInquiry {
   guestCountry        String                  @db.Char(2)   // ISO 3166-1
   preferredContact    String                  @default("email")
   preferredContactTime String?
-  
+
   // Stay details
   checkInDate         DateTime               @db.Date
   checkOutDate        DateTime               @db.Date
@@ -527,7 +535,7 @@ model ReservationInquiry {
   specialRequests     String?                @db.VarChar(2000)
   budgetIndicator     String?
   packageInterest     String[]
-  
+
   // Attribution
   utmSource           String?
   utmMedium           String?
@@ -536,31 +544,31 @@ model ReservationInquiry {
   userAgent           String?
   ipAddressHashed     String                 // SHA-256 hashed, not reversible
   sessionId           String
-  
+
   // Compliance
   gdprConsent         Boolean                @default(false)
   gdprConsentAt       DateTime
   marketingOptIn      Boolean                @default(false)
   dataRetentionExpiry DateTime               // Set to now() + 3 years on insert
-  
+
   // CRM readiness hooks (nullable, unused in Phase 1)
   crmSyncStatus       CrmSyncStatus?
   crmRecordId         String?
-  
+
   // Staff operations
   assignedToUserId    String?                @db.Uuid
   internalNotes       String?
   followUpAt          DateTime?
   respondedAt         DateTime?
-  
+
   // Timestamps
   submittedAt         DateTime               @default(now())
   updatedAt           DateTime               @updatedAt
-  
+
   // Relations
   auditLogs           InquiryAuditLog[]
   emailNotifications  EmailNotification[]
-  
+
   @@index([propertyId])
   @@index([status])
   @@index([submittedAt])
@@ -579,7 +587,7 @@ enum InquiryStatus {
   lost
   duplicate
   spam
-  
+
   @@map("inquiry_status")
 }
 
@@ -588,7 +596,7 @@ enum CrmSyncStatus {
   synced
   failed
   not_applicable
-  
+
   @@map("crm_sync_status")
 }
 
@@ -605,7 +613,7 @@ model InquiryAuditLog {
   newValue    Json?
   metadata    Json?
   createdAt   DateTime           @default(now())
-  
+
   @@index([inquiryId])
   @@index([createdAt])
   @@map("inquiry_audit_logs")
@@ -624,7 +632,7 @@ model EmailNotification {
   status          String             @default("queued")  // queued | sent | failed | bounced
   sentAt          DateTime?
   createdAt       DateTime           @default(now())
-  
+
   @@index([inquiryId])
   @@map("email_notifications")
 }
@@ -641,10 +649,10 @@ model AdminUser {
   lastLoginAt   DateTime?
   createdAt     DateTime              @default(now())
   updatedAt     DateTime              @updatedAt
-  
+
   propertyAccess PropertyAdminAccess[]
   sessions       AdminSession[]
-  
+
   @@map("admin_users")
 }
 
@@ -653,7 +661,7 @@ enum AdminRole {
   property_manager
   reservations_agent
   content_editor
-  
+
   @@map("admin_role")
 }
 
@@ -663,7 +671,7 @@ model PropertyAdminAccess {
   userId     String    @db.Uuid
   property   Property  @relation(fields: [propertyId], references: [id])
   propertyId String    @db.Uuid
-  
+
   @@unique([userId, propertyId])
   @@map("property_admin_access")
 }
@@ -677,7 +685,7 @@ model AdminSession {
   createdAt DateTime  @default(now())
   ipAddress String
   userAgent String
-  
+
   @@index([token])
   @@index([userId])
   @@map("admin_sessions")
@@ -707,10 +715,26 @@ export const property = {
   ],
   fields: [
     // Identity Group
-    { name: 'displayName', type: 'string', group: 'identity', validation: Rule => Rule.required() },
+    {
+      name: 'displayName',
+      type: 'string',
+      group: 'identity',
+      validation: (Rule) => Rule.required(),
+    },
     { name: 'slug', type: 'slug', options: { source: 'displayName' }, group: 'identity' },
-    { name: 'tagline', type: 'string', group: 'identity', description: 'Single line. Max 80 chars.' },
-    { name: 'brandNarrative', type: 'text', group: 'identity', rows: 5, description: 'Hero overlay copy. Max 200 chars.' },
+    {
+      name: 'tagline',
+      type: 'string',
+      group: 'identity',
+      description: 'Single line. Max 80 chars.',
+    },
+    {
+      name: 'brandNarrative',
+      type: 'text',
+      group: 'identity',
+      rows: 5,
+      description: 'Hero overlay copy. Max 200 chars.',
+    },
     {
       name: 'visualIdentity',
       type: 'object',
@@ -719,44 +743,55 @@ export const property = {
         { name: 'primaryColor', type: 'string', description: 'Hex code e.g. #1A1A2E' },
         { name: 'secondaryColor', type: 'string' },
         { name: 'accentColor', type: 'string' },
-        { name: 'headingFont', type: 'string', options: { list: ['Cormorant Garamond', 'Playfair Display', 'Libre Baskerville', 'EB Garamond'] } },
+        {
+          name: 'headingFont',
+          type: 'string',
+          options: {
+            list: ['Cormorant Garamond', 'Playfair Display', 'Libre Baskerville', 'EB Garamond'],
+          },
+        },
         { name: 'logoLight', type: 'image', options: { hotspot: true } },
         { name: 'logoDark', type: 'image', options: { hotspot: true } },
         { name: 'logoMonogram', type: 'image', options: { hotspot: true } },
-      ]
+      ],
     },
-    
+
     // Content Group
-    { name: 'heroVideoUrl', type: 'url', group: 'content', description: 'Cloudinary video URL (MP4, max 30s, <15MB)' },
+    {
+      name: 'heroVideoUrl',
+      type: 'url',
+      group: 'content',
+      description: 'Cloudinary video URL (MP4, max 30s, <15MB)',
+    },
     { name: 'heroImage', type: 'image', group: 'content', options: { hotspot: true } },
     {
       name: 'storyBlocks',
       type: 'array',
       group: 'content',
       of: [{ type: 'storyBlock' }],
-      description: 'Editorial content blocks that tell the property story. Min 3, max 8.'
+      description: 'Editorial content blocks that tell the property story. Min 3, max 8.',
     },
-    
+
     // Amenities Group
     {
       name: 'amenityCategories',
       type: 'array',
       group: 'amenities',
-      of: [{ type: 'amenityCategory' }]
+      of: [{ type: 'amenityCategory' }],
     },
     {
       name: 'diningVenues',
       type: 'array',
       group: 'amenities',
-      of: [{ type: 'diningVenue' }]
+      of: [{ type: 'diningVenue' }],
     },
     {
       name: 'experienceOfferings',
       type: 'array',
       group: 'amenities',
-      of: [{ type: 'experience' }]
+      of: [{ type: 'experience' }],
     },
-    
+
     // SEO Group
     {
       name: 'seo',
@@ -768,28 +803,53 @@ export const property = {
         { name: 'ogImage', type: 'image' },
         { name: 'canonicalUrl', type: 'url' },
         { name: 'noIndex', type: 'boolean', initialValue: false },
-      ]
+      ],
     },
-    
+
     // Configuration Group
-    { name: 'dbPropertyId', type: 'string', group: 'configuration', description: 'UUID from PostgreSQL properties table. Set on property creation.' },
-    { name: 'status', type: 'string', group: 'configuration', options: { list: ['active', 'coming_soon', 'seasonal_closure'] }, initialValue: 'active' },
+    {
+      name: 'dbPropertyId',
+      type: 'string',
+      group: 'configuration',
+      description: 'UUID from PostgreSQL properties table. Set on property creation.',
+    },
+    {
+      name: 'status',
+      type: 'string',
+      group: 'configuration',
+      options: { list: ['active', 'coming_soon', 'seasonal_closure'] },
+      initialValue: 'active',
+    },
     {
       name: 'inquiryConfig',
       type: 'object',
       group: 'configuration',
       fields: [
-        { name: 'notificationEmail', type: 'string', description: 'Reservations team email for this property' },
+        {
+          name: 'notificationEmail',
+          type: 'string',
+          description: 'Reservations team email for this property',
+        },
         { name: 'autoReplyEnabled', type: 'boolean', initialValue: true },
-        { name: 'leadTimeMinDays', type: 'number', initialValue: 2, description: 'Minimum days advance notice for inquiry' },
-        { name: 'customFormFields', type: 'array', of: [{ type: 'string' }], description: 'Additional custom fields for property-specific inquiries' },
-      ]
+        {
+          name: 'leadTimeMinDays',
+          type: 'number',
+          initialValue: 2,
+          description: 'Minimum days advance notice for inquiry',
+        },
+        {
+          name: 'customFormFields',
+          type: 'array',
+          of: [{ type: 'string' }],
+          description: 'Additional custom fields for property-specific inquiries',
+        },
+      ],
     },
   ],
   preview: {
-    select: { title: 'displayName', subtitle: 'status', media: 'heroImage' }
-  }
-}
+    select: { title: 'displayName', subtitle: 'status', media: 'heroImage' },
+  },
+};
 ```
 
 #### Room Schema
@@ -801,17 +861,46 @@ export const room = {
   title: 'Room / Suite',
   type: 'document',
   fields: [
-    { name: 'property', type: 'reference', to: [{ type: 'property' }], validation: Rule => Rule.required() },
-    { name: 'name', type: 'string', validation: Rule => Rule.required() },
+    {
+      name: 'property',
+      type: 'reference',
+      to: [{ type: 'property' }],
+      validation: (Rule) => Rule.required(),
+    },
+    { name: 'name', type: 'string', validation: (Rule) => Rule.required() },
     { name: 'slug', type: 'slug', options: { source: 'name' } },
-    { name: 'category', type: 'string', options: { list: ['Standard', 'Deluxe', 'Superior', 'Junior Suite', 'Suite', 'Signature Suite', 'Villa', 'Penthouse'] } },
+    {
+      name: 'category',
+      type: 'string',
+      options: {
+        list: [
+          'Standard',
+          'Deluxe',
+          'Superior',
+          'Junior Suite',
+          'Suite',
+          'Signature Suite',
+          'Villa',
+          'Penthouse',
+        ],
+      },
+    },
     // IBE-readiness field — populated in Phase 2 during IBE integration
-    { name: 'ibeRoomTypeCode', type: 'string', description: '⚠️ Phase 2 IBE Integration: Leave blank in Phase 1. Will store IBE room type code for rate plan mapping.' },
+    {
+      name: 'ibeRoomTypeCode',
+      type: 'string',
+      description:
+        '⚠️ Phase 2 IBE Integration: Leave blank in Phase 1. Will store IBE room type code for rate plan mapping.',
+    },
     { name: 'squareFeet', type: 'number' },
-    { name: 'maxOccupancy', type: 'object', fields: [
-      { name: 'adults', type: 'number' },
-      { name: 'children', type: 'number' },
-    ]},
+    {
+      name: 'maxOccupancy',
+      type: 'object',
+      fields: [
+        { name: 'adults', type: 'number' },
+        { name: 'children', type: 'number' },
+      ],
+    },
     { name: 'bedConfiguration', type: 'string' },
     { name: 'viewType', type: 'array', of: [{ type: 'string' }] },
     { name: 'shortDescription', type: 'text', rows: 3 },
@@ -825,17 +914,21 @@ export const room = {
         { name: 'amount', type: 'number' },
         { name: 'currency', type: 'string', initialValue: 'USD' },
         { name: 'qualifier', type: 'string', initialValue: 'Starting from, per night' },
-        { name: 'disclaimer', type: 'string', initialValue: 'Rates subject to availability. Contact us to reserve.' },
+        {
+          name: 'disclaimer',
+          type: 'string',
+          initialValue: 'Rates subject to availability. Contact us to reserve.',
+        },
         { name: 'showRate', type: 'boolean', initialValue: true },
-      ]
+      ],
     },
     { name: 'heroImage', type: 'image', options: { hotspot: true } },
     { name: 'gallery', type: 'array', of: [{ type: 'captionedImage' }] },
     { name: 'sortOrder', type: 'number', description: 'Lower number appears first' },
     { name: 'isPublished', type: 'boolean', initialValue: false },
     { name: 'seo', type: 'seoFields' },
-  ]
-}
+  ],
+};
 ```
 
 ---
@@ -843,6 +936,7 @@ export const room = {
 ### 2.4 Frontend Development — Performance Optimization Strategy
 
 **Target Performance Metrics (Luxury Standard):**
+
 - Largest Contentful Paint (LCP): < 1.8 seconds on 4G connection
 - Cumulative Layout Shift (CLS): < 0.05
 - Interaction to Next Paint (INP): < 100ms
@@ -867,7 +961,7 @@ export default async function PropertyLayout({
   params: { propertySlug: string }
 }) {
   const property = await getPropertyBySlug(params.propertySlug)
-  
+
   // CSS custom properties injected at layout level
   // Eliminates JS-based theming flicker; no hydration mismatch
   const cssVariables = {
@@ -903,30 +997,30 @@ export async function generateStaticParams() {
 
 export const imageTransforms = {
   // Hero images: WebP with AVIF fallback, progressive loading
-  hero: (publicId: string) => 
+  hero: (publicId: string) =>
     `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/` +
     `f_auto,q_auto:best,w_auto,dpr_auto,c_fill,g_auto/` +
     `e_improve,e_sharpen:30/${publicId}`,
-  
+
   // Room gallery: Multiple breakpoint variants
   roomGallery: (publicId: string, width: number) =>
     `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/` +
     `f_auto,q_auto:good,w_${width},c_fill,g_auto,ar_4:3/${publicId}`,
-  
+
   // Thumbnail grid: Low quality for quick paint, progressive enhancement
   thumbnail: (publicId: string) =>
     `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/` +
     `f_auto,q_auto:eco,w_600,c_fill,g_auto/${publicId}`,
-  
+
   // LQIP (Low Quality Image Placeholder) for blur-up effect
   lqip: (publicId: string) =>
     `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/` +
     `f_auto,q_1,w_50,e_blur:1000/${publicId}`,
-}
+};
 
 // Preload critical hero assets in document head
 // apps/web/app/hotels/[propertySlug]/page.tsx
-import { headers } from 'next/headers'
+import { headers } from 'next/headers';
 
 // Inject Link: preload headers for hero images
 // Eliminates LCP delay for above-the-fold imagery
@@ -944,7 +1038,7 @@ import { headers } from 'next/headers'
   src: url('/fonts/CormorantGaramond-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
-  font-display: swap;   /* Prevents invisible text during load */
+  font-display: swap; /* Prevents invisible text during load */
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC;
 }
 
@@ -963,18 +1057,18 @@ import { useEffect, useState } from 'react'
 
 export function HeroSection({ videoUrl, heroImage }: HeroProps) {
   const [shouldPlayVideo, setShouldPlayVideo] = useState(false)
-  
+
   useEffect(() => {
     // Check connection quality before loading video
     const connection = (navigator as any).connection
-    const isSlowConnection = connection?.saveData || 
+    const isSlowConnection = connection?.saveData ||
       ['slow-2g', '2g', '3g'].includes(connection?.effectiveType)
-    
+
     if (!isSlowConnection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShouldPlayVideo(true)
     }
   }, [])
-  
+
   return (
     <section className="hero-section" role="banner">
       {shouldPlayVideo ? (
@@ -1008,30 +1102,33 @@ export function HeroSection({ videoUrl, heroImage }: HeroProps) {
 ```typescript
 // apps/web/app/api/inquiries/route.ts
 
-import { NextRequest, NextResponse } from 'next/server'
-import { z } from 'zod'
-import { prisma } from '@/lib/db/client'
-import { encryptPII, hashForDeduplication } from '@/lib/encryption'
-import { sendInquiryConfirmation, notifyReservationsTeam } from '@/lib/email'
-import { rateLimit } from '@/lib/rate-limiter'
-import { detectSpam } from '@/lib/spam-detection'
-import { generateReferenceNumber } from '@/lib/utils'
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { prisma } from '@/lib/db/client';
+import { encryptPII, hashForDeduplication } from '@/lib/encryption';
+import { sendInquiryConfirmation, notifyReservationsTeam } from '@/lib/email';
+import { rateLimit } from '@/lib/rate-limiter';
+import { detectSpam } from '@/lib/spam-detection';
+import { generateReferenceNumber } from '@/lib/utils';
 
 // Strict Zod validation schema — mirrors TypeScript types
 const InquirySubmissionSchema = z.object({
   propertyId: z.string().uuid(),
   targetRoomId: z.string().optional(),
-  
+
   guest: z.object({
     firstName: z.string().min(1).max(100).trim(),
     lastName: z.string().min(1).max(100).trim(),
     email: z.string().email().toLowerCase().trim(),
-    phone: z.string().regex(/^\+?[\d\s\-()]{7,20}$/).optional(),
+    phone: z
+      .string()
+      .regex(/^\+?[\d\s\-()]{7,20}$/)
+      .optional(),
     country: z.string().length(2).toUpperCase(),
     preferredContact: z.enum(['email', 'phone', 'whatsapp']).default('email'),
     preferredContactTime: z.string().max(100).optional(),
   }),
-  
+
   stayDetails: z.object({
     checkInDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     checkOutDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -1040,16 +1137,18 @@ const InquirySubmissionSchema = z.object({
     childrenAges: z.array(z.number().int().min(0).max(17)).optional(),
     specialOccasion: z.string().max(100).optional(),
     specialRequests: z.string().max(2000).optional(),
-    budgetIndicator: z.enum(['under_500', '500_1000', '1000_2500', '2500_plus', 'prefer_not_to_say']).optional(),
+    budgetIndicator: z
+      .enum(['under_500', '500_1000', '1000_2500', '2500_plus', 'prefer_not_to_say'])
+      .optional(),
     packageInterest: z.array(z.string()).max(10).optional(),
   }),
-  
+
   // Honeypot field — must be empty for legitimate submissions
   _hp: z.string().max(0, 'Bot detected'),
-  
+
   // Time-on-page check — reject if form submitted in < 5 seconds
   _formStartTime: z.number(),
-  
+
   attribution: z.object({
     utmSource: z.string().optional(),
     utmMedium: z.string().optional(),
@@ -1057,84 +1156,87 @@ const InquirySubmissionSchema = z.object({
     referrer: z.string().url().optional().or(z.literal('')),
     sessionId: z.string(),
   }),
-  
+
   compliance: z.object({
     gdprConsent: z.literal(true, { errorMap: () => ({ message: 'GDPR consent is required' }) }),
     marketingOptIn: z.boolean().default(false),
   }),
-})
+});
 
 export async function POST(request: NextRequest) {
   try {
     // 1. Rate limiting — per IP, 5 submissions per hour
-    const rateLimitResult = await rateLimit(request, { 
+    const rateLimitResult = await rateLimit(request, {
       windowMs: 60 * 60 * 1000,
       max: 5,
-      identifier: 'inquiry-submission'
-    })
+      identifier: 'inquiry-submission',
+    });
     if (!rateLimitResult.success) {
-      return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
     }
-    
+
     // 2. Parse and validate body
-    const body = await request.json()
-    const validationResult = InquirySubmissionSchema.safeParse(body)
-    
+    const body = await request.json();
+    const validationResult = InquirySubmissionSchema.safeParse(body);
+
     if (!validationResult.success) {
       return NextResponse.json(
         { error: 'Invalid form data', details: validationResult.error.flatten() },
-        { status: 400 }
-      )
+        { status: 400 },
+      );
     }
-    
-    const data = validationResult.data
-    
+
+    const data = validationResult.data;
+
     // 3. Bot detection checks
-    const timeOnPage = Date.now() - data._formStartTime
+    const timeOnPage = Date.now() - data._formStartTime;
     if (timeOnPage < 5000) {
       // Log as suspected bot but return success to avoid enumeration
-      await logSuspectedBot(request, data)
-      return NextResponse.json({ referenceNumber: generateReferenceNumber() }, { status: 200 })
+      await logSuspectedBot(request, data);
+      return NextResponse.json({ referenceNumber: generateReferenceNumber() }, { status: 200 });
     }
-    
-    const isSpam = await detectSpam(data, request)
+
+    const isSpam = await detectSpam(data, request);
     if (isSpam.confidence > 0.8) {
-      await logSuspectedBot(request, data)
-      return NextResponse.json({ referenceNumber: generateReferenceNumber() }, { status: 200 })
+      await logSuspectedBot(request, data);
+      return NextResponse.json({ referenceNumber: generateReferenceNumber() }, { status: 200 });
     }
-    
+
     // 4. Check for duplicate submission (same email + property + check-in date)
-    const emailHmac = hashForDeduplication(data.guest.email)
+    const emailHmac = hashForDeduplication(data.guest.email);
     const existingInquiry = await prisma.reservationInquiry.findFirst({
       where: {
         guestEmailHmac: emailHmac,
         propertyId: data.propertyId,
         checkInDate: new Date(data.stayDetails.checkInDate),
         submittedAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) }, // Last 24h
-      }
-    })
-    
+      },
+    });
+
     if (existingInquiry) {
       // Return the existing reference number — idempotent behavior
-      return NextResponse.json({ 
-        referenceNumber: existingInquiry.referenceNumber,
-        duplicate: true 
-      }, { status: 200 })
+      return NextResponse.json(
+        {
+          referenceNumber: existingInquiry.referenceNumber,
+          duplicate: true,
+        },
+        { status: 200 },
+      );
     }
-    
+
     // 5. Encrypt PII
-    const emailEncrypted = await encryptPII(data.guest.email)
-    const phoneEncrypted = data.guest.phone ? await encryptPII(data.guest.phone) : null
-    
+    const emailEncrypted = await encryptPII(data.guest.email);
+    const phoneEncrypted = data.guest.phone ? await encryptPII(data.guest.phone) : null;
+
     // 6. Calculate nights
-    const checkIn = new Date(data.stayDetails.checkInDate)
-    const checkOut = new Date(data.stayDetails.checkOutDate)
-    const nights = Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24))
-    
+    const checkIn = new Date(data.stayDetails.checkInDate);
+    const checkOut = new Date(data.stayDetails.checkOutDate);
+    const nights = Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24));
+
     if (nights < 1 || nights > 365) {
-      return NextResponse.json({ error: 'Invalid stay duration' }, { status: 400 })
+      return NextResponse.json({ error: 'Invalid stay duration' }, { status: 400 });
     }
-    
+
     // 7. Create inquiry record
     const inquiry = await prisma.reservationInquiry.create({
       data: {
@@ -1142,7 +1244,7 @@ export async function POST(request: NextRequest) {
         targetRoomId: data.targetRoomId,
         status: 'submitted',
         channel: 'web_form',
-        
+
         guestFirstName: data.guest.firstName,
         guestLastName: data.guest.lastName,
         guestEmailEncrypted: emailEncrypted,
@@ -1151,7 +1253,7 @@ export async function POST(request: NextRequest) {
         guestCountry: data.guest.country,
         preferredContact: data.guest.preferredContact,
         preferredContactTime: data.guest.preferredContactTime,
-        
+
         checkInDate: checkIn,
         checkOutDate: checkOut,
         nights,
@@ -1162,33 +1264,33 @@ export async function POST(request: NextRequest) {
         specialRequests: data.stayDetails.specialRequests,
         budgetIndicator: data.stayDetails.budgetIndicator,
         packageInterest: data.stayDetails.packageInterest ?? [],
-        
+
         utmSource: data.attribution.utmSource,
         utmMedium: data.attribution.utmMedium,
         utmCampaign: data.attribution.utmCampaign,
         referrer: data.attribution.referrer,
         userAgent: request.headers.get('user-agent') ?? '',
         ipAddressHashed: hashForDeduplication(
-          request.headers.get('x-forwarded-for')?.split(',')[0] ?? ''
+          request.headers.get('x-forwarded-for')?.split(',')[0] ?? '',
         ),
         sessionId: data.attribution.sessionId,
-        
+
         gdprConsent: data.compliance.gdprConsent,
         gdprConsentAt: new Date(),
         marketingOptIn: data.compliance.marketingOptIn,
         dataRetentionExpiry: new Date(Date.now() + 3 * 365 * 24 * 60 * 60 * 1000),
-        
+
         auditLogs: {
           create: {
             actorType: 'system',
             action: 'INQUIRY_SUBMITTED',
             newValue: { status: 'submitted', channel: 'web_form' },
-          }
-        }
+          },
+        },
       },
-      include: { property: true }
-    })
-    
+      include: { property: true },
+    });
+
     // 8. Trigger async email notifications (non-blocking)
     // Using background jobs (Vercel Edge Functions / Inngest)
     await Promise.all([
@@ -1205,22 +1307,21 @@ export async function POST(request: NextRequest) {
         inquiryId: inquiry.id,
         referenceNumber: inquiry.referenceNumber,
         propertyId: data.propertyId,
-      })
-    ])
-    
+      }),
+    ]);
+
     // 9. Return success — never expose internal IDs to client
     return NextResponse.json(
       { referenceNumber: inquiry.referenceNumber, status: 'submitted' },
-      { status: 201 }
-    )
-    
+      { status: 201 },
+    );
   } catch (error) {
     // Log to Sentry, return generic error to client
-    console.error('[INQUIRY_SUBMISSION_ERROR]', error)
+    console.error('[INQUIRY_SUBMISSION_ERROR]', error);
     return NextResponse.json(
       { error: 'An error occurred. Please try again or call us directly.' },
-      { status: 500 }
-    )
+      { status: 500 },
+    );
   }
 }
 ```
@@ -1246,43 +1347,44 @@ export async function POST(request: NextRequest) {
 ---
 
 ### Estimated Timeline — Phase 2
+
 **Duration: 10 Weeks (Weeks 5–14)**
 
-| Sprint | Weeks | Focus |
-|---|---|---|
-| Sprint 1 | 5–6 | Monorepo, DS foundations, property layout system, CMS schema setup |
-| Sprint 2 | 7–8 | Homepage, Collection page, Property landing pages (all properties) |
-| Sprint 3 | 9–10 | Room detail pages, Dining, Experiences, Wellness pages |
-| Sprint 4 | 11–12 | Inquiry form (frontend + API), Admin dashboard |
+| Sprint   | Weeks | Focus                                                                    |
+| -------- | ----- | ------------------------------------------------------------------------ |
+| Sprint 1 | 5–6   | Monorepo, DS foundations, property layout system, CMS schema setup       |
+| Sprint 2 | 7–8   | Homepage, Collection page, Property landing pages (all properties)       |
+| Sprint 3 | 9–10  | Room detail pages, Dining, Experiences, Wellness pages                   |
+| Sprint 4 | 11–12 | Inquiry form (frontend + API), Admin dashboard                           |
 | Sprint 5 | 13–14 | Editorial/Stories, remaining static pages, performance optimization pass |
 
 ---
 
 ### Critical Dependencies & Risks — Phase 2
 
-| Risk | Severity | Likelihood | Mitigation |
-|---|---|---|---|
-| Photography assets not delivered on schedule by client | Critical | High | Content-first sprint planning; use placeholder Unsplash imagery in development; hard deadline for asset delivery set at Sprint 3 start |
-| Per-property CSS theming causing visual inconsistency | High | Medium | Design system token audit every sprint; Chromatic visual regression testing from Sprint 1 |
-| Admin dashboard scope expanding to include CRM features | High | Medium | Strict Sprint 1 scope lock; CRM is explicitly Phase 3 — document in writing |
-| Database schema changes needed after Sprint 2 | Medium | Medium | Schema review gate before Sprint 3; all Prisma migrations reviewed by architect |
-| GDPR consent flow rejected by privacy counsel | High | Low | Legal review of consent flow design in Sprint 1; no form ships without sign-off |
-| Slow Sanity API response times on cold start | Medium | Low | Implement Sanity CDN + stale-while-revalidate caching; cache GROQ responses at edge |
+| Risk                                                    | Severity | Likelihood | Mitigation                                                                                                                             |
+| ------------------------------------------------------- | -------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Photography assets not delivered on schedule by client  | Critical | High       | Content-first sprint planning; use placeholder Unsplash imagery in development; hard deadline for asset delivery set at Sprint 3 start |
+| Per-property CSS theming causing visual inconsistency   | High     | Medium     | Design system token audit every sprint; Chromatic visual regression testing from Sprint 1                                              |
+| Admin dashboard scope expanding to include CRM features | High     | Medium     | Strict Sprint 1 scope lock; CRM is explicitly Phase 3 — document in writing                                                            |
+| Database schema changes needed after Sprint 2           | Medium   | Medium     | Schema review gate before Sprint 3; all Prisma migrations reviewed by architect                                                        |
+| GDPR consent flow rejected by privacy counsel           | High     | Low        | Legal review of consent flow design in Sprint 1; no form ships without sign-off                                                        |
+| Slow Sanity API response times on cold start            | Medium   | Low        | Implement Sanity CDN + stale-while-revalidate caching; cache GROQ responses at edge                                                    |
 
 ---
 
 ### Required Team Roles — Phase 2
 
-| Role | Allocation | Responsibility |
-|---|---|---|
-| Lead Frontend Engineer | 100% | Architecture, performance, component system leadership |
-| Senior Frontend Engineer (x2) | 100% each | Page development, form implementation |
-| Senior Backend Engineer | 100% | API routes, database, encryption, email service |
-| UI/UX Designer | 100% | Design system, page designs, interaction prototyping |
-| CMS Content Architect | 75% | Sanity schema design, content entry, query optimization |
-| DevOps Engineer | 50% | CI/CD pipelines, staging environment, monitoring setup |
-| Senior Project Manager | 100% | Sprint ceremonies, risk management, stakeholder demos |
-| QA Engineer | 50% | Test plan writing, regression suite setup |
+| Role                          | Allocation | Responsibility                                          |
+| ----------------------------- | ---------- | ------------------------------------------------------- |
+| Lead Frontend Engineer        | 100%       | Architecture, performance, component system leadership  |
+| Senior Frontend Engineer (x2) | 100% each  | Page development, form implementation                   |
+| Senior Backend Engineer       | 100%       | API routes, database, encryption, email service         |
+| UI/UX Designer                | 100%       | Design system, page designs, interaction prototyping    |
+| CMS Content Architect         | 75%        | Sanity schema design, content entry, query optimization |
+| DevOps Engineer               | 50%        | CI/CD pipelines, staging environment, monitoring setup  |
+| Senior Project Manager        | 100%       | Sprint ceremonies, risk management, stakeholder demos   |
+| QA Engineer                   | 50%        | Test plan writing, regression suite setup               |
 
 ---
 
@@ -1291,6 +1393,7 @@ export async function POST(request: NextRequest) {
 ## Phase 3: Testing, QA & Security Audits
 
 ### Overview
+
 No luxury hospitality platform launches under the Bestone brand without meeting the most rigorous quality standards. This phase runs in parallel with the final 2 weeks of development (Phase 2 Sprint 5) and extends 4 weeks beyond development completion. It encompasses functional testing, performance stress testing, penetration testing, accessibility auditing, and brand alignment review — each conducted by the appropriate specialist.
 
 ---
@@ -1325,102 +1428,101 @@ No luxury hospitality platform launches under the Bestone brand without meeting 
 ```typescript
 // tests/e2e/inquiry-submission.spec.ts
 
-import { test, expect } from '@playwright/test'
+import { test, expect } from '@playwright/test';
 
 test.describe('Inquiry Form — Critical Path', () => {
-  
   test('Guest can submit a complete reservation inquiry', async ({ page }) => {
-    await page.goto('/hotels/bestone-aspen/reserve')
-    
+    await page.goto('/hotels/bestone-aspen/reserve');
+
     // Verify property is pre-selected
-    await expect(page.getByTestId('selected-property')).toHaveText('Bestone Aspen')
-    
+    await expect(page.getByTestId('selected-property')).toHaveText('Bestone Aspen');
+
     // Fill form
-    await page.fill('[name="guest.firstName"]', 'Alexandra')
-    await page.fill('[name="guest.lastName"]', 'Whitmore')
-    await page.fill('[name="guest.email"]', 'awhitmore@example.com')
-    await page.selectOption('[name="guest.country"]', 'US')
-    await page.fill('[name="stayDetails.checkInDate"]', '2025-03-15')
-    await page.fill('[name="stayDetails.checkOutDate"]', '2025-03-22')
-    await page.fill('[name="stayDetails.adults"]', '2')
-    
+    await page.fill('[name="guest.firstName"]', 'Alexandra');
+    await page.fill('[name="guest.lastName"]', 'Whitmore');
+    await page.fill('[name="guest.email"]', 'awhitmore@example.com');
+    await page.selectOption('[name="guest.country"]', 'US');
+    await page.fill('[name="stayDetails.checkInDate"]', '2025-03-15');
+    await page.fill('[name="stayDetails.checkOutDate"]', '2025-03-22');
+    await page.fill('[name="stayDetails.adults"]', '2');
+
     // Accept GDPR consent
-    await page.check('[name="compliance.gdprConsent"]')
-    
+    await page.check('[name="compliance.gdprConsent"]');
+
     // Wait minimum time (simulate human behavior)
-    await page.waitForTimeout(6000)
-    
+    await page.waitForTimeout(6000);
+
     // Submit
-    await page.click('[data-testid="submit-inquiry"]')
-    
+    await page.click('[data-testid="submit-inquiry"]');
+
     // Verify confirmation
-    await expect(page.getByTestId('confirmation-reference')).toBeVisible()
-    await expect(page.getByTestId('confirmation-reference')).toHaveText(/^BES-\d{4}-\d{6}$/)
-    
+    await expect(page.getByTestId('confirmation-reference')).toBeVisible();
+    await expect(page.getByTestId('confirmation-reference')).toHaveText(/^BES-\d{4}-\d{6}$/);
+
     // Verify no IBE redirect occurs
-    await expect(page.url()).not.toContain('booking')
-    await expect(page.url()).not.toContain('ibe')
-    await expect(page.url()).not.toContain('reservation')
-  })
+    await expect(page.url()).not.toContain('booking');
+    await expect(page.url()).not.toContain('ibe');
+    await expect(page.url()).not.toContain('reservation');
+  });
 
   test('Bot detection rejects rapid form submission', async ({ page }) => {
-    await page.goto('/reserve')
-    
+    await page.goto('/reserve');
+
     // Fill form instantly (bot simulation)
     await page.evaluate(() => {
-      (window as any).__formStartTime = Date.now() - 2000 // Only 2 seconds
-    })
-    
-    await page.fill('[name="guest.email"]', 'bot@example.com')
-    await page.check('[name="compliance.gdprConsent"]')
-    await page.click('[data-testid="submit-inquiry"]')
-    
+      (window as any).__formStartTime = Date.now() - 2000; // Only 2 seconds
+    });
+
+    await page.fill('[name="guest.email"]', 'bot@example.com');
+    await page.check('[name="compliance.gdprConsent"]');
+    await page.click('[data-testid="submit-inquiry"]');
+
     // Bot should still get a "success" response (honeypot behavior)
     // But verify no real DB record was created
-    await expect(page.getByTestId('confirmation-reference')).toBeVisible()
+    await expect(page.getByTestId('confirmation-reference')).toBeVisible();
     // Backend verification via admin API would confirm no real record
-  })
+  });
 
   test('Honeypot field rejects bot submissions', async ({ page }) => {
-    await page.goto('/reserve')
+    await page.goto('/reserve');
     await page.evaluate(() => {
-      const hp = document.querySelector('[name="_hp"]') as HTMLInputElement
-      if (hp) hp.value = 'I am a bot'
-    })
-    await page.fill('[name="guest.email"]', 'bot@example.com')
-    await page.check('[name="compliance.gdprConsent"]')
-    await page.click('[data-testid="submit-inquiry"]')
-    
+      const hp = document.querySelector('[name="_hp"]') as HTMLInputElement;
+      if (hp) hp.value = 'I am a bot';
+    });
+    await page.fill('[name="guest.email"]', 'bot@example.com');
+    await page.check('[name="compliance.gdprConsent"]');
+    await page.click('[data-testid="submit-inquiry"]');
+
     // Should receive success but no real record created
-    await expect(page.getByTestId('confirmation-reference')).toBeVisible()
-  })
+    await expect(page.getByTestId('confirmation-reference')).toBeVisible();
+  });
 
   test('GDPR consent required for submission', async ({ page }) => {
-    await page.goto('/reserve')
-    await page.fill('[name="guest.firstName"]', 'Test')
-    await page.fill('[name="guest.email"]', 'test@example.com')
-    
+    await page.goto('/reserve');
+    await page.fill('[name="guest.firstName"]', 'Test');
+    await page.fill('[name="guest.email"]', 'test@example.com');
+
     // Don't check GDPR consent
-    await page.click('[data-testid="submit-inquiry"]')
-    
+    await page.click('[data-testid="submit-inquiry"]');
+
     // Should show validation error
-    await expect(page.getByTestId('gdpr-error')).toBeVisible()
-    await expect(page.getByTestId('gdpr-error')).toContainText('consent is required')
-  })
-  
+    await expect(page.getByTestId('gdpr-error')).toBeVisible();
+    await expect(page.getByTestId('gdpr-error')).toContainText('consent is required');
+  });
+
   test('Rate limiting prevents more than 5 submissions per hour', async ({ page }) => {
     // Submit 5 inquiries
     for (let i = 0; i < 5; i++) {
-      await page.goto('/reserve')
+      await page.goto('/reserve');
       // ... fill and submit
     }
-    
+
     // 6th submission should be rate limited
-    await page.goto('/reserve')
+    await page.goto('/reserve');
     // ... fill and submit
-    await expect(page.getByTestId('rate-limit-message')).toBeVisible()
-  })
-})
+    await expect(page.getByTestId('rate-limit-message')).toBeVisible();
+  });
+});
 
 test.describe('Property Visual Identity', () => {
   test('Each property page loads with correct brand colors', async ({ page }) => {
@@ -1428,20 +1530,21 @@ test.describe('Property Visual Identity', () => {
       { slug: 'bestone-aspen', primaryColor: '#1A1A2E' },
       { slug: 'bestone-charleston', primaryColor: '#2C5F2E' },
       { slug: 'bestone-napa', primaryColor: '#722F37' },
-    ]
-    
+    ];
+
     for (const property of properties) {
-      await page.goto(`/hotels/${property.slug}`)
-      
+      await page.goto(`/hotels/${property.slug}`);
+
       const primaryColor = await page.evaluate(() => {
         return getComputedStyle(document.documentElement)
-          .getPropertyValue('--color-primary').trim()
-      })
-      
-      expect(primaryColor).toBe(property.primaryColor)
+          .getPropertyValue('--color-primary')
+          .trim();
+      });
+
+      expect(primaryColor).toBe(property.primaryColor);
     }
-  })
-})
+  });
+});
 ```
 
 ---
@@ -1454,40 +1557,40 @@ test.describe('Property Visual Identity', () => {
 // tests/performance/load-test.js
 // k6 load test simulating luxury traffic spike (e.g., press coverage event)
 
-import http from 'k6/http'
-import { check, sleep } from 'k6'
-import { Rate, Trend } from 'k6/metrics'
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+import { Rate, Trend } from 'k6/metrics';
 
-const inquiryFailRate = new Rate('inquiry_failure_rate')
-const pageLoadTime = new Trend('page_load_time')
+const inquiryFailRate = new Rate('inquiry_failure_rate');
+const pageLoadTime = new Trend('page_load_time');
 
 export const options = {
   stages: [
-    { duration: '2m', target: 50 },     // Ramp up to 50 concurrent users
-    { duration: '5m', target: 200 },    // Spike to 200 concurrent users (press event simulation)
-    { duration: '5m', target: 200 },    // Sustain peak load
-    { duration: '2m', target: 50 },     // Scale down
-    { duration: '1m', target: 0 },      // Full ramp down
+    { duration: '2m', target: 50 }, // Ramp up to 50 concurrent users
+    { duration: '5m', target: 200 }, // Spike to 200 concurrent users (press event simulation)
+    { duration: '5m', target: 200 }, // Sustain peak load
+    { duration: '2m', target: 50 }, // Scale down
+    { duration: '1m', target: 0 }, // Full ramp down
   ],
   thresholds: {
-    'http_req_duration': ['p(95)<2000'],     // 95th percentile under 2 seconds
-    'http_req_failed': ['rate<0.01'],        // Less than 1% error rate
-    'inquiry_failure_rate': ['rate<0.005'],  // Less than 0.5% inquiry failure rate
-    'page_load_time': ['p(99)<3000'],        // 99th percentile page load under 3 seconds
+    http_req_duration: ['p(95)<2000'], // 95th percentile under 2 seconds
+    http_req_failed: ['rate<0.01'], // Less than 1% error rate
+    inquiry_failure_rate: ['rate<0.005'], // Less than 0.5% inquiry failure rate
+    page_load_time: ['p(99)<3000'], // 99th percentile page load under 3 seconds
   },
-}
+};
 
 export default function () {
   // 1. Homepage load
-  const homeRes = http.get('https://staging.bestone.com/')
-  check(homeRes, { 'homepage status 200': (r) => r.status === 200 })
-  pageLoadTime.add(homeRes.timings.duration)
-  sleep(2)
+  const homeRes = http.get('https://staging.bestone.com/');
+  check(homeRes, { 'homepage status 200': (r) => r.status === 200 });
+  pageLoadTime.add(homeRes.timings.duration);
+  sleep(2);
 
   // 2. Property page load
-  const propertyRes = http.get('https://staging.bestone.com/hotels/bestone-aspen')
-  check(propertyRes, { 'property page status 200': (r) => r.status === 200 })
-  sleep(3)
+  const propertyRes = http.get('https://staging.bestone.com/hotels/bestone-aspen');
+  check(propertyRes, { 'property page status 200': (r) => r.status === 200 });
+  sleep(3);
 
   // 3. Inquiry submission
   const inquiryPayload = JSON.stringify({
@@ -1509,25 +1612,24 @@ export default function () {
     _formStartTime: Date.now() - 30000,
     attribution: { sessionId: `k6-${Date.now()}` },
     compliance: { gdprConsent: true, marketingOptIn: false },
-  })
+  });
 
-  const inquiryRes = http.post(
-    'https://staging.bestone.com/api/inquiries',
-    inquiryPayload,
-    { headers: { 'Content-Type': 'application/json' } }
-  )
+  const inquiryRes = http.post('https://staging.bestone.com/api/inquiries', inquiryPayload, {
+    headers: { 'Content-Type': 'application/json' },
+  });
 
-  inquiryFailRate.add(inquiryRes.status !== 201)
+  inquiryFailRate.add(inquiryRes.status !== 201);
   check(inquiryRes, {
     'inquiry created': (r) => r.status === 201,
     'reference number returned': (r) => JSON.parse(r.body).referenceNumber?.startsWith('BES-'),
-  })
+  });
 
-  sleep(5)
+  sleep(5);
 }
 ```
 
 **Acceptance Thresholds for Launch:**
+
 - All Core Web Vitals in "Good" range on WebPageTest (Cable + Mobile 4G)
 - k6 load test passes all thresholds at 200 concurrent users
 - Database connection pool does not saturate under peak load (monitor via Prisma metrics)
@@ -1668,7 +1770,9 @@ Device & Browser Matrix:
 ---
 
 ### Estimated Timeline — Phase 3
+
 **Duration: 4 Weeks (Weeks 15–18)**
+
 - Week 15: Functional QA, E2E test completion, initial accessibility scan
 - Week 16: Performance stress testing, security pen test (external vendor)
 - Week 17: Brand alignment review, bug fixing sprint
@@ -1678,29 +1782,29 @@ Device & Browser Matrix:
 
 ### Critical Dependencies & Risks — Phase 3
 
-| Risk | Severity | Likelihood | Mitigation |
-|---|---|---|---|
-| Critical security vulnerability discovered requiring architectural change | Critical | Low | Maintain 2-week buffer in overall timeline; architect on standby for emergency remediation |
-| Performance targets not met due to third-party script bloat | High | Medium | Audit all third-party scripts in Week 15; eliminate or defer any non-essential scripts |
-| Brand alignment QA reveals major design inconsistencies requiring redesign | High | Medium | Mid-Phase 2 brand alignment checkpoint at Sprint 3 reduces this risk significantly |
-| WCAG failures require significant form/UI redesign | Medium | Low | Accessibility review at component level in Phase 2 Sprint 1 reduces this risk |
-| Pen test vendor unavailability at required timeline | Medium | Medium | Engage pen test vendor at Phase 2 Sprint 3 (6 weeks before needed); obtain booking confirmation |
+| Risk                                                                       | Severity | Likelihood | Mitigation                                                                                      |
+| -------------------------------------------------------------------------- | -------- | ---------- | ----------------------------------------------------------------------------------------------- |
+| Critical security vulnerability discovered requiring architectural change  | Critical | Low        | Maintain 2-week buffer in overall timeline; architect on standby for emergency remediation      |
+| Performance targets not met due to third-party script bloat                | High     | Medium     | Audit all third-party scripts in Week 15; eliminate or defer any non-essential scripts          |
+| Brand alignment QA reveals major design inconsistencies requiring redesign | High     | Medium     | Mid-Phase 2 brand alignment checkpoint at Sprint 3 reduces this risk significantly              |
+| WCAG failures require significant form/UI redesign                         | Medium   | Low        | Accessibility review at component level in Phase 2 Sprint 1 reduces this risk                   |
+| Pen test vendor unavailability at required timeline                        | Medium   | Medium     | Engage pen test vendor at Phase 2 Sprint 3 (6 weeks before needed); obtain booking confirmation |
 
 ---
 
 ### Required Team Roles — Phase 3
 
-| Role | Allocation | Responsibility |
-|---|---|---|
-| Senior QA Engineer | 100% | Test plan execution, defect management, regression |
-| Junior QA Engineer | 100% | Manual testing, cross-browser matrix, device testing |
-| Performance Engineer | 100% | Stress tests, Lighthouse optimization, CDN tuning |
-| External Pen Test Team | 100% (contracted 2 weeks) | Full security assessment, report delivery |
-| Accessibility Specialist | 50% | WCAG audit, screen reader testing |
-| Creative Director (Client-side) | 50% | Brand alignment review, copy sign-off |
-| Senior Frontend Engineer | 50% | Bug fixes, performance tuning |
-| Senior Backend Engineer | 50% | Security finding remediation, API optimization |
-| Senior Project Manager | 100% | QA coordination, bug triage, launch readiness |
+| Role                            | Allocation                | Responsibility                                       |
+| ------------------------------- | ------------------------- | ---------------------------------------------------- |
+| Senior QA Engineer              | 100%                      | Test plan execution, defect management, regression   |
+| Junior QA Engineer              | 100%                      | Manual testing, cross-browser matrix, device testing |
+| Performance Engineer            | 100%                      | Stress tests, Lighthouse optimization, CDN tuning    |
+| External Pen Test Team          | 100% (contracted 2 weeks) | Full security assessment, report delivery            |
+| Accessibility Specialist        | 50%                       | WCAG audit, screen reader testing                    |
+| Creative Director (Client-side) | 50%                       | Brand alignment review, copy sign-off                |
+| Senior Frontend Engineer        | 50%                       | Bug fixes, performance tuning                        |
+| Senior Backend Engineer         | 50%                       | Security finding remediation, API optimization       |
+| Senior Project Manager          | 100%                      | QA coordination, bug triage, launch readiness        |
 
 ---
 
@@ -1709,6 +1813,7 @@ Device & Browser Matrix:
 ## Phase 4: Deployment & Launch Strategy
 
 ### Overview
+
 The deployment strategy for Bestone Hotel's platform is engineered for zero business disruption, global performance from Day 1, and a controlled brand experience rollout. Given the luxury context, there is zero tolerance for downtime, broken experiences, or a chaotic "big bang" launch.
 
 ---
@@ -1847,13 +1952,13 @@ jobs:
         run: |
           # Check that the latest QA gate issue is closed in Linear/GitHub
           echo "Manual verification: QA gate sign-off required"
-      
+
       - name: Run final type check
         run: pnpm type-check
-      
+
       - name: Run full test suite
         run: pnpm test:ci
-      
+
       - name: Check bundle size budget
         run: pnpm bundlesize
         # Fails if any JS bundle exceeds defined budget (e.g., 150kb per page)
@@ -1917,12 +2022,14 @@ jobs:
 ### 4.3 Zero-Downtime Deployment Architecture
 
 **Vercel Atomic Deployments:**
+
 - Each `git push` to main generates an immutable deployment artifact
 - Production traffic switches atomically to new deployment only after successful build
 - Previous deployment URL remains accessible for instant rollback (`vercel rollback` command restores traffic in < 30 seconds)
 - No server restart, no request drop, no 502 window
 
 **Database Migration Safety Protocol:**
+
 ```
 Phase A (Before new code):
 ├── Run only additive migrations (ADD COLUMN, CREATE INDEX, CREATE TABLE)
@@ -1947,6 +2054,7 @@ NEVER in a single deployment:
 ### 4.4 Launch Runbook
 
 **T-72 Hours:**
+
 - [ ] Final content entry and proofing completed in Sanity production workspace
 - [ ] All property photography uploaded and approved in Cloudinary production
 - [ ] DNS TTL reduced to 300 seconds (5 min) to allow rapid propagation during cutover
@@ -1957,6 +2065,7 @@ NEVER in a single deployment:
 - [ ] PagerDuty on-call rotation set for launch week
 
 **T-24 Hours:**
+
 - [ ] Staging environment frozen — no further changes
 - [ ] Production deployment initiated
 - [ ] Full smoke test suite run against production URL
@@ -1967,6 +2076,7 @@ NEVER in a single deployment:
 - [ ] SSL certificate validity confirmed (auto-renewed via Let's Encrypt on Vercel)
 
 **T-0 (Launch Moment):**
+
 - [ ] DNS A/CNAME record updated from old site to Cloudflare → Vercel
 - [ ] Monitor DNS propagation via dnspropagation.net
 - [ ] Monitor Datadog real-time dashboard for error rates and response times
@@ -1975,6 +2085,7 @@ NEVER in a single deployment:
 - [ ] Leadership notification sent (Slack + email)
 
 **T+2 Hours (Post-Launch Validation):**
+
 - [ ] Complete end-to-end inquiry submission on production with real email confirmation
 - [ ] Verify inquiry appears in admin dashboard
 - [ ] Verify reservations team received notification email
@@ -1982,6 +2093,7 @@ NEVER in a single deployment:
 - [ ] Confirm all Cloudflare cache rules functioning correctly (`CF-Cache-Status: HIT`)
 
 **Rollback Protocol (if P0 issue discovered):**
+
 ```bash
 # Immediate rollback — 30 seconds
 vercel rollback [previous-deployment-url]
@@ -2012,7 +2124,9 @@ pnpm prisma migrate resolve --rolled-back [migration-name]
 ---
 
 ### Estimated Timeline — Phase 4
+
 **Duration: 2 Weeks (Weeks 19–20)**
+
 - Week 19: Production environment setup, pipeline validation, pre-launch content finalization
 - Week 20: Launch execution, monitoring, post-launch validation, stabilization
 
@@ -2020,26 +2134,26 @@ pnpm prisma migrate resolve --rolled-back [migration-name]
 
 ### Critical Dependencies & Risks — Phase 4
 
-| Risk | Severity | Likelihood | Mitigation |
-|---|---|---|---|
-| DNS propagation delay causing extended brand site unavailability | High | Low | Pre-reduce TTL 72h before launch; use Cloudflare Anycast for near-instant propagation |
-| Production database migration failure mid-deployment | Critical | Low | Strict additive-only migration policy; test on production-identical staging DB first |
-| Cloudflare caching serving stale content immediately post-launch | Medium | Medium | Automated cache purge in deployment pipeline; spot-check with `curl -I` for cache headers |
-| Traffic spike from press announcement exceeds capacity | High | Medium | Vercel auto-scales serverless functions; pre-warm CDN cache by crawling critical pages |
-| Critical bug discovered post-launch during prime hours | High | Low | `vercel rollback` restores in <30 seconds; P0 on-call protocol active during launch week |
+| Risk                                                             | Severity | Likelihood | Mitigation                                                                                |
+| ---------------------------------------------------------------- | -------- | ---------- | ----------------------------------------------------------------------------------------- |
+| DNS propagation delay causing extended brand site unavailability | High     | Low        | Pre-reduce TTL 72h before launch; use Cloudflare Anycast for near-instant propagation     |
+| Production database migration failure mid-deployment             | Critical | Low        | Strict additive-only migration policy; test on production-identical staging DB first      |
+| Cloudflare caching serving stale content immediately post-launch | Medium   | Medium     | Automated cache purge in deployment pipeline; spot-check with `curl -I` for cache headers |
+| Traffic spike from press announcement exceeds capacity           | High     | Medium     | Vercel auto-scales serverless functions; pre-warm CDN cache by crawling critical pages    |
+| Critical bug discovered post-launch during prime hours           | High     | Low        | `vercel rollback` restores in <30 seconds; P0 on-call protocol active during launch week  |
 
 ---
 
 ### Required Team Roles — Phase 4
 
-| Role | Allocation | Responsibility |
-|---|---|---|
-| DevOps / Infrastructure Engineer | 100% | Deployment pipeline, Cloudflare config, monitoring |
-| Senior Backend Engineer | 100% | Database migrations, API validation, rollback readiness |
-| Senior Frontend Engineer | 100% | Frontend validation, cache behavior, performance confirmation |
-| Senior Project Manager | 100% | Runbook execution, stakeholder communication, go/no-go decision |
-| QA Engineer | 100% | Smoke test execution, post-launch validation |
-| Creative Director (Client-side) | 25% | Visual sign-off on live site |
+| Role                             | Allocation | Responsibility                                                  |
+| -------------------------------- | ---------- | --------------------------------------------------------------- |
+| DevOps / Infrastructure Engineer | 100%       | Deployment pipeline, Cloudflare config, monitoring              |
+| Senior Backend Engineer          | 100%       | Database migrations, API validation, rollback readiness         |
+| Senior Frontend Engineer         | 100%       | Frontend validation, cache behavior, performance confirmation   |
+| Senior Project Manager           | 100%       | Runbook execution, stakeholder communication, go/no-go decision |
+| QA Engineer                      | 100%       | Smoke test execution, post-launch validation                    |
+| Creative Director (Client-side)  | 25%        | Visual sign-off on live site                                    |
 
 ---
 
@@ -2048,6 +2162,7 @@ pnpm prisma migrate resolve --rolled-back [migration-name]
 ## Phase 5: Post-Launch Maintenance & Scaling
 
 ### Overview
+
 The platform enters a structured post-launch phase designed to optimize based on real user data, maintain security standards, support the content team, and methodically build the technical runway for IBE integration. This phase is ongoing but structured into defined cycles.
 
 ---
@@ -2055,6 +2170,7 @@ The platform enters a structured post-launch phase designed to optimize based on
 ### 5.1 Ongoing Maintenance Cadences
 
 **Weekly:**
+
 - Dependency security scan review (Dependabot PRs triaged and applied)
 - Error rate review in Sentry (any new recurring errors investigated)
 - Core Web Vitals monitoring review (Datadog RUM dashboard)
@@ -2062,6 +2178,7 @@ The platform enters a structured post-launch phase designed to optimize based on
 - Content team support (CMS training, content publishing assistance)
 
 **Monthly:**
+
 - Full Lighthouse audit across all primary routes
 - Database performance review (slow query log analysis, index health)
 - Security patch application window (planned maintenance, not emergency)
@@ -2070,6 +2187,7 @@ The platform enters a structured post-launch phase designed to optimize based on
 - Postmark email deliverability report review
 
 **Quarterly:**
+
 - Dependency major version upgrades (Next.js, Prisma, React — tested in staging)
 - SSL certificate health check (auto-renewed but manually verified)
 - GDPR compliance review — purge records that have hit data retention expiry
@@ -2131,7 +2249,7 @@ Inquiry Form               →   IBE Widget OR Redirect
 PostgreSQL DB              →   └── Option C: Custom booking UI consuming IBE API
 (inquiry records)                     │
                                       ▼
-                               IBE API (SynXis, Cloudbeds, 
+                               IBE API (SynXis, Cloudbeds,
                                Mews, Opera Cloud, etc.)
                                       │
                                       ▼
@@ -2143,6 +2261,7 @@ PostgreSQL DB              →   └── Option C: Custom booking UI consuming
 #### Technical Steps to Enable IBE (Phase 2 Roadmap Preview)
 
 **Step 1: IBE Vendor Selection & API Evaluation (4–6 weeks)**
+
 ```
 Evaluation Criteria:
 ├── API completeness (rates, availability, packages, add-ons, promotions)
@@ -2154,15 +2273,16 @@ Evaluation Criteria:
 ├── Price (per booking fee vs. monthly SaaS)
 └── Existing property integrations (PMS compatibility per property)
 
-Shortlist for evaluation: 
+Shortlist for evaluation:
 - Siteminder (distribution focus)
-- SynXis (Sabre — luxury market leader)  
+- SynXis (Sabre — luxury market leader)
 - Mews (modern API, strong developer experience)
 - Cloudbeds (mid-market but strong API)
 - Oracle OPERA Cloud (enterprise PMS + distribution)
 ```
 
 **Step 2: Data Model Activation (1 sprint)**
+
 ```typescript
 // The ibeRoomTypeCode field already exists in Sanity and PostgreSQL Room schema
 // Step 2 simply populates these fields with real IBE room type codes
@@ -2181,60 +2301,64 @@ model IBEConfiguration {
   // Credentials stored in secret manager, NOT in database
   isActive        Boolean  @default(false)    // Feature flag — activate per property
   goLiveAt        DateTime?
-  
+
   @@map("ibe_configurations")
 }
 ```
 
 **Step 3: Availability API Layer (2 sprints)**
+
 ```typescript
 // New API route: /api/availability
 // Proxies availability queries to IBE, adds caching layer
 // apps/web/app/api/availability/route.ts
 
 export async function GET(request: NextRequest) {
-  const { propertyId, checkIn, checkOut, adults, children } = 
-    parseAvailabilityParams(request)
-  
+  const { propertyId, checkIn, checkOut, adults, children } = parseAvailabilityParams(request);
+
   // Check IBE config exists and is active for this property
   const ibeConfig = await prisma.iBEConfiguration.findUnique({
-    where: { propertyId, isActive: true }
-  })
-  
+    where: { propertyId, isActive: true },
+  });
+
   if (!ibeConfig) {
     // Graceful degradation — fall back to inquiry form
-    return NextResponse.json({ mode: 'inquiry', ibeActive: false }, { status: 200 })
+    return NextResponse.json({ mode: 'inquiry', ibeActive: false }, { status: 200 });
   }
-  
+
   // Cache availability results (30-second TTL via Redis/Vercel KV)
-  const cacheKey = `availability:${propertyId}:${checkIn}:${checkOut}:${adults}:${children}`
-  const cached = await kv.get(cacheKey)
-  if (cached) return NextResponse.json(cached)
-  
+  const cacheKey = `availability:${propertyId}:${checkIn}:${checkOut}:${adults}:${children}`;
+  const cached = await kv.get(cacheKey);
+  if (cached) return NextResponse.json(cached);
+
   // Proxy to IBE API (vendor-specific adapter pattern)
-  const ibeAdapter = getIBEAdapter(ibeConfig.ibeVendor)
+  const ibeAdapter = getIBEAdapter(ibeConfig.ibeVendor);
   const availability = await ibeAdapter.getAvailability({
     propertyId: ibeConfig.ibePropertyId,
-    checkIn, checkOut, adults, children,
+    checkIn,
+    checkOut,
+    adults,
+    children,
     apiEndpoint: ibeConfig.ibeApiEndpoint,
-  })
-  
-  await kv.set(cacheKey, availability, { ex: 30 })
-  
-  return NextResponse.json(availability)
+  });
+
+  await kv.set(cacheKey, availability, { ex: 30 });
+
+  return NextResponse.json(availability);
 }
 
 // IBE Adapter Pattern — isolates vendor-specific API differences
 // Each IBE vendor gets its own adapter implementing a shared interface
 interface IBEAdapter {
-  getAvailability(params: AvailabilityParams): Promise<AvailabilityResponse>
-  getRates(params: RateParams): Promise<RateResponse>
-  createReservation(params: ReservationParams): Promise<ReservationConfirmation>
-  cancelReservation(reservationId: string): Promise<CancellationResponse>
+  getAvailability(params: AvailabilityParams): Promise<AvailabilityResponse>;
+  getRates(params: RateParams): Promise<RateResponse>;
+  createReservation(params: ReservationParams): Promise<ReservationConfirmation>;
+  cancelReservation(reservationId: string): Promise<CancellationResponse>;
 }
 ```
 
 **Step 4: Frontend Booking UI Integration (3 sprints)**
+
 ```typescript
 // Strategy: Feature-flagged UI that switches between inquiry and booking mode
 // Controlled per-property via IBE configuration
@@ -2243,14 +2367,14 @@ interface IBEAdapter {
 
 export async function ReservationCTA({ propertyId, roomId }: CTAProps) {
   const ibeConfig = await getIBEConfigForProperty(propertyId)
-  
+
   if (!ibeConfig?.isActive) {
     // Phase 1 mode — render inquiry form CTA
     return <InquiryFormCTA propertyId={propertyId} roomId={roomId} />
   }
-  
+
   // Phase 2+ mode — render booking widget
-  return <BookingAvailabilityWidget 
+  return <BookingAvailabilityWidget
     propertyId={propertyId}
     roomId={roomId}
     ibeVendor={ibeConfig.ibeVendor}
@@ -2259,6 +2383,7 @@ export async function ReservationCTA({ propertyId, roomId }: CTAProps) {
 ```
 
 **Step 5: Parallel Running Period (4 weeks)**
+
 ```
 During IBE go-live per property:
 ├── Run IBE booking and manual inquiry form simultaneously (both options presented)
@@ -2269,6 +2394,7 @@ During IBE go-live per property:
 ```
 
 **Step 6: Inquiry-to-Booking Bridge (2 sprints)**
+
 ```
 For the transition period:
 ├── Existing inquiry records tagged with crmRecordId from CRM integration
@@ -2282,6 +2408,7 @@ For the transition period:
 ### 5.4 Scaling Architecture for Traffic Growth
 
 **Horizontal Scaling Readiness:**
+
 - **Vercel:** Auto-scales serverless functions — no action required for traffic spikes
 - **PostgreSQL:** Connection pooling via PgBouncer (already configured in Phase 1); scale read replicas when inquiry volume exceeds 10,000/month
 - **Sanity:** CDN-cached GROQ responses — scales linearly with plan upgrade
@@ -2325,43 +2452,44 @@ Search (Phase 2):
 ---
 
 ### Estimated Timeline — Phase 5
+
 **Duration: Ongoing (Month 5+), with IBE integration targeted for Month 6–9 post-launch**
 
-| Timeframe | Activity |
-|---|---|
-| Months 1–2 post-launch | Stabilization, content optimization, analytics baseline establishment |
-| Month 3 | IBE vendor evaluation initiation, technical specification drafting |
-| Month 4 | IBE vendor selection, contract signing, sandbox API access |
-| Month 5 | IBE data model activation, adapter pattern development begins |
-| Month 6–7 | Availability API layer + frontend booking UI development |
-| Month 8 | Parallel running period, staff training |
-| Month 9 | Full IBE activation (property by property), Phase 1 inquiry form sunset evaluation |
+| Timeframe              | Activity                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| Months 1–2 post-launch | Stabilization, content optimization, analytics baseline establishment              |
+| Month 3                | IBE vendor evaluation initiation, technical specification drafting                 |
+| Month 4                | IBE vendor selection, contract signing, sandbox API access                         |
+| Month 5                | IBE data model activation, adapter pattern development begins                      |
+| Month 6–7              | Availability API layer + frontend booking UI development                           |
+| Month 8                | Parallel running period, staff training                                            |
+| Month 9                | Full IBE activation (property by property), Phase 1 inquiry form sunset evaluation |
 
 ---
 
 ### Critical Dependencies & Risks — Phase 5
 
-| Risk | Severity | Likelihood | Mitigation |
-|---|---|---|---|
-| IBE vendor API quality is poor / documentation inadequate | High | Medium | Require sandbox API access and 2-week technical evaluation before contract signing |
-| IBE API rate limits throttle availability search at peak demand | High | Medium | Implement aggressive 30-second caching + Vercel KV for availability responses |
-| Property PMS not compatible with selected IBE | High | Medium | PMS compatibility verified during vendor evaluation; this is a hard selection criterion |
-| Staff resistance to transitioning from manual inquiry workflow | Medium | Medium | Phase IBE rollout one property at a time; run parallel inquiry form during transition |
-| SEO impact from URL structure changes when IBE is added | Medium | Low | All booking routes are NEW paths — existing property URLs remain unchanged |
-| Data retention compliance failure (GDPR records not auto-purged) | High | Low | Implement automated Prisma cron job for GDPR purge; quarterly manual audit |
+| Risk                                                             | Severity | Likelihood | Mitigation                                                                              |
+| ---------------------------------------------------------------- | -------- | ---------- | --------------------------------------------------------------------------------------- |
+| IBE vendor API quality is poor / documentation inadequate        | High     | Medium     | Require sandbox API access and 2-week technical evaluation before contract signing      |
+| IBE API rate limits throttle availability search at peak demand  | High     | Medium     | Implement aggressive 30-second caching + Vercel KV for availability responses           |
+| Property PMS not compatible with selected IBE                    | High     | Medium     | PMS compatibility verified during vendor evaluation; this is a hard selection criterion |
+| Staff resistance to transitioning from manual inquiry workflow   | Medium   | Medium     | Phase IBE rollout one property at a time; run parallel inquiry form during transition   |
+| SEO impact from URL structure changes when IBE is added          | Medium   | Low        | All booking routes are NEW paths — existing property URLs remain unchanged              |
+| Data retention compliance failure (GDPR records not auto-purged) | High     | Low        | Implement automated Prisma cron job for GDPR purge; quarterly manual audit              |
 
 ---
 
 ### Required Team Roles — Phase 5
 
-| Role | Allocation | Responsibility |
-|---|---|---|
-| Senior Backend Engineer | 50% (ongoing) | Maintenance, monitoring, IBE integration development |
-| Frontend Engineer | 25% (ongoing) | Content team support, bug fixes, IBE UI development |
-| DevOps Engineer | 25% (ongoing) | Infrastructure monitoring, security patches, scaling |
-| Senior Project Manager | 25% (ongoing) | Vendor coordination, roadmap management, stakeholder reporting |
-| IBE Integration Specialist (Phase 2 contractor) | 100% (Month 5–8) | IBE API adapter development, PMS connectivity |
-| QA Engineer | 25% (ongoing), 75% (Month 7–8) | Regression testing, IBE integration testing |
+| Role                                            | Allocation                     | Responsibility                                                 |
+| ----------------------------------------------- | ------------------------------ | -------------------------------------------------------------- |
+| Senior Backend Engineer                         | 50% (ongoing)                  | Maintenance, monitoring, IBE integration development           |
+| Frontend Engineer                               | 25% (ongoing)                  | Content team support, bug fixes, IBE UI development            |
+| DevOps Engineer                                 | 25% (ongoing)                  | Infrastructure monitoring, security patches, scaling           |
+| Senior Project Manager                          | 25% (ongoing)                  | Vendor coordination, roadmap management, stakeholder reporting |
+| IBE Integration Specialist (Phase 2 contractor) | 100% (Month 5–8)               | IBE API adapter development, PMS connectivity                  |
+| QA Engineer                                     | 25% (ongoing), 75% (Month 7–8) | Regression testing, IBE integration testing                    |
 
 ---
 
@@ -2369,13 +2497,13 @@ Search (Phase 2):
 
 ## Consolidated Roadmap Summary Table
 
-| Phase | Name | Duration | Weeks | Key Deliverables | Primary Roles | Key Dependencies |
-|---|---|---|---|---|---|---|
-| **1** | Discovery & Architecture Design | 4 weeks | 1–4 | Brand discovery notes, data model spec, IA sitemap, system architecture ADR, security threat model, monorepo skeleton | Architect, PM, UX Strategist, Security Engineer | Stakeholder availability, brand asset readiness, privacy counsel engagement |
-| **2** | MVP / Phase 1 Development | 10 weeks | 5–14 | Monorepo + all page routes, DB schema + migrations, Sanity CMS schemas, Design System (Storybook), Inquiry API + encryption, Admin dashboard, Cloudinary pipeline, staging environment live | Lead FE (x1), Senior FE (x2), Senior BE, UI/UX Designer, CMS Architect, DevOps, PM | Photography delivery by Sprint 3, GDPR consent sign-off by Sprint 1, brand approval gates per sprint |
-| **3** | Testing, QA & Security Audits | 4 weeks | 15–18 | Unit/Integration/E2E test suite, k6 Load Test Report, Penetration Test Report, WCAG 2.1 AA Audit, Lighthouse CI reports, Brand Alignment QA checklist, Launch Readiness Report | Senior QA, Junior QA, Performance Engineer, Pen Test team (contracted), Accessibility Specialist, Creative Director | Pen test vendor booked by Phase 2 Sprint 3; all P0/P1 bugs resolved before launch gate |
-| **4** | Deployment & Launch Strategy | 2 weeks | 19–20 | Cloudflare WAF/CDN configured, production deployment pipeline, Launch Runbook, production smoke tests passing, bestone.com live with post-launch validation report | DevOps, Senior BE, Senior FE, PM, QA | DNS TTL reduced T-72h, all production secrets loaded, content entry completed, reservations team trained |
-| **5** | Post-Launch Maintenance & Scaling | Ongoing | 21+ | Monthly maintenance logs, quarterly benchmark reports, GDPR auto-purge automation, IBE vendor evaluation report (Month 4), IBE technical specification (Month 3), IBE integration (Months 5–8) | Senior BE (50%), FE (25%), DevOps (25%), PM (25%), IBE Integration Specialist (Month 5–8) | IBE vendor PMS compatibility, sandbox API access, staff training completion, Phase 1 baseline analytics established before IBE UX decisions |
+| Phase | Name                              | Duration | Weeks | Key Deliverables                                                                                                                                                                               | Primary Roles                                                                                                       | Key Dependencies                                                                                                                            |
+| ----- | --------------------------------- | -------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1** | Discovery & Architecture Design   | 4 weeks  | 1–4   | Brand discovery notes, data model spec, IA sitemap, system architecture ADR, security threat model, monorepo skeleton                                                                          | Architect, PM, UX Strategist, Security Engineer                                                                     | Stakeholder availability, brand asset readiness, privacy counsel engagement                                                                 |
+| **2** | MVP / Phase 1 Development         | 10 weeks | 5–14  | Monorepo + all page routes, DB schema + migrations, Sanity CMS schemas, Design System (Storybook), Inquiry API + encryption, Admin dashboard, Cloudinary pipeline, staging environment live    | Lead FE (x1), Senior FE (x2), Senior BE, UI/UX Designer, CMS Architect, DevOps, PM                                  | Photography delivery by Sprint 3, GDPR consent sign-off by Sprint 1, brand approval gates per sprint                                        |
+| **3** | Testing, QA & Security Audits     | 4 weeks  | 15–18 | Unit/Integration/E2E test suite, k6 Load Test Report, Penetration Test Report, WCAG 2.1 AA Audit, Lighthouse CI reports, Brand Alignment QA checklist, Launch Readiness Report                 | Senior QA, Junior QA, Performance Engineer, Pen Test team (contracted), Accessibility Specialist, Creative Director | Pen test vendor booked by Phase 2 Sprint 3; all P0/P1 bugs resolved before launch gate                                                      |
+| **4** | Deployment & Launch Strategy      | 2 weeks  | 19–20 | Cloudflare WAF/CDN configured, production deployment pipeline, Launch Runbook, production smoke tests passing, bestone.com live with post-launch validation report                             | DevOps, Senior BE, Senior FE, PM, QA                                                                                | DNS TTL reduced T-72h, all production secrets loaded, content entry completed, reservations team trained                                    |
+| **5** | Post-Launch Maintenance & Scaling | Ongoing  | 21+   | Monthly maintenance logs, quarterly benchmark reports, GDPR auto-purge automation, IBE vendor evaluation report (Month 4), IBE technical specification (Month 3), IBE integration (Months 5–8) | Senior BE (50%), FE (25%), DevOps (25%), PM (25%), IBE Integration Specialist (Month 5–8)                           | IBE vendor PMS compatibility, sandbox API access, staff training completion, Phase 1 baseline analytics established before IBE UX decisions |
 
 ---
 

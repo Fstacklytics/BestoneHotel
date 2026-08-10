@@ -3,7 +3,7 @@ import { AdminShell } from '@/components/layout/admin-shell';
 import {
   getMockAdminInquiryDetail,
   getMockAuthenticatedAdminProfile,
-  listMockAdminInquiries
+  listMockAdminInquiries,
 } from '@/lib/services';
 
 export const dynamic = 'force-dynamic';
@@ -22,15 +22,20 @@ export default async function AuditPage() {
       <section className="space-y-8">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-accent-readable">Audit</p>
-          <h1 className="mt-3 font-display text-5xl tracking-[-0.04em] text-text-primary">Audit log viewer.</h1>
+          <h1 className="mt-3 font-display text-5xl tracking-[-0.04em] text-text-primary">
+            Audit log viewer.
+          </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-text-secondary">
-            The production audit viewer will show immutable admin, PII access, export, status, and security events.
+            The production audit viewer will show immutable admin, PII access, export, status, and
+            security events.
           </p>
         </div>
         <div className="space-y-4">
           {events.map((event) => (
             <Card key={event.id}>
-              <p className="text-xs uppercase tracking-[0.18em] text-accent-readable">{event.action}</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-accent-readable">
+                {event.action}
+              </p>
               <p className="mt-3 text-sm leading-6 text-text-secondary">
                 {event.actor} · {new Date(event.occurredAt).toLocaleString()}
               </p>

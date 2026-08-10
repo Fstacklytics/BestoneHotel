@@ -14,26 +14,26 @@ Phase 1 must not integrate with an Internet Booking Engine, PMS, GDS, payment pr
 
 The Phase 1 stack is locked as follows:
 
-| Layer | Selected Technology | Rationale |
-|---|---|---|
-| Monorepo | Turborepo + pnpm workspaces | Clean separation of apps and packages; efficient builds; scalable repository structure. |
-| Public app | Next.js 14 App Router | Strong SSG/ISR, React Server Components, SEO, route-level caching, Vercel-native deployment. |
-| Admin app | Next.js 14 App Router | Shared engineering model with separate deployment/runtime boundary. |
-| CMS studio | Sanity Studio | Structured editorial content, preview capability, Portable Text, schema-driven property microsites. |
-| Language | TypeScript strict mode | Type safety across domain, validation, API contracts, and future IBE mapping. |
-| Styling | Tailwind CSS + CSS Custom Properties | Utility discipline plus server-rendered property theming without hydration flash. |
-| UI primitives | Radix UI | Accessible primitives without forcing template aesthetics. |
-| Forms | React Hook Form + Zod | High-performance forms with shared client/server schema validation. |
-| Database | Supabase PostgreSQL | Economical Postgres, auth compatibility, connection pooling, straightforward migration path. |
-| ORM | Prisma | Type-safe access, migration control, generated types, high developer velocity. |
-| Auth | Supabase Auth + MFA + app-level RBAC | Economical authentication/MFA with application-owned authorization. |
-| Media | Cloudinary | Responsive image/video optimization, AVIF/WebP, transformations, CDN delivery. |
-| Email | Resend + React Email | Cost-efficient transactional email and branded email templates. |
-| Anti-spam | Cloudflare Turnstile + custom server heuristics | Zero-friction bot protection aligned with luxury UX. |
-| Rate limiting | Upstash Redis | Serverless sliding-window rate limiting with minimal operational overhead. |
-| Hosting | Vercel | Native Next.js deployment, ISR, edge CDN, atomic rollbacks, previews. |
-| DNS/WAF | Cloudflare | WAF, Turnstile, DNS, HTTP/3, cache controls, DDoS mitigation. |
-| Error monitoring | Sentry | Frontend and server error observability. |
+| Layer            | Selected Technology                             | Rationale                                                                                           |
+| ---------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Monorepo         | Turborepo + pnpm workspaces                     | Clean separation of apps and packages; efficient builds; scalable repository structure.             |
+| Public app       | Next.js 14 App Router                           | Strong SSG/ISR, React Server Components, SEO, route-level caching, Vercel-native deployment.        |
+| Admin app        | Next.js 14 App Router                           | Shared engineering model with separate deployment/runtime boundary.                                 |
+| CMS studio       | Sanity Studio                                   | Structured editorial content, preview capability, Portable Text, schema-driven property microsites. |
+| Language         | TypeScript strict mode                          | Type safety across domain, validation, API contracts, and future IBE mapping.                       |
+| Styling          | Tailwind CSS + CSS Custom Properties            | Utility discipline plus server-rendered property theming without hydration flash.                   |
+| UI primitives    | Radix UI                                        | Accessible primitives without forcing template aesthetics.                                          |
+| Forms            | React Hook Form + Zod                           | High-performance forms with shared client/server schema validation.                                 |
+| Database         | Supabase PostgreSQL                             | Economical Postgres, auth compatibility, connection pooling, straightforward migration path.        |
+| ORM              | Prisma                                          | Type-safe access, migration control, generated types, high developer velocity.                      |
+| Auth             | Supabase Auth + MFA + app-level RBAC            | Economical authentication/MFA with application-owned authorization.                                 |
+| Media            | Cloudinary                                      | Responsive image/video optimization, AVIF/WebP, transformations, CDN delivery.                      |
+| Email            | Resend + React Email                            | Cost-efficient transactional email and branded email templates.                                     |
+| Anti-spam        | Cloudflare Turnstile + custom server heuristics | Zero-friction bot protection aligned with luxury UX.                                                |
+| Rate limiting    | Upstash Redis                                   | Serverless sliding-window rate limiting with minimal operational overhead.                          |
+| Hosting          | Vercel                                          | Native Next.js deployment, ISR, edge CDN, atomic rollbacks, previews.                               |
+| DNS/WAF          | Cloudflare                                      | WAF, Turnstile, DNS, HTTP/3, cache controls, DDoS mitigation.                                       |
+| Error monitoring | Sentry                                          | Frontend and server error observability.                                                            |
 
 ## Economic Rationale
 

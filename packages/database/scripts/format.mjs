@@ -13,7 +13,7 @@ const { formatSchema, getDMMF } = internals.default || internals;
 try {
   global.PRISMA_WASM_PANIC_REGISTRY = {
     set_message: () => {},
-    get_message: () => ''
+    get_message: () => '',
   };
   const formatted = await formatSchema({ schema });
   writeFileSync(schemaPath, formatted, 'utf8');

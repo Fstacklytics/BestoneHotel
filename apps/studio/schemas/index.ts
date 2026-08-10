@@ -39,5 +39,5 @@ export const schemaTypes = [
   eventSpace,
   galleryCollection,
   story,
-  legalPage
+  legalPage,
 ];

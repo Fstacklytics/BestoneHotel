@@ -11,8 +11,17 @@
   "currency": "USD",
   "heroImage": "/uploads/safari-hero.jpg",
   "amenities": [
-    { "label": "Private Game Drives", "description": "Customized luxury 4x4 safaris with naturalist guides" },
-    { "label": "Infinity River Pool", "description": "Heated plunge pools overlooking wildlife crossings" },
-    { "label": "Wilderness Wellness Pavilion", "description": "Open-air massage treatments amidst the wild" }
+    {
+      "label": "Private Game Drives",
+      "description": "Customized luxury 4x4 safaris with naturalist guides"
+    },
+    {
+      "label": "Infinity River Pool",
+      "description": "Heated plunge pools overlooking wildlife crossings"
+    },
+    {
+      "label": "Wilderness Wellness Pavilion",
+      "description": "Open-air massage treatments amidst the wild"
+    }
   ]
 }

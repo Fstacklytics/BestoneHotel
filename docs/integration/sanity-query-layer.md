@@ -8,12 +8,12 @@ apps/web/lib/cms
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `sanity-client.ts` | Creates the Sanity client when environment variables are configured. |
-| `sanity-queries.ts` | GROQ query strings and projections. |
-| `sanity-mappers.ts` | Runtime guards for query responses. |
-| `index.ts` | CMS module exports. |
+| File                | Purpose                                                              |
+| ------------------- | -------------------------------------------------------------------- |
+| `sanity-client.ts`  | Creates the Sanity client when environment variables are configured. |
+| `sanity-queries.ts` | GROQ query strings and projections.                                  |
+| `sanity-mappers.ts` | Runtime guards for query responses.                                  |
+| `index.ts`          | CMS module exports.                                                  |
 
 ## Query Coverage
 

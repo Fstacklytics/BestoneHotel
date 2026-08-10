@@ -4,7 +4,7 @@ import {
   filterRoomSummaries,
   isRoomSuiteSummary,
   roomByPropertyAndSlugQuery,
-  roomsByPropertySlugQuery
+  roomsByPropertySlugQuery,
 } from '@/lib/cms';
 import { mockProperties, mockRooms } from '../mocks/content-data';
 import { MockServiceError, simulateLatency } from './simulated-latency';
@@ -31,7 +31,10 @@ export async function getRoomByPropertyAndSlug(
   propertySlug: string,
   roomSlug: string,
 ): Promise<RoomSuiteSummary> {
-  const cmsRoom = await fetchFromSanity<unknown>(roomByPropertyAndSlugQuery, { propertySlug, roomSlug });
+  const cmsRoom = await fetchFromSanity<unknown>(roomByPropertyAndSlugQuery, {
+    propertySlug,
+    roomSlug,
+  });
 
   if (isRoomSuiteSummary(cmsRoom)) {
     return cmsRoom;
@@ -55,7 +58,9 @@ export async function getRoomByPropertyAndSlug(
   return room;
 }
 
-export async function getFeaturedRoomsByPropertySlug(propertySlug: string): Promise<RoomSuiteSummary[]> {
+export async function getFeaturedRoomsByPropertySlug(
+  propertySlug: string,
+): Promise<RoomSuiteSummary[]> {
   const rooms = await getRoomsByPropertySlug(propertySlug);
   return rooms.slice(0, 3);
 }

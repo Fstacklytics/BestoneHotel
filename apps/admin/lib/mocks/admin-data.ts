@@ -9,7 +9,7 @@ export const mockAdminProfiles: AdminProfile[] = [
     displayName: 'Amara Njoroge',
     role: 'super_admin',
     isActive: true,
-    assignedPropertyIds: []
+    assignedPropertyIds: [],
   },
   {
     id: 'admin-aspen-manager-001',
@@ -18,7 +18,7 @@ export const mockAdminProfiles: AdminProfile[] = [
     displayName: 'Julian Mercer',
     role: 'property_manager',
     isActive: true,
-    assignedPropertyIds: ['11111111-1111-4111-8111-111111111111']
+    assignedPropertyIds: ['11111111-1111-4111-8111-111111111111'],
   },
   {
     id: 'admin-lamu-agent-001',
@@ -27,7 +27,7 @@ export const mockAdminProfiles: AdminProfile[] = [
     displayName: 'Nadia Barasa',
     role: 'reservations_agent',
     isActive: true,
-    assignedPropertyIds: ['22222222-2222-4222-8222-222222222222']
+    assignedPropertyIds: ['22222222-2222-4222-8222-222222222222'],
   },
   {
     id: 'admin-content-001',
@@ -36,8 +36,8 @@ export const mockAdminProfiles: AdminProfile[] = [
     displayName: 'Clara Wentworth',
     role: 'content_editor',
     isActive: true,
-    assignedPropertyIds: []
-  }
+    assignedPropertyIds: [],
+  },
 ];
 
 export const mockAdminInquiries: AdminInquiryDetail[] = [
@@ -61,15 +61,16 @@ export const mockAdminInquiries: AdminInquiryDetail[] = [
     submittedAt: '2026-06-13T08:20:00.000Z',
     assignedToDisplayName: 'Julian Mercer',
     specialOccasion: 'Anniversary',
-    specialRequestsPreview: 'Guest requested a quiet suite with fireplace and airport transfer assistance.',
+    specialRequestsPreview:
+      'Guest requested a quiet suite with fireplace and airport transfer assistance.',
     auditEvents: [
       {
         id: 'audit-001',
         action: 'INQUIRY_CREATED',
         actor: 'System',
-        occurredAt: '2026-06-13T08:20:00.000Z'
-      }
-    ]
+        occurredAt: '2026-06-13T08:20:00.000Z',
+      },
+    ],
   },
   {
     id: 'inq-002',
@@ -89,20 +90,21 @@ export const mockAdminInquiries: AdminInquiryDetail[] = [
     submittedAt: '2026-06-12T15:42:00.000Z',
     assignedToDisplayName: 'Nadia Barasa',
     specialOccasion: 'Family Celebration',
-    specialRequestsPreview: 'Guest asked about adjoining villa options for a multi-generational stay.',
+    specialRequestsPreview:
+      'Guest asked about adjoining villa options for a multi-generational stay.',
     auditEvents: [
       {
         id: 'audit-002',
         action: 'INQUIRY_CREATED',
         actor: 'System',
-        occurredAt: '2026-06-12T15:42:00.000Z'
+        occurredAt: '2026-06-12T15:42:00.000Z',
       },
       {
         id: 'audit-003',
         action: 'INQUIRY_STATUS_CHANGED',
         actor: 'Nadia Barasa',
-        occurredAt: '2026-06-12T16:10:00.000Z'
-      }
-    ]
-  }
+        occurredAt: '2026-06-12T16:10:00.000Z',
+      },
+    ],
+  },
 ];

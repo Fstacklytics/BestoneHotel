@@ -25,7 +25,7 @@ export class AuditRepository {
       ...(input.propertyId ? { propertyId: input.propertyId } : {}),
       ...(input.inquiryId ? { inquiryId: input.inquiryId } : {}),
       ...(input.ipAddressHash ? { ipAddressHash: input.ipAddressHash } : {}),
-      ...(input.metadata ? { metadata: input.metadata } : {})
+      ...(input.metadata ? { metadata: input.metadata } : {}),
     };
 
     return this.db.auditLog.create({ data });

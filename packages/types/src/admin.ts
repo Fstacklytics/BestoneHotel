@@ -1,4 +1,8 @@
-export type AdminRole = 'super_admin' | 'property_manager' | 'reservations_agent' | 'content_editor';
+export type AdminRole =
+  | 'super_admin'
+  | 'property_manager'
+  | 'reservations_agent'
+  | 'content_editor';
 
 export interface AdminProfile {
   id: string;

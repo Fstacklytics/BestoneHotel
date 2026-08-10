@@ -45,7 +45,7 @@ export function TurnstileWidget({ onToken }: { onToken: (token: string | null) =
         theme: 'auto',
         callback: (token) => onToken(token),
         'error-callback': () => onToken(null),
-        'expired-callback': () => onToken(null)
+        'expired-callback': () => onToken(null),
       });
     }
 

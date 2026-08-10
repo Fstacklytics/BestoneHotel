@@ -15,18 +15,18 @@ Every Sanity webhook must be protected by:
 
 ## Revalidation Map
 
-| Sanity Type | Affected Routes / Tags |
-|---|---|
-| `brandSettings` | `/`, global navigation, footer, sitemap |
-| `property` | `/`, `/collection`, `/hotels`, `/hotels/[propertySlug]`, all property subroutes, sitemap |
-| `roomSuite` | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/rooms-and-suites`, `/hotels/[propertySlug]/rooms-and-suites/[roomSlug]`, sitemap |
-| `diningVenue` | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/dining` |
-| `experience` | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/experiences` |
-| `wellnessOffering` | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/wellness` |
-| `eventSpace` | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/events-and-weddings` |
-| `galleryCollection` | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/gallery` |
-| `story` | `/`, `/stories`, `/stories/[storySlug]`, sitemap |
-| `legalPage` | Corresponding legal route, sitemap |
+| Sanity Type         | Affected Routes / Tags                                                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `brandSettings`     | `/`, global navigation, footer, sitemap                                                                                            |
+| `property`          | `/`, `/collection`, `/hotels`, `/hotels/[propertySlug]`, all property subroutes, sitemap                                           |
+| `roomSuite`         | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/rooms-and-suites`, `/hotels/[propertySlug]/rooms-and-suites/[roomSlug]`, sitemap |
+| `diningVenue`       | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/dining`                                                                          |
+| `experience`        | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/experiences`                                                                     |
+| `wellnessOffering`  | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/wellness`                                                                        |
+| `eventSpace`        | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/events-and-weddings`                                                             |
+| `galleryCollection` | `/hotels/[propertySlug]`, `/hotels/[propertySlug]/gallery`                                                                         |
+| `story`             | `/`, `/stories`, `/stories/[storySlug]`, sitemap                                                                                   |
+| `legalPage`         | Corresponding legal route, sitemap                                                                                                 |
 
 ## Phase 1 Caching Alignment
 

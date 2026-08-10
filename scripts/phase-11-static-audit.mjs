@@ -39,7 +39,7 @@ const forbiddenBookingCtas = [
   /\bConfirm Booking\b/i,
   /\bPay Now\b/i,
   /\bCredit Card\b/i,
-  /\bCard Number\b/i
+  /\bCard Number\b/i,
 ];
 
 for (const file of files) {
@@ -55,18 +55,37 @@ for (const file of files) {
 
     for (const pattern of forbiddenBookingCtas) {
       if (pattern.test(line)) {
-        findings.push({ file, line: index + 1, type: 'phase-1-booking-language', text: line.trim() });
+        findings.push({
+          file,
+          line: index + 1,
+          type: 'phase-1-booking-language',
+          text: line.trim(),
+        });
       }
     }
 
     if (file.includes('/components/') || file.includes('/app/')) {
       if (line.includes('/mocks/') || line.includes('../mocks')) {
-        findings.push({ file, line: index + 1, type: 'direct-mock-import-outside-service', text: line.trim() });
+        findings.push({
+          file,
+          line: index + 1,
+          type: 'direct-mock-import-outside-service',
+          text: line.trim(),
+        });
       }
     }
 
-    if (!file.endsWith('package.json') && !file.includes('/lib/cms/') && line.includes('@sanity/client')) {
-      findings.push({ file, line: index + 1, type: 'sanity-import-outside-cms-layer', text: line.trim() });
+    if (
+      !file.endsWith('package.json') &&
+      !file.includes('/lib/cms/') &&
+      line.includes('@sanity/client')
+    ) {
+      findings.push({
+        file,
+        line: index + 1,
+        type: 'sanity-import-outside-cms-layer',
+        text: line.trim(),
+      });
     }
   });
 }
@@ -78,5 +97,7 @@ if (findings.length > 0) {
   }
   process.exitCode = 1;
 } else {
-  console.log('Phase 11 static audit passed: no placeholder text, forbidden booking CTAs, direct mock imports, or Sanity boundary violations found.');
+  console.log(
+    'Phase 11 static audit passed: no placeholder text, forbidden booking CTAs, direct mock imports, or Sanity boundary violations found.',
+  );
 }

@@ -10,19 +10,20 @@ export const heroMedia = defineType({
       title: 'Fallback / Poster Image',
       type: 'image',
       options: { hotspot: true },
-      validation: (rule) => rule.required()
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'altText',
       title: 'Image Alt Text',
       type: 'string',
-      validation: (rule) => rule.required().max(180)
+      validation: (rule) => rule.required().max(180),
     }),
     defineField({
       name: 'cloudinaryVideoUrl',
       title: 'Cloudinary Video URL',
       type: 'url',
-      description: 'Optional cinematic enhancement. The site must always work beautifully with the fallback image only.'
+      description:
+        'Optional cinematic enhancement. The site must always work beautifully with the fallback image only.',
     }),
     defineField({
       name: 'overlayTone',
@@ -30,7 +31,7 @@ export const heroMedia = defineType({
       type: 'string',
       initialValue: 'dark',
       options: { list: ['dark', 'light', 'none'] },
-      validation: (rule) => rule.required()
-    })
-  ]
+      validation: (rule) => rule.required(),
+    }),
+  ],
 });

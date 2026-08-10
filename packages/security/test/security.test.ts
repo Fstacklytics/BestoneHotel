@@ -11,7 +11,7 @@ import {
   createSignedFormIntent,
   verifySignedFormIntent,
   hashIpAddress,
-  hashUserAgent
+  hashUserAgent,
 } from '../src/server';
 import { hasPropertyAccess, canPerformAdminAction } from '../src/policies';
 import type { AdminProfile } from '@bestone/types';
@@ -58,12 +58,12 @@ test('CSRF token pair creation and validation', () => {
   assert.ok(pair.formToken);
 
   const isValid = verifyCsrfTokenPair(pair.cookieToken, pair.formToken, {
-    keyBase64: testPepperBase64
+    keyBase64: testPepperBase64,
   });
   assert.equal(isValid, true);
 
   const isInvalid = verifyCsrfTokenPair(pair.cookieToken, 'tampered-token', {
-    keyBase64: testPepperBase64
+    keyBase64: testPepperBase64,
   });
   assert.equal(isInvalid, false);
 });
@@ -71,7 +71,7 @@ test('CSRF token pair creation and validation', () => {
 test('Signed form intent creation and verification', () => {
   const signedIntent = createSignedFormIntent(
     { routeContext: 'inquiry', ttlMs: 60000, propertySlug: 'bestone-flagship' },
-    { keyBase64: testPepperBase64 }
+    { keyBase64: testPepperBase64 },
   );
 
   const verification = verifySignedFormIntent(signedIntent, { keyBase64: testPepperBase64 });
@@ -97,7 +97,7 @@ test('RBAC role access control checks', () => {
     displayName: 'Admin',
     role: 'super_admin',
     isActive: true,
-    assignedPropertyIds: []
+    assignedPropertyIds: [],
   };
 
   const propertyManager: AdminProfile = {
@@ -107,7 +107,7 @@ test('RBAC role access control checks', () => {
     displayName: 'PM',
     role: 'property_manager',
     isActive: true,
-    assignedPropertyIds: ['prop-1']
+    assignedPropertyIds: ['prop-1'],
   };
 
   assert.equal(hasPropertyAccess(superAdmin, 'prop-any'), true);

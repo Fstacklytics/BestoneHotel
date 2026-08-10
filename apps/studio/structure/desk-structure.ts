@@ -6,7 +6,12 @@ export const deskStructure: StructureResolver = (S) =>
     .items([
       S.listItem()
         .title('Brand Settings')
-        .child(S.document().schemaType('brandSettings').documentId('brandSettings').title('Brand Settings')),
+        .child(
+          S.document()
+            .schemaType('brandSettings')
+            .documentId('brandSettings')
+            .title('Brand Settings'),
+        ),
       S.divider(),
       S.documentTypeListItem('property').title('Properties'),
       S.documentTypeListItem('roomSuite').title('Rooms & Suites'),
@@ -17,5 +22,5 @@ export const deskStructure: StructureResolver = (S) =>
       S.documentTypeListItem('galleryCollection').title('Gallery Collections'),
       S.divider(),
       S.documentTypeListItem('story').title('Stories'),
-      S.documentTypeListItem('legalPage').title('Legal Pages')
+      S.documentTypeListItem('legalPage').title('Legal Pages'),
     ]);

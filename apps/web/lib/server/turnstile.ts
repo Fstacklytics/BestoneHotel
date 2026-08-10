@@ -15,7 +15,7 @@ export async function verifyTurnstileToken(
   if (!secretKey) {
     return {
       success: false,
-      errorCodes: ['missing-secret']
+      errorCodes: ['missing-secret'],
     };
   }
 
@@ -29,11 +29,13 @@ export async function verifyTurnstileToken(
 
   const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
-    body: formData
+    body: formData,
   });
 
   const result = (await response.json()) as CloudflareTurnstileResponse;
-  const hostnameMatches = request.expectedHostname ? result.hostname === request.expectedHostname : true;
+  const hostnameMatches = request.expectedHostname
+    ? result.hostname === request.expectedHostname
+    : true;
   const actionMatches = request.expectedAction ? result.action === request.expectedAction : true;
 
   return {
@@ -41,6 +43,6 @@ export async function verifyTurnstileToken(
     ...(result.action ? { action: result.action } : {}),
     ...(result.hostname ? { hostname: result.hostname } : {}),
     ...(result.challenge_ts ? { challengeTimestamp: result.challenge_ts } : {}),
-    errorCodes: result['error-codes'] ?? []
+    errorCodes: result['error-codes'] ?? [],
   };
 }

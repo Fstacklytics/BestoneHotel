@@ -10,8 +10,8 @@ export default [
       '**/build/**',
       '**/node_modules/**',
       '**/coverage/**',
-      '**/next-env.d.ts'
-    ]
+      '**/next-env.d.ts',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
@@ -28,17 +28,17 @@ export default [
             'packages/*/scripts/*.mjs',
             'packages/*/test/*.ts',
             'packages/*/test/*.js',
-            'packages/*/test/*.mjs'
-          ]
+            'packages/*/test/*.mjs',
+          ],
         },
-        tsconfigRootDir: import.meta.dirname
-      }
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/consistent-type-imports': ['error', { "prefer": "type-imports" }],
-      '@typescript-eslint/no-floating-promises': 'error'
-    }
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      '@typescript-eslint/no-floating-promises': 'error',
+    },
   },
   {
     files: ['**/test/**', '**/scripts/**'],
@@ -53,8 +53,8 @@ export default [
         clearTimeout: 'readonly',
         setInterval: 'readonly',
         clearInterval: 'readonly',
-        WebAssembly: 'readonly'
-      }
+        WebAssembly: 'readonly',
+      },
     },
     rules: {
       '@typescript-eslint/no-unsafe-call': 'off',
@@ -64,7 +64,7 @@ export default [
       '@typescript-eslint/no-unsafe-argument': 'off',
       '@typescript-eslint/require-await': 'off',
       '@typescript-eslint/no-misused-promises': 'off',
-      'no-undef': 'off'
-    }
-  }
+      'no-undef': 'off',
+    },
+  },
 ];

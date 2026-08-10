@@ -7,7 +7,7 @@ const toneClasses: Record<BadgeTone, string> = {
   accent: 'border-accent-readable bg-accent-soft/40 text-accent-readable',
   success: 'border-success text-success',
   warning: 'border-warning text-warning',
-  error: 'border-error text-error'
+  error: 'border-error text-error',
 };
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {

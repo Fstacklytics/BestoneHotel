@@ -4,7 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: 'https://www.bestone.example',
-      lastModified: new Date()
-    }
+      lastModified: new Date(),
+    },
   ];
 }

@@ -27,5 +27,5 @@ export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
       return (value as (...args: unknown[]) => unknown).bind(instance);
     }
     return value;
-  }
+  },
 });

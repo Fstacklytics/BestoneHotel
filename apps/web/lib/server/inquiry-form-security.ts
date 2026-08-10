@@ -1,6 +1,13 @@
-import { createBase64UrlHmac, type FormIntentPayload, type HmacKeyMaterial } from '@bestone/security/server';
+import {
+  createBase64UrlHmac,
+  type FormIntentPayload,
+  type HmacKeyMaterial,
+} from '@bestone/security/server';
 
-export function createHoneypotFieldName(payload: Pick<FormIntentPayload, 'nonce'>, keyMaterial: HmacKeyMaterial): string {
+export function createHoneypotFieldName(
+  payload: Pick<FormIntentPayload, 'nonce'>,
+  keyMaterial: HmacKeyMaterial,
+): string {
   const fragment = createBase64UrlHmac(`honeypot:${payload.nonce}`, keyMaterial).slice(0, 16);
   return `bestone_${fragment}`;
 }

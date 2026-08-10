@@ -8,7 +8,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const repoRoot = resolve(__dirname, '../../..');
 
-const databaseUrl = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/bestone';
+const databaseUrl =
+  process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/bestone';
 
 console.log('Seeding operational database data...');
 
@@ -22,7 +23,7 @@ async function runSeedOnClient(queryFn) {
       display_name: 'Bestone Flagship Hotel',
       status: 'active',
       timezone: 'Africa/Nairobi',
-      currency: 'USD'
+      currency: 'USD',
     },
     {
       id: '00000000-0000-0000-0000-000000000002',
@@ -31,7 +32,7 @@ async function runSeedOnClient(queryFn) {
       display_name: 'Bestone Safari Lodge & Spa',
       status: 'active',
       timezone: 'Africa/Nairobi',
-      currency: 'USD'
+      currency: 'USD',
     },
     {
       id: '00000000-0000-0000-0000-000000000003',
@@ -40,8 +41,8 @@ async function runSeedOnClient(queryFn) {
       display_name: 'Bestone Coastal Sanctuary',
       status: 'active',
       timezone: 'Africa/Nairobi',
-      currency: 'USD'
-    }
+      currency: 'USD',
+    },
   ];
 
   for (const prop of properties) {
@@ -55,7 +56,15 @@ async function runSeedOnClient(queryFn) {
          "timezone" = EXCLUDED."timezone",
          "currency" = EXCLUDED."currency",
          "updated_at" = NOW();`,
-      [prop.id, prop.sanity_id, prop.slug, prop.display_name, prop.status, prop.timezone, prop.currency]
+      [
+        prop.id,
+        prop.sanity_id,
+        prop.slug,
+        prop.display_name,
+        prop.status,
+        prop.timezone,
+        prop.currency,
+      ],
     );
 
     await queryFn(
@@ -64,7 +73,7 @@ async function runSeedOnClient(queryFn) {
        ON CONFLICT ("property_id") DO UPDATE SET
          "inquiry_enabled" = true,
          "updated_at" = NOW();`,
-      [prop.id]
+      [prop.id],
     );
   }
 
@@ -74,14 +83,14 @@ async function runSeedOnClient(queryFn) {
     `INSERT INTO "inquiry_recipient_groups" ("id", "property_id", "name", "description", "is_active", "created_at", "updated_at")
      VALUES ($1, NULL, 'Central Reservations Team', 'Global reservations escalation and routing fallback', true, NOW(), NOW())
      ON CONFLICT ("id") DO UPDATE SET "name" = EXCLUDED."name", "updated_at" = NOW();`,
-    [groupId]
+    [groupId],
   );
 
   await queryFn(
     `INSERT INTO "inquiry_recipients" ("id", "group_id", "email", "display_name", "is_active", "receives_escalations", "created_at", "updated_at")
      VALUES (gen_random_uuid(), $1, 'reservations@bestonehotel.com', 'Head Concierge', true, true, NOW(), NOW())
      ON CONFLICT ("id") DO NOTHING;`,
-    [groupId]
+    [groupId],
   );
 
   // 3. Seed Default Admin User
@@ -91,7 +100,7 @@ async function runSeedOnClient(queryFn) {
     `INSERT INTO "admin_user_profiles" ("id", "supabase_user_id", "email", "display_name", "role", "is_active", "mfa_required", "created_at", "updated_at")
      VALUES ($1, $2, 'admin@bestonehotel.com', 'Bestone Super Administrator', 'super_admin', true, true, NOW(), NOW())
      ON CONFLICT ("email") DO UPDATE SET "display_name" = EXCLUDED."display_name", "role" = EXCLUDED."role", "updated_at" = NOW();`,
-    [adminId, supabaseUserId]
+    [adminId, supabaseUserId],
   );
 
   for (const prop of properties) {
@@ -99,7 +108,7 @@ async function runSeedOnClient(queryFn) {
       `INSERT INTO "property_admin_access" ("id", "admin_user_id", "property_id", "created_at")
        VALUES (gen_random_uuid(), $1, $2, NOW())
        ON CONFLICT ("admin_user_id", "property_id") DO NOTHING;`,
-      [adminId, prop.id]
+      [adminId, prop.id],
     );
   }
 }

@@ -8,7 +8,7 @@ const nextStatuses: InquiryStatus[] = [
   'responded',
   'awaiting_guest',
   'converted',
-  'lost'
+  'lost',
 ];
 
 export function StatusWorkflowPanel({ status }: { status: InquiryStatus }) {
@@ -19,14 +19,22 @@ export function StatusWorkflowPanel({ status }: { status: InquiryStatus }) {
         <InquiryStatusBadge status={status} />
       </div>
       <Field label="Next Status" htmlFor="next-status">
-        <select id="next-status" className="min-h-12 w-full border border-border-subtle bg-surface px-4 text-text-primary">
+        <select
+          id="next-status"
+          className="min-h-12 w-full border border-border-subtle bg-surface px-4 text-text-primary"
+        >
           {nextStatuses.map((nextStatus) => (
-            <option key={nextStatus} value={nextStatus}>{nextStatus.replaceAll('_', ' ')}</option>
+            <option key={nextStatus} value={nextStatus}>
+              {nextStatus.replaceAll('_', ' ')}
+            </option>
           ))}
         </select>
       </Field>
       <Field label="Internal Note" htmlFor="internal-note">
-        <Textarea id="internal-note" placeholder="Add a staff-only note. Real persistence is implemented in the admin API phase." />
+        <Textarea
+          id="internal-note"
+          placeholder="Add a staff-only note. Real persistence is implemented in the admin API phase."
+        />
       </Field>
       <Button type="button">Preview Status Update</Button>
     </Card>

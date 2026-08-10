@@ -12,7 +12,8 @@ export function GalleryLightbox({ images }: { images: CaptionedImageAsset[] }) {
       if (activeIndex === null) return;
       if (event.key === 'Escape') setActiveIndex(null);
       if (event.key === 'ArrowRight') setActiveIndex((activeIndex + 1) % images.length);
-      if (event.key === 'ArrowLeft') setActiveIndex((activeIndex - 1 + images.length) % images.length);
+      if (event.key === 'ArrowLeft')
+        setActiveIndex((activeIndex - 1 + images.length) % images.length);
     }
 
     window.addEventListener('keydown', onKeyDown);
@@ -30,7 +31,9 @@ export function GalleryLightbox({ images }: { images: CaptionedImageAsset[] }) {
             className="border border-border-subtle bg-surface-elevated text-left transition-transform duration-500 ease-luxury-shift hover:-translate-y-1"
           >
             <div className="h-72 bg-[linear-gradient(135deg,rgb(var(--color-surface-subtle)),rgba(205,127,50,0.24))]" />
-            <span className="block p-4 text-sm leading-6 text-text-secondary">{image.caption ?? image.altText}</span>
+            <span className="block p-4 text-sm leading-6 text-text-secondary">
+              {image.caption ?? image.altText}
+            </span>
           </button>
         ))}
       </div>
@@ -62,7 +65,9 @@ export function GalleryLightbox({ images }: { images: CaptionedImageAsset[] }) {
             <div className="mt-6 flex gap-3">
               <button
                 type="button"
-                onClick={() => setActiveIndex(((activeIndex ?? 0) - 1 + images.length) % images.length)}
+                onClick={() =>
+                  setActiveIndex(((activeIndex ?? 0) - 1 + images.length) % images.length)
+                }
                 className="border border-[#51443A] px-4 py-3 text-xs uppercase tracking-[0.16em] text-[#FFB779]"
               >
                 Previous

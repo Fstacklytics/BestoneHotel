@@ -12,7 +12,7 @@ export function createCsrfTokenPair(keyMaterial: HmacKeyMaterial): CsrfTokenPair
 
   return {
     cookieToken,
-    formToken: `${cookieToken}.${signature}`
+    formToken: `${cookieToken}.${signature}`,
   };
 }
 

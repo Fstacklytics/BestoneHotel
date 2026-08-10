@@ -8,12 +8,12 @@ export const revalidate = 0;
 
 export default async function PropertyReservePage({
   params,
-  searchParams
+  searchParams,
 }: Readonly<{ params: { propertySlug: string }; searchParams: { room?: string } }>) {
   try {
     const [properties, property] = await Promise.all([
       getAllProperties(),
-      getPropertyBySlug(params.propertySlug)
+      getPropertyBySlug(params.propertySlug),
     ]);
 
     return (
@@ -24,7 +24,11 @@ export default async function PropertyReservePage({
           description="Your inquiry will be routed manually to the property reservations team. No booking engine is used in Phase 1."
         />
         <section className="px-6 pb-24 md:px-10">
-          <InquiryFormShell properties={properties} selectedProperty={property} selectedRoomSlug={searchParams.room} />
+          <InquiryFormShell
+            properties={properties}
+            selectedProperty={property}
+            selectedRoomSlug={searchParams.room}
+          />
         </section>
       </main>
     );
