@@ -1,3 +1,4 @@
+import type { PreviewValue } from 'sanity';
 import { defineField, defineType } from 'sanity';
 
 export const storyBlock = defineType({
@@ -33,11 +34,11 @@ export const storyBlock = defineType({
   ],
   preview: {
     select: { title: 'heading', subtitle: 'kind', media: 'image.image' },
-    prepare(selection) {
+    prepare(selection: { title?: unknown; subtitle?: unknown; media?: unknown }) {
       return {
-        title: selection.title || 'Editorial block',
-        subtitle: selection.subtitle,
-        media: selection.media
+        title: (typeof selection.title === 'string' ? selection.title : null) || 'Editorial block',
+        subtitle: typeof selection.subtitle === 'string' ? selection.subtitle : '',
+        media: selection.media as PreviewValue['media']
       };
     }
   }

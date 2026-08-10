@@ -76,27 +76,32 @@ export function InquiryFormClient({
         throw new Error('Secure form session is not ready.');
       }
 
-      const propertyId = String(formData.get('propertyId') ?? '');
+      const getFormString = (name: string, fallback = ''): string => {
+        const val = formData.get(name);
+        return typeof val === 'string' ? val : fallback;
+      };
+
+      const propertyId = getFormString('propertyId');
       const payload: Record<string, unknown> = {
         propertyId,
         targetRoomName: selectedRoomSlug,
         guest: {
-          firstName: String(formData.get('firstName') ?? ''),
-          lastName: String(formData.get('lastName') ?? ''),
-          email: String(formData.get('email') ?? ''),
-          phone: String(formData.get('phone') ?? '') || undefined,
-          countryCode: String(formData.get('countryCode') ?? 'US'),
-          preferredContactMethod: String(formData.get('preferredContactMethod') ?? 'email'),
-          preferredContactTime: String(formData.get('preferredContactTime') ?? '') || undefined
+          firstName: getFormString('firstName'),
+          lastName: getFormString('lastName'),
+          email: getFormString('email'),
+          phone: getFormString('phone') || undefined,
+          countryCode: getFormString('countryCode', 'US'),
+          preferredContactMethod: getFormString('preferredContactMethod', 'email'),
+          preferredContactTime: getFormString('preferredContactTime') || undefined
         },
         stayDetails: {
-          checkInDate: String(formData.get('checkInDate') ?? ''),
-          checkOutDate: String(formData.get('checkOutDate') ?? ''),
+          checkInDate: getFormString('checkInDate'),
+          checkOutDate: getFormString('checkOutDate'),
           adults: Number(formData.get('adults') ?? 2),
           children: Number(formData.get('children') ?? 0),
           childrenAges: [],
-          specialOccasion: String(formData.get('specialOccasion') ?? '') || undefined,
-          specialRequests: String(formData.get('specialRequests') ?? '') || undefined,
+          specialOccasion: getFormString('specialOccasion') || undefined,
+          specialRequests: getFormString('specialRequests') || undefined,
           packageInterest: []
         },
         gdprConsent: formData.get('gdprConsent') === 'on',
@@ -106,7 +111,7 @@ export function InquiryFormClient({
         turnstileToken: turnstileToken ?? undefined,
         honeypot: ''
       };
-      payload[intent.honeypotFieldName] = String(formData.get(intent.honeypotFieldName) ?? '');
+      payload[intent.honeypotFieldName] = getFormString(intent.honeypotFieldName);
 
       const response = await fetch('/api/inquiries', {
         method: 'POST',

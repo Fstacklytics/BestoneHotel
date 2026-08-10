@@ -1,0 +1,18 @@
+{
+  "sanityId": "property-bestone-safari-lodge",
+  "slug": "bestone-safari-lodge",
+  "displayName": "Bestone Safari Lodge & Spa",
+  "location": "Maasai Mara, Kenya",
+  "region": "East Africa",
+  "tagline": "Unrivaled wilderness luxury overlooking untamed plains",
+  "description": "Perched above the Mara River, the lodge offers private elevated suites, open-air infinity pools, bespoke game drives, and starlit private dining under the African canopy.",
+  "status": "active",
+  "timezone": "Africa/Nairobi",
+  "currency": "USD",
+  "heroImage": "/uploads/safari-hero.jpg",
+  "amenities": [
+    { "label": "Private Game Drives", "description": "Customized luxury 4x4 safaris with naturalist guides" },
+    { "label": "Infinity River Pool", "description": "Heated plunge pools overlooking wildlife crossings" },
+    { "label": "Wilderness Wellness Pavilion", "description": "Open-air massage treatments amidst the wild" }
+  ]
+}

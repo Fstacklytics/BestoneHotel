@@ -45,8 +45,9 @@ export function encryptPii(plaintext: string, keyMaterial: PiiEncryptionKey): En
 }
 
 export function decryptPii(payload: EncryptedPiiPayload, keyMaterial: PiiEncryptionKey): string {
-  if (payload.algorithm !== 'AES-256-GCM') {
-    throw new Error(`Unsupported PII encryption algorithm: ${payload.algorithm}`);
+  const algorithm = (payload as { algorithm?: string }).algorithm;
+  if (algorithm !== 'AES-256-GCM') {
+    throw new Error(`Unsupported PII encryption algorithm: ${String(algorithm)}`);
   }
 
   if (payload.keyVersion !== keyMaterial.version) {

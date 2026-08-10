@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { parseServerEnvironment } from '@bestone/config';
 import { createCsrfTokenPair, createSignedFormIntent, verifySignedFormIntent } from '@bestone/security/server';
 import { createHoneypotFieldName } from '@/lib/server/inquiry-form-security';
@@ -14,7 +15,7 @@ function requireSecret(value: string | undefined, name: string): string {
   return value;
 }
 
-export async function GET(request: NextRequest) {
+export function GET(request: NextRequest) {
   try {
     const env = parseServerEnvironment(process.env);
     const csrfSecret = requireSecret(env.CSRF_HMAC_SECRET_BASE64, 'CSRF_HMAC_SECRET_BASE64');

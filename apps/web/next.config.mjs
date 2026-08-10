@@ -12,10 +12,14 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'cdn.sanity.io'
+      },
+      {
+        protocol: 'https',
+        hostname: '*.supabase.co'
       }
     ]
   },
-  async headers() {
+  headers() {
     return [
       {
         source: '/:path*',
@@ -31,7 +35,7 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://cdn.sanity.io; font-src 'self' data:; media-src 'self' https://res.cloudinary.com; connect-src 'self' https://*.supabase.co https://*.sanity.io https://api.resend.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+              "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://res.cloudinary.com https://cdn.sanity.io https://*.supabase.co; font-src 'self' data:; media-src 'self' https://res.cloudinary.com https://*.supabase.co; connect-src 'self' https://*.supabase.co https://*.sanity.io https://api.resend.com https://challenges.cloudflare.com https://api.github.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
           }
         ]
       }

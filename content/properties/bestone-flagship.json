@@ -1,0 +1,18 @@
+{
+  "sanityId": "property-bestone-flagship",
+  "slug": "bestone-flagship",
+  "displayName": "Bestone Flagship Hotel",
+  "location": "Nairobi, Kenya",
+  "region": "East Africa",
+  "tagline": "An urban oasis of distinction and architectural serenity",
+  "description": "Nestled in the tranquil diplomatic enclave, Bestone Flagship combines contemporary elegance with authentic warmth, offering bespoke suites, Michelin-caliber dining, and tranquil garden sanctuaries.",
+  "status": "active",
+  "timezone": "Africa/Nairobi",
+  "currency": "USD",
+  "heroImage": "/uploads/flagship-hero.jpg",
+  "amenities": [
+    { "label": "Private Butler Service", "description": "Dedicated round-the-clock bespoke service" },
+    { "label": "Botanical Spa & Thermal Suites", "description": "Holistic treatments inspired by native botanicals" },
+    { "label": "Rooftop Observatory Lounge", "description": "Panoramic skyline views and rare vintage cellars" }
+  ]
+}
