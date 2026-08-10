@@ -46,12 +46,12 @@ Every admin request must verify:
 
 ## Roles
 
-| Role | Scope |
-|---|---|
-| `super_admin` | Full platform access. All sensitive actions still audited. |
-| `property_manager` | Assigned properties only. Can manage property inquiries and operational workflow. |
-| `reservations_agent` | Assigned properties only. Can process inquiries. |
-| `content_editor` | CMS content role only. No inquiry PII access by default. |
+| Role                 | Scope                                                                             |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `super_admin`        | Full platform access. All sensitive actions still audited.                        |
+| `property_manager`   | Assigned properties only. Can manage property inquiries and operational workflow. |
+| `reservations_agent` | Assigned properties only. Can process inquiries.                                  |
+| `content_editor`     | CMS content role only. No inquiry PII access by default.                          |
 
 ## Server-Side Authorization Helpers
 

@@ -11,6 +11,6 @@ export default defineConfig({
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'development',
   plugins: [structureTool({ structure: deskStructure }), visionTool()],
   schema: {
-    types: schemaTypes
-  }
+    types: schemaTypes,
+  },
 });

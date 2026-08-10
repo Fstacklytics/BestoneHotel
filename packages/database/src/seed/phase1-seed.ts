@@ -8,8 +8,8 @@ const initialProperties = [
     displayName: 'Bestone Flagship',
     status: 'active',
     timezone: 'Africa/Nairobi',
-    currency: 'USD'
-  }
+    currency: 'USD',
+  },
 ] as const;
 
 export async function seedPhase1OperationalData() {

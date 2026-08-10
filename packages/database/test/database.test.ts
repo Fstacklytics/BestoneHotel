@@ -16,7 +16,7 @@ test('isEncryptedPiiJsonEnvelope validates AES-256-GCM envelope shape', () => {
     keyVersion: 1,
     ivBase64: 'dGVzdGl2',
     ciphertextBase64: 'dGVzdGNpcGhlcg==',
-    authTagBase64: 'dGVzdHRhZw=='
+    authTagBase64: 'dGVzdHRhZw==',
   };
 
   assert.equal(isEncryptedPiiJsonEnvelope(validEnvelope), true);
@@ -36,7 +36,7 @@ test('PostgreSQL schema.sql executes cleanly and creates all tables and enums', 
   await db.exec(sql);
 
   const tablesResult = await db.query<{ table_name: string }>(
-    "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;"
+    "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;",
   );
   const tables = tablesResult.rows.map((r) => r.table_name);
 

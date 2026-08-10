@@ -9,7 +9,7 @@ const superAdminActions: ReadonlySet<AdminAction> = new Set([
   'inquiry:export',
   'inquiry:export-pii',
   'admin-user:manage',
-  'audit:read'
+  'audit:read',
 ]);
 
 const propertyOperationsActions: ReadonlySet<AdminAction> = new Set([
@@ -18,7 +18,7 @@ const propertyOperationsActions: ReadonlySet<AdminAction> = new Set([
   'inquiry:update-status',
   'inquiry:add-note',
   'inquiry:assign',
-  'inquiry:export'
+  'inquiry:export',
 ]);
 
 const contentEditorActions: ReadonlySet<AdminAction> = new Set([]);

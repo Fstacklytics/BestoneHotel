@@ -4,12 +4,14 @@ import type {
   GalleryCollectionSummary,
   PropertySummary,
   RoomSuiteSummary,
-  StorySummary
+  StorySummary,
 } from '@bestone/types';
 
 export function isPropertySummary(value: unknown): value is PropertySummary {
   const candidate = value as Partial<PropertySummary> | null;
-  return Boolean(candidate?.id && candidate.slug && candidate.displayName && candidate.visualIdentity);
+  return Boolean(
+    candidate?.id && candidate.slug && candidate.displayName && candidate.visualIdentity,
+  );
 }
 
 export function isRoomSuiteSummary(value: unknown): value is RoomSuiteSummary {
@@ -58,7 +60,9 @@ export function isExperienceSummary(value: unknown): value is ExperienceSummary 
 
 export function isGalleryCollectionSummary(value: unknown): value is GalleryCollectionSummary {
   const candidate = value as Partial<GalleryCollectionSummary> | null;
-  return Boolean(candidate?.id && candidate.propertySlug && candidate.title && Array.isArray(candidate.images));
+  return Boolean(
+    candidate?.id && candidate.propertySlug && candidate.title && Array.isArray(candidate.images),
+  );
 }
 
 export function filterDiningVenueSummaries(values: unknown[] | null): DiningVenueSummary[] | null {
@@ -77,7 +81,9 @@ export function filterExperienceSummaries(values: unknown[] | null): ExperienceS
   return values.filter(isExperienceSummary);
 }
 
-export function filterGalleryCollectionSummaries(values: unknown[] | null): GalleryCollectionSummary[] | null {
+export function filterGalleryCollectionSummaries(
+  values: unknown[] | null,
+): GalleryCollectionSummary[] | null {
   if (!values) {
     return null;
   }

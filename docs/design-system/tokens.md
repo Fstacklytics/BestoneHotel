@@ -26,17 +26,17 @@ The implementation uses it as a restrained luxury accent, not as a dominant inte
 
 ## Light Mode Tokens
 
-| Token | Role |
-|---|---|
-| `--color-surface` | Warm ivory page background. |
-| `--color-surface-elevated` | Cards and elevated surfaces. |
-| `--color-surface-subtle` | Quiet editorial panels. |
-| `--color-text-primary` | Espresso primary text. |
-| `--color-text-secondary` | Warm secondary text. |
-| `--color-accent` | Decorative copper accent. |
-| `--color-accent-readable` | Accessible bronze for text and controls. |
-| `--color-accent-soft` | Soft selected or highlighted state. |
-| `--color-border-subtle` | Hairlines and subtle dividers. |
+| Token                      | Role                                     |
+| -------------------------- | ---------------------------------------- |
+| `--color-surface`          | Warm ivory page background.              |
+| `--color-surface-elevated` | Cards and elevated surfaces.             |
+| `--color-surface-subtle`   | Quiet editorial panels.                  |
+| `--color-text-primary`     | Espresso primary text.                   |
+| `--color-text-secondary`   | Warm secondary text.                     |
+| `--color-accent`           | Decorative copper accent.                |
+| `--color-accent-readable`  | Accessible bronze for text and controls. |
+| `--color-accent-soft`      | Soft selected or highlighted state.      |
+| `--color-border-subtle`    | Hairlines and subtle dividers.           |
 
 ## Dark Mode Tokens
 
@@ -93,7 +93,7 @@ Key easing functions:
 Global reduced-motion handling is implemented with:
 
 ```css
-@media (prefers-reduced-motion: reduce)
+@media (prefers-reduced-motion: reduce);
 ```
 
 Animations and transitions are minimized for guests who request reduced motion.

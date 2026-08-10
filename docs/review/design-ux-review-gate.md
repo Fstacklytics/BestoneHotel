@@ -31,11 +31,11 @@ The review must confirm:
 
 ## Gate Outcome Options
 
-| Outcome | Meaning |
-|---|---|
-| Pass | Proceed to next phase. |
-| Conditional Pass | Proceed only after listed issues are resolved. |
-| Hold | Do not proceed; significant UX/security/scope issue exists. |
+| Outcome          | Meaning                                                     |
+| ---------------- | ----------------------------------------------------------- |
+| Pass             | Proceed to next phase.                                      |
+| Conditional Pass | Proceed only after listed issues are resolved.              |
+| Hold             | Do not proceed; significant UX/security/scope issue exists. |
 
 ## Current Automated Static Audit
 

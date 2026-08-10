@@ -12,13 +12,13 @@ This helper centralizes Cloudinary delivery URL generation so page components do
 
 ## Presets
 
-| Preset | Use |
-|---|---|
-| `hero` | Large cinematic hero images. |
-| `card` | Property, room, and story cards. |
-| `gallery` | Large gallery images. |
-| `thumbnail` | Small responsive thumbnails. |
-| `lqip` | Low-quality blur placeholders. |
+| Preset      | Use                              |
+| ----------- | -------------------------------- |
+| `hero`      | Large cinematic hero images.     |
+| `card`      | Property, room, and story cards. |
+| `gallery`   | Large gallery images.            |
+| `thumbnail` | Small responsive thumbnails.     |
+| `lqip`      | Low-quality blur placeholders.   |
 
 ## Future Integration
 

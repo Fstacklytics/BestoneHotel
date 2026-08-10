@@ -14,16 +14,16 @@ Bestone Phase 1 will implement a layered security model based on least privilege
 
 ## Trust Boundaries
 
-| Boundary | Trust Level | Controls |
-|---|---|---|
-| Public browser | Untrusted | Validation, CSRF, form intent, Turnstile, honeypot, rate limit. |
-| Public API routes | Semi-trusted server boundary | Input validation, rate limits, no privileged admin actions. |
-| Admin browser | Untrusted until authenticated | MFA, secure cookies, server-side RBAC. |
-| Admin server routes | Trusted only after mediation | Role checks, property checks, audit logs. |
-| CMS | Trusted for public content only | No guest PII, HMAC webhooks. |
-| Database | Sensitive operational store | Encryption, least-privilege access, auditing. |
-| Email provider | External processor | Minimal required PII, delivery logs. |
-| Cloudinary | Public media delivery | No PII assets. |
+| Boundary            | Trust Level                     | Controls                                                        |
+| ------------------- | ------------------------------- | --------------------------------------------------------------- |
+| Public browser      | Untrusted                       | Validation, CSRF, form intent, Turnstile, honeypot, rate limit. |
+| Public API routes   | Semi-trusted server boundary    | Input validation, rate limits, no privileged admin actions.     |
+| Admin browser       | Untrusted until authenticated   | MFA, secure cookies, server-side RBAC.                          |
+| Admin server routes | Trusted only after mediation    | Role checks, property checks, audit logs.                       |
+| CMS                 | Trusted for public content only | No guest PII, HMAC webhooks.                                    |
+| Database            | Sensitive operational store     | Encryption, least-privilege access, auditing.                   |
+| Email provider      | External processor              | Minimal required PII, delivery logs.                            |
+| Cloudinary          | Public media delivery           | No PII assets.                                                  |
 
 ## Authentication
 

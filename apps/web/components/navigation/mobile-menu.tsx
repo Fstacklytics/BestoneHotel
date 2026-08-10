@@ -8,7 +8,7 @@ const links = [
   { href: '/hotels', label: 'Hotels' },
   { href: '/stories', label: 'Stories' },
   { href: '/about', label: 'About' },
-  { href: '/reserve', label: 'Reserve' }
+  { href: '/reserve', label: 'Reserve' },
 ] as const;
 
 export function MobileMenu() {
@@ -33,7 +33,11 @@ export function MobileMenu() {
           className="fixed inset-0 z-50 bg-surface px-6 py-6 text-text-primary motion-safe:animate-[luxury-menu-in_420ms_var(--ease-luxury-enter)_both]"
         >
           <div className="flex items-center justify-between">
-            <Link href="/" onClick={() => setOpen(false)} className="font-display text-3xl tracking-[-0.03em]">
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              className="font-display text-3xl tracking-[-0.03em]"
+            >
               Bestone
             </Link>
             <button

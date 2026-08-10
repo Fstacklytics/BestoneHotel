@@ -13,7 +13,11 @@ interface SanityWebhookPayload {
   propertySlug?: string;
 }
 
-function verifyWebhookSignature(body: string, signature: string | null, secret: string | undefined): boolean {
+function verifyWebhookSignature(
+  body: string,
+  signature: string | null,
+  secret: string | undefined,
+): boolean {
   if (!secret || !signature) {
     return false;
   }

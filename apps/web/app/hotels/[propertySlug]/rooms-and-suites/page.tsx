@@ -5,11 +5,13 @@ import { getPropertyBySlug, getRoomsByPropertySlug } from '@/lib/services';
 
 export const revalidate = 120;
 
-export default async function RoomsPage({ params }: Readonly<{ params: { propertySlug: string } }>) {
+export default async function RoomsPage({
+  params,
+}: Readonly<{ params: { propertySlug: string } }>) {
   try {
     const [property, rooms] = await Promise.all([
       getPropertyBySlug(params.propertySlug),
-      getRoomsByPropertySlug(params.propertySlug)
+      getRoomsByPropertySlug(params.propertySlug),
     ]);
 
     return (
@@ -27,7 +29,10 @@ export default async function RoomsPage({ params }: Readonly<{ params: { propert
               ))}
             </div>
           ) : (
-            <EmptyState title="Rooms are being prepared" description="The property team is curating accommodation details for this page." />
+            <EmptyState
+              title="Rooms are being prepared"
+              description="The property team is curating accommodation details for this page."
+            />
           )}
         </section>
       </main>

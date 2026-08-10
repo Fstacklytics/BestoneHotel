@@ -12,14 +12,14 @@ This document defines the baseline HTTP security headers for the public and admi
 
 ## Baseline Headers
 
-| Header | Purpose |
-|---|---|
-| `X-Content-Type-Options: nosniff` | Prevent MIME sniffing. |
-| `X-Frame-Options: DENY` | Prevent clickjacking. |
-| `Referrer-Policy: strict-origin-when-cross-origin` | Reduce referrer leakage. |
-| `Strict-Transport-Security` | Enforce HTTPS in production. |
-| `Permissions-Policy` | Disable unused browser capabilities. |
-| `Content-Security-Policy` | Restrict executable and loadable resources. |
+| Header                                             | Purpose                                     |
+| -------------------------------------------------- | ------------------------------------------- |
+| `X-Content-Type-Options: nosniff`                  | Prevent MIME sniffing.                      |
+| `X-Frame-Options: DENY`                            | Prevent clickjacking.                       |
+| `Referrer-Policy: strict-origin-when-cross-origin` | Reduce referrer leakage.                    |
+| `Strict-Transport-Security`                        | Enforce HTTPS in production.                |
+| `Permissions-Policy`                               | Disable unused browser capabilities.        |
+| `Content-Security-Policy`                          | Restrict executable and loadable resources. |
 
 ## Admin-Specific Headers
 

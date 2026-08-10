@@ -1,6 +1,12 @@
 import { CtaLink } from './cta-link';
 
-export function ReserveCta({ propertySlug, roomSlug }: { propertySlug?: string; roomSlug?: string }) {
+export function ReserveCta({
+  propertySlug,
+  roomSlug,
+}: {
+  propertySlug?: string;
+  roomSlug?: string;
+}) {
   const href = propertySlug
     ? `/hotels/${propertySlug}/reserve${roomSlug ? `?room=${encodeURIComponent(roomSlug)}` : ''}`
     : '/reserve';
@@ -13,7 +19,8 @@ export function ReserveCta({ propertySlug, roomSlug }: { propertySlug?: string; 
           Begin a personal conversation with Bestone reservations.
         </h2>
         <p className="mt-5 max-w-2xl text-base leading-7 text-text-secondary">
-          Phase 1 captures secure manual inquiries only. Our team will confirm availability, rates, and tailored arrangements directly.
+          Phase 1 captures secure manual inquiries only. Our team will confirm availability, rates,
+          and tailored arrangements directly.
         </p>
         <div className="mt-8">
           <CtaLink href={href}>Submit Inquiry</CtaLink>

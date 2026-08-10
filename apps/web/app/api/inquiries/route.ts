@@ -11,10 +11,13 @@ import {
   hashUserAgent,
   normalizeForHmac,
   verifyCsrfTokenPair,
-  verifySignedFormIntent
+  verifySignedFormIntent,
 } from '@bestone/security/server';
 import { inquirySubmissionSchema } from '@bestone/validation';
-import { createHoneypotFieldName, isSuspiciouslyFastSubmission } from '@/lib/server/inquiry-form-security';
+import {
+  createHoneypotFieldName,
+  isSuspiciouslyFastSubmission,
+} from '@/lib/server/inquiry-form-security';
 import { checkInMemorySlidingWindowRateLimit } from '@/lib/server/in-memory-rate-limit';
 import { generateInquiryReference } from '@/lib/server/inquiry-reference';
 import { getClientIpAddress, isAllowedOrigin } from '@/lib/server/request-context';
@@ -42,7 +45,7 @@ function safeSpamSuccess() {
     {
       referenceNumber: generateInquiryReference(),
       status: 'submitted',
-      duplicate: false
+      duplicate: false,
     },
     { status: 200 },
   );
@@ -77,9 +80,11 @@ async function recordSpamSignal(input: {
       classification: input.classification,
       ...(input.sessionHash ? { sessionHash: input.sessionHash } : {}),
       ...(typeof input.timeOnPageMs === 'number' ? { timeOnPageMs: input.timeOnPageMs } : {}),
-      ...(typeof input.turnstileSuccess === 'boolean' ? { turnstileSuccess: input.turnstileSuccess } : {}),
+      ...(typeof input.turnstileSuccess === 'boolean'
+        ? { turnstileSuccess: input.turnstileSuccess }
+        : {}),
       ...(typeof input.riskScore === 'number' ? { riskScore: input.riskScore } : {}),
-      ...(input.metadata ? { metadata: input.metadata as Prisma.InputJsonValue } : {})
+      ...(input.metadata ? { metadata: input.metadata as Prisma.InputJsonValue } : {}),
     };
 
     await prisma.spamSignal.create({ data });
@@ -121,11 +126,14 @@ export async function POST(request: NextRequest) {
         ipAddressHash,
         rateLimitTriggered: true,
         classification: 'rate_limited',
-        metadata: { policy: inquiryRateLimitPolicies.byIp.name }
+        metadata: { policy: inquiryRateLimitPolicies.byIp.name },
       });
 
       return jsonError('Too many inquiry attempts. Please try again later.', 429, {
-        'Retry-After': Math.max(1, Math.ceil((ipRateLimit.resetAt.getTime() - Date.now()) / 1000)).toString()
+        'Retry-After': Math.max(
+          1,
+          Math.ceil((ipRateLimit.resetAt.getTime() - Date.now()) / 1000),
+        ).toString(),
       });
     }
 
@@ -135,11 +143,14 @@ export async function POST(request: NextRequest) {
       env.FORM_INTENT_HMAC_SECRET_BASE64,
       'FORM_INTENT_HMAC_SECRET_BASE64',
     );
-    const piiEncryptionKey = requireSecret(env.PII_ENCRYPTION_KEY_BASE64, 'PII_ENCRYPTION_KEY_BASE64');
+    const piiEncryptionKey = requireSecret(
+      env.PII_ENCRYPTION_KEY_BASE64,
+      'PII_ENCRYPTION_KEY_BASE64',
+    );
 
     const submittedFormIntent = typeof body.formIntent === 'string' ? body.formIntent : '';
     const verifiedIntent = verifySignedFormIntent(submittedFormIntent, {
-      keyBase64: formIntentSecret
+      keyBase64: formIntentSecret,
     });
 
     if (!verifiedIntent.ok || verifiedIntent.payload.routeContext !== 'inquiry') {
@@ -147,7 +158,7 @@ export async function POST(request: NextRequest) {
     }
 
     const expectedHoneypotFieldName = createHoneypotFieldName(verifiedIntent.payload, {
-      keyBase64: formIntentSecret
+      keyBase64: formIntentSecret,
     });
     const honeypotValue = body[expectedHoneypotFieldName];
     const timeOnPageMs = Date.now() - verifiedIntent.payload.issuedAt;
@@ -155,11 +166,13 @@ export async function POST(request: NextRequest) {
     if (typeof honeypotValue === 'string' && honeypotValue.length > 0) {
       await recordSpamSignal({
         ipAddressHash,
-        ...(verifiedIntent.payload.sessionHash ? { sessionHash: verifiedIntent.payload.sessionHash } : {}),
+        ...(verifiedIntent.payload.sessionHash
+          ? { sessionHash: verifiedIntent.payload.sessionHash }
+          : {}),
         honeypotTriggered: true,
         timeOnPageMs,
         riskScore: 99,
-        classification: 'honeypot'
+        classification: 'honeypot',
       });
       return safeSpamSuccess();
     }
@@ -167,10 +180,12 @@ export async function POST(request: NextRequest) {
     if (isSuspiciouslyFastSubmission(verifiedIntent.payload.issuedAt)) {
       await recordSpamSignal({
         ipAddressHash,
-        ...(verifiedIntent.payload.sessionHash ? { sessionHash: verifiedIntent.payload.sessionHash } : {}),
+        ...(verifiedIntent.payload.sessionHash
+          ? { sessionHash: verifiedIntent.payload.sessionHash }
+          : {}),
         timeOnPageMs,
         riskScore: 80,
-        classification: 'too_fast'
+        classification: 'too_fast',
       });
       return safeSpamSuccess();
     }
@@ -205,7 +220,7 @@ export async function POST(request: NextRequest) {
         sessionHash,
         rateLimitTriggered: true,
         classification: 'session_rate_limited',
-        metadata: { policy: inquiryRateLimitPolicies.bySession.name }
+        metadata: { policy: inquiryRateLimitPolicies.bySession.name },
       });
       return jsonError('Too many inquiry attempts. Please try again later.', 429);
     }
@@ -217,7 +232,7 @@ export async function POST(request: NextRequest) {
         {
           token: data.turnstileToken,
           remoteIp: ipAddress,
-          expectedAction: 'inquiry_submit'
+          expectedAction: 'inquiry_submit',
         },
         env.TURNSTILE_SECRET_KEY || undefined,
       );
@@ -230,7 +245,7 @@ export async function POST(request: NextRequest) {
           turnstileSuccess: false,
           riskScore: 75,
           classification: 'turnstile_failed',
-          metadata: { errorCodes: verification.errorCodes }
+          metadata: { errorCodes: verification.errorCodes },
         });
         return safeSpamSuccess();
       }
@@ -240,7 +255,7 @@ export async function POST(request: NextRequest) {
         sessionHash,
         turnstileSuccess: false,
         riskScore: 65,
-        classification: 'turnstile_missing'
+        classification: 'turnstile_missing',
       });
       return safeSpamSuccess();
     }
@@ -248,7 +263,7 @@ export async function POST(request: NextRequest) {
     const normalizedEmail = normalizeForHmac(data.guest.email);
     const guestEmailHmac = createSha256Hmac(normalizedEmail, { keyBase64: hmacPepper });
     const guestLastNameHmac = createSha256Hmac(normalizeForHmac(data.guest.lastName), {
-      keyBase64: hmacPepper
+      keyBase64: hmacPepper,
     });
     const emailRateLimit = checkInMemorySlidingWindowRateLimit(
       guestEmailHmac,
@@ -261,7 +276,7 @@ export async function POST(request: NextRequest) {
         sessionHash,
         rateLimitTriggered: true,
         classification: 'email_rate_limited',
-        metadata: { policy: inquiryRateLimitPolicies.byEmailHmac.name }
+        metadata: { policy: inquiryRateLimitPolicies.byEmailHmac.name },
       });
       return jsonError('Too many inquiry attempts. Please try again later.', 429);
     }
@@ -271,10 +286,10 @@ export async function POST(request: NextRequest) {
         id: data.propertyId,
         isActive: true,
         operationalConfig: {
-          inquiryEnabled: true
-        }
+          inquiryEnabled: true,
+        },
       },
-      include: { operationalConfig: true }
+      include: { operationalConfig: true },
     });
 
     if (!property) {
@@ -287,14 +302,14 @@ export async function POST(request: NextRequest) {
         propertyId: data.propertyId,
         checkInDate: new Date(`${data.stayDetails.checkInDate}T00:00:00.000Z`),
         submittedAt: {
-          gte: new Date(Date.now() - 24 * 60 * 60 * 1000)
-        }
+          gte: new Date(Date.now() - 24 * 60 * 60 * 1000),
+        },
       },
       select: {
         id: true,
         referenceNumber: true,
-        status: true
-      }
+        status: true,
+      },
     });
 
     if (duplicate) {
@@ -307,14 +322,14 @@ export async function POST(request: NextRequest) {
           propertyId: data.propertyId,
           inquiryId: duplicate.id,
           ipAddressHash,
-          metadata: { status: duplicate.status }
-        }
+          metadata: { status: duplicate.status },
+        },
       });
 
       return NextResponse.json({
         referenceNumber: duplicate.referenceNumber,
         status: duplicate.status,
-        duplicate: true
+        duplicate: true,
       });
     }
 
@@ -326,7 +341,7 @@ export async function POST(request: NextRequest) {
 
     const encryptionKeyMaterial = {
       keyBase64: piiEncryptionKey,
-      version: env.PII_ENCRYPTION_KEY_VERSION
+      version: env.PII_ENCRYPTION_KEY_VERSION,
     };
     const referenceNumber = generateInquiryReference();
     const now = new Date();
@@ -338,10 +353,16 @@ export async function POST(request: NextRequest) {
         targetRoomName: data.targetRoomName ?? null,
         status: 'submitted',
         channel: 'web_form',
-        guestFirstNameEncrypted: toPrismaJson(encryptPii(data.guest.firstName, encryptionKeyMaterial)),
-        guestLastNameEncrypted: toPrismaJson(encryptPii(data.guest.lastName, encryptionKeyMaterial)),
+        guestFirstNameEncrypted: toPrismaJson(
+          encryptPii(data.guest.firstName, encryptionKeyMaterial),
+        ),
+        guestLastNameEncrypted: toPrismaJson(
+          encryptPii(data.guest.lastName, encryptionKeyMaterial),
+        ),
         guestEmailEncrypted: toPrismaJson(encryptPii(data.guest.email, encryptionKeyMaterial)),
-        guestPhoneEncrypted: data.guest.phone ? toPrismaJson(encryptPii(data.guest.phone, encryptionKeyMaterial)) : Prisma.JsonNull,
+        guestPhoneEncrypted: data.guest.phone
+          ? toPrismaJson(encryptPii(data.guest.phone, encryptionKeyMaterial))
+          : Prisma.JsonNull,
         guestEmailHmac,
         guestLastNameHmac,
         guestCountry: data.guest.countryCode,
@@ -372,8 +393,8 @@ export async function POST(request: NextRequest) {
           create: {
             nextStatus: 'submitted',
             actorType: 'system',
-            reason: 'Inquiry submitted through secure public form.'
-          }
+            reason: 'Inquiry submitted through secure public form.',
+          },
         },
         auditLogs: {
           create: {
@@ -385,9 +406,9 @@ export async function POST(request: NextRequest) {
             metadata: {
               channel: 'web_form',
               turnstileSuccess,
-              timeOnPageMs
-            }
-          }
+              timeOnPageMs,
+            },
+          },
         },
         emailNotifications: {
           create: [
@@ -395,29 +416,29 @@ export async function POST(request: NextRequest) {
               recipientType: 'guest',
               recipientEmail: data.guest.email,
               templateKey: 'guest-inquiry-confirmation',
-              status: 'queued'
+              status: 'queued',
             },
             {
               recipientType: 'staff',
               recipientEmail: env.RESEND_FROM_EMAIL || 'reservations@bestone.example',
               templateKey: 'staff-inquiry-notification',
-              status: 'queued'
-            }
-          ]
-        }
+              status: 'queued',
+            },
+          ],
+        },
       },
       select: {
         id: true,
         referenceNumber: true,
-        status: true
-      }
+        status: true,
+      },
     });
 
     return NextResponse.json(
       {
         referenceNumber: inquiry.referenceNumber,
         status: inquiry.status,
-        duplicate: false
+        duplicate: false,
       },
       { status: 201 },
     );
@@ -425,7 +446,7 @@ export async function POST(request: NextRequest) {
     await recordSpamSignal({
       ipAddressHash,
       classification: 'server_error',
-      metadata: { name: error instanceof Error ? error.name : 'UnknownError' }
+      metadata: { name: error instanceof Error ? error.name : 'UnknownError' },
     });
 
     return jsonError(

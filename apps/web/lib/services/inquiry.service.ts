@@ -17,6 +17,6 @@ export async function submitMockInquiry(
   return {
     referenceNumber: `BES-${year}-${deterministicFragment}`,
     status: 'submitted',
-    duplicate: false
+    duplicate: false,
   };
 }

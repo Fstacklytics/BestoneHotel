@@ -6,10 +6,20 @@ export type CtaLinkTone = 'primary' | 'secondary' | 'ghost';
 const toneClasses: Record<CtaLinkTone, string> = {
   primary: 'border-accent-readable bg-accent-readable text-white hover:bg-accent',
   secondary: 'border-border-subtle bg-transparent text-text-primary hover:border-accent-readable',
-  ghost: 'border-transparent bg-transparent text-text-secondary hover:text-accent-readable'
+  ghost: 'border-transparent bg-transparent text-text-secondary hover:text-accent-readable',
 };
 
-export function CtaLink({ href, tone = 'primary', children, className = '' }: { href: string; tone?: CtaLinkTone; children: ReactNode; className?: string }) {
+export function CtaLink({
+  href,
+  tone = 'primary',
+  children,
+  className = '',
+}: {
+  href: string;
+  tone?: CtaLinkTone;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <Link
       href={href}

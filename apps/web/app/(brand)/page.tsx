@@ -22,11 +22,14 @@ export default async function HomePage() {
             A quieter expression of luxury hospitality.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-text-secondary">
-            A premium collection of deeply personal hotels, shaped by place, ritual, and the kind of service that does not announce itself.
+            A premium collection of deeply personal hotels, shaped by place, ritual, and the kind of
+            service that does not announce itself.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <CtaLink href="/collection">Explore the Collection</CtaLink>
-            <CtaLink href="/reserve" tone="secondary">Reserve a Stay</CtaLink>
+            <CtaLink href="/reserve" tone="secondary">
+              Reserve a Stay
+            </CtaLink>
           </div>
         </div>
       </section>

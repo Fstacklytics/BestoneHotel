@@ -12,8 +12,8 @@ export function useMockAuth(role: AdminProfile['role'] = 'super_admin') {
       user: {
         id: `mock-${role}`,
         displayName: role === 'super_admin' ? 'Amara Njoroge' : 'Bestone Team Member',
-        role
-      }
+        role,
+      },
     }),
     [role],
   );

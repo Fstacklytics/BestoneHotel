@@ -4,10 +4,10 @@
 
 Both apps build successfully.
 
-| App | Build Status |
-|---|---|
-| Web | Passed |
-| Admin | Passed |
+| App   | Build Status |
+| ----- | ------------ |
+| Web   | Passed       |
+| Admin | Passed       |
 
 ## Current Bundle Observations
 
@@ -26,12 +26,12 @@ Current web route first-load JS is approximately within early MVP expectations. 
 
 ## Core Web Vitals Targets
 
-| Metric | Target |
-|---|---:|
-| LCP | < 1.8s target after media integration |
-| CLS | < 0.05 |
-| INP | < 100ms target |
-| Lighthouse Performance | 95+ target public routes |
+| Metric                 |                                Target |
+| ---------------------- | ------------------------------------: |
+| LCP                    | < 1.8s target after media integration |
+| CLS                    |                                < 0.05 |
+| INP                    |                        < 100ms target |
+| Lighthouse Performance |              95+ target public routes |
 
 ## Quality Tasks
 

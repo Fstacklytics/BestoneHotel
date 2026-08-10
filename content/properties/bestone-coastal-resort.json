@@ -11,8 +11,17 @@
   "currency": "USD",
   "heroImage": "/uploads/coastal-hero.jpg",
   "amenities": [
-    { "label": "Private Dhow Cruises", "description": "Sunset sailing across archipelago channels" },
-    { "label": "Direct Beach Access", "description": "Secluded coral sand beaches and private cabanas" },
-    { "label": "Seafood Cellar & Grill", "description": "Daily catches prepared with coastal spices" }
+    {
+      "label": "Private Dhow Cruises",
+      "description": "Sunset sailing across archipelago channels"
+    },
+    {
+      "label": "Direct Beach Access",
+      "description": "Secluded coral sand beaches and private cabanas"
+    },
+    {
+      "label": "Seafood Cellar & Grill",
+      "description": "Daily catches prepared with coastal spices"
+    }
   ]
 }

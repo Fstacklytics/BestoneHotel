@@ -21,7 +21,11 @@ console.log('Applying database schema and migrations...');
 
 let applied = false;
 
-if (databaseUrl && !databaseUrl.includes('localhost:5432') && !databaseUrl.includes('127.0.0.1:5432')) {
+if (
+  databaseUrl &&
+  !databaseUrl.includes('localhost:5432') &&
+  !databaseUrl.includes('127.0.0.1:5432')
+) {
   try {
     const client = new pg.Client({ connectionString: databaseUrl });
     await client.connect();
@@ -30,14 +34,18 @@ if (databaseUrl && !databaseUrl.includes('localhost:5432') && !databaseUrl.inclu
     console.log('✔ Migrations applied successfully to remote database via DATABASE_URL.');
     applied = true;
   } catch (err) {
-    console.warn(`Remote database connection failed (${err.message}). Falling back to local embedded Postgres.`);
+    console.warn(
+      `Remote database connection failed (${err.message}). Falling back to local embedded Postgres.`,
+    );
   }
 }
 
 if (!applied) {
   // Try connecting to running local Postgres server on port 5432 first
   try {
-    const client = new pg.Client({ connectionString: databaseUrl || 'postgresql://postgres:postgres@localhost:5432/bestone' });
+    const client = new pg.Client({
+      connectionString: databaseUrl || 'postgresql://postgres:postgres@localhost:5432/bestone',
+    });
     await client.connect();
     await client.query(sql);
     await client.end();

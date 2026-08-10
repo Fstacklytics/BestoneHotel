@@ -15,7 +15,7 @@ export class PropertyRepository {
   async findBySlug(slug: string) {
     return this.db.property.findUnique({
       where: { slug },
-      include: { operationalConfig: true }
+      include: { operationalConfig: true },
     });
   }
 
@@ -25,10 +25,10 @@ export class PropertyRepository {
         id: propertyId,
         isActive: true,
         operationalConfig: {
-          inquiryEnabled: true
-        }
+          inquiryEnabled: true,
+        },
       },
-      include: { operationalConfig: true }
+      include: { operationalConfig: true },
     });
   }
 
@@ -41,7 +41,7 @@ export class PropertyRepository {
         status: input.status,
         timezone: input.timezone,
         currency: input.currency,
-        isActive: input.status !== 'archived'
+        isActive: input.status !== 'archived',
       },
       create: {
         sanityId: input.sanityId,
@@ -53,10 +53,10 @@ export class PropertyRepository {
         operationalConfig: {
           create: {
             inquiryEnabled: input.status === 'active',
-            defaultResponseHours: 24
-          }
-        }
-      }
+            defaultResponseHours: 24,
+          },
+        },
+      },
     });
   }
 }

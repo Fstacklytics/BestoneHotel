@@ -6,8 +6,8 @@ const footerGroups = [
     links: [
       { href: '/collection', label: 'All Properties' },
       { href: '/stories', label: 'Stories' },
-      { href: '/reserve', label: 'Reserve' }
-    ]
+      { href: '/reserve', label: 'Reserve' },
+    ],
   },
   {
     title: 'Bestone',
@@ -15,8 +15,8 @@ const footerGroups = [
       { href: '/about', label: 'About' },
       { href: '/press', label: 'Press' },
       { href: '/careers', label: 'Careers' },
-      { href: '/contact', label: 'Contact' }
-    ]
+      { href: '/contact', label: 'Contact' },
+    ],
   },
   {
     title: 'Legal',
@@ -24,9 +24,9 @@ const footerGroups = [
       { href: '/privacy', label: 'Privacy' },
       { href: '/terms', label: 'Terms' },
       { href: '/cookies', label: 'Cookies' },
-      { href: '/accessibility', label: 'Accessibility' }
-    ]
-  }
+      { href: '/accessibility', label: 'Accessibility' },
+    ],
+  },
 ] as const;
 
 export function SiteFooter() {
@@ -36,7 +36,8 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-4xl tracking-[-0.03em] text-text-primary">Bestone</p>
           <p className="mt-5 max-w-md text-base leading-7 text-text-secondary">
-            A premium collection of deeply personal hotels, shaped by place, ritual, and quiet service.
+            A premium collection of deeply personal hotels, shaped by place, ritual, and quiet
+            service.
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-3">
@@ -48,7 +49,10 @@ export function SiteFooter() {
               <ul className="space-y-3">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link className="text-sm text-text-secondary hover:text-accent-readable" href={link.href}>
+                    <Link
+                      className="text-sm text-text-secondary hover:text-accent-readable"
+                      href={link.href}
+                    >
                       {link.label}
                     </Link>
                   </li>

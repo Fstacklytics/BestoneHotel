@@ -29,12 +29,12 @@ Supported signature headers:
 
 The webhook revalidates based on Sanity document type:
 
-| Type | Behavior |
-|---|---|
-| `brandSettings` | Homepage, collection, hotels index. |
-| `property` | Homepage, collection, hotels index, property routes. |
-| `roomSuite` | Property landing and room catalog. |
-| `story` | Homepage, stories index, story detail. |
+| Type                           | Behavior                                                   |
+| ------------------------------ | ---------------------------------------------------------- |
+| `brandSettings`                | Homepage, collection, hotels index.                        |
+| `property`                     | Homepage, collection, hotels index, property routes.       |
+| `roomSuite`                    | Property landing and room catalog.                         |
+| `story`                        | Homepage, stories index, story detail.                     |
 | Property-scoped offering types | Property landing and relevant content through content tag. |
 
 ## No-IBE Boundary

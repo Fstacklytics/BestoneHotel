@@ -9,14 +9,21 @@ export default function LoginPage() {
       <Card className="w-full max-w-lg space-y-8 p-8 md:p-10">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-accent-readable">Bestone Admin</p>
-          <h1 className="mt-4 font-display text-5xl tracking-[-0.04em] text-text-primary">Secure sign in.</h1>
+          <h1 className="mt-4 font-display text-5xl tracking-[-0.04em] text-text-primary">
+            Secure sign in.
+          </h1>
           <p className="mt-4 text-base leading-7 text-text-secondary">
-            Admin authentication will use Supabase Auth with MFA. This is the operational login scaffold.
+            Admin authentication will use Supabase Auth with MFA. This is the operational login
+            scaffold.
           </p>
         </div>
         <div className="space-y-5">
-          <Field label="Email" htmlFor="email"><Input id="email" type="email" placeholder="name@bestone.example" /></Field>
-          <Field label="Password" htmlFor="password"><Input id="password" type="password" /></Field>
+          <Field label="Email" htmlFor="email">
+            <Input id="email" type="email" placeholder="name@bestone.example" />
+          </Field>
+          <Field label="Password" htmlFor="password">
+            <Input id="password" type="password" />
+          </Field>
         </div>
       </Card>
     </main>

@@ -5,9 +5,9 @@ import './globals.css';
 export const metadata: Metadata = {
   title: {
     default: 'Bestone Hotel',
-    template: '%s | Bestone Hotel'
+    template: '%s | Bestone Hotel',
   },
-  description: 'A premium multi-property luxury hospitality collection.'
+  description: 'A premium multi-property luxury hospitality collection.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

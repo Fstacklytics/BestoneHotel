@@ -13,7 +13,7 @@ export class AdminRepository {
   async findProfileBySupabaseUserId(supabaseUserId: string) {
     return this.db.adminUserProfile.findUnique({
       where: { supabaseUserId },
-      include: { propertyAccess: true }
+      include: { propertyAccess: true },
     });
   }
 
@@ -23,8 +23,8 @@ export class AdminRepository {
         supabaseUserId: input.supabaseUserId,
         email: input.email,
         displayName: input.displayName,
-        role: input.role
-      }
+        role: input.role,
+      },
     });
   }
 
@@ -32,7 +32,7 @@ export class AdminRepository {
     return this.db.propertyAdminAccess.upsert({
       where: { adminUserId_propertyId: { adminUserId, propertyId } },
       update: {},
-      create: { adminUserId, propertyId }
+      create: { adminUserId, propertyId },
     });
   }
 }

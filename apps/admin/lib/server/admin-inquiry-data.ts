@@ -3,16 +3,18 @@ import { prisma } from '@bestone/database';
 import type { AdminProfile } from '@bestone/types';
 import type { AdminInquiryListItem } from '../types/admin-inquiry';
 
-export async function listPrismaAdminInquiries(profile: AdminProfile): Promise<AdminInquiryListItem[]> {
+export async function listPrismaAdminInquiries(
+  profile: AdminProfile,
+): Promise<AdminInquiryListItem[]> {
   const propertyFilter = profile.role === 'super_admin' ? undefined : profile.assignedPropertyIds;
 
   const inquiries = await prisma.reservationInquiry.findMany({
     where: {
-      ...(propertyFilter ? { propertyId: { in: propertyFilter } } : {})
+      ...(propertyFilter ? { propertyId: { in: propertyFilter } } : {}),
     },
     include: { property: true },
     orderBy: { submittedAt: 'desc' },
-    take: 100
+    take: 100,
   });
 
   return inquiries
@@ -31,6 +33,6 @@ export async function listPrismaAdminInquiries(profile: AdminProfile): Promise<A
       adults: inquiry.adults,
       children: inquiry.children,
       submittedAt: inquiry.submittedAt.toISOString(),
-      ...(inquiry.assignedToAdminUserId ? { assignedToDisplayName: 'Assigned agent' } : {})
+      ...(inquiry.assignedToAdminUserId ? { assignedToDisplayName: 'Assigned agent' } : {}),
     }));
 }

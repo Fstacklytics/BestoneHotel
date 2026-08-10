@@ -12,7 +12,7 @@ export const stayDetailsSchema = z
     specialOccasion: z.string().max(100).optional(),
     specialRequests: z.string().max(2000).optional(),
     budgetIndicator: z.string().max(100).optional(),
-    packageInterest: z.array(z.string().max(100)).max(10).default([])
+    packageInterest: z.array(z.string().max(100)).max(10).default([]),
   })
   .superRefine((value, context) => {
     const checkIn = new Date(`${value.checkInDate}T00:00:00.000Z`);
@@ -27,7 +27,7 @@ export const stayDetailsSchema = z
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['checkOutDate'],
-        message: 'Departure must be after arrival.'
+        message: 'Departure must be after arrival.',
       });
     }
 
@@ -35,7 +35,7 @@ export const stayDetailsSchema = z
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['childrenAges'],
-        message: 'Children ages must match the number of children.'
+        message: 'Children ages must match the number of children.',
       });
     }
   });
@@ -43,11 +43,19 @@ export const stayDetailsSchema = z
 export const guestInquiryProfileSchema = z.object({
   firstName: z.string().trim().min(1).max(100),
   lastName: z.string().trim().min(1).max(100),
-  email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
+  email: z
+    .string()
+    .trim()
+    .email()
+    .max(254)
+    .transform((value) => value.toLowerCase()),
   phone: z.string().trim().min(7).max(30).optional(),
-  countryCode: z.string().length(2).transform((value) => value.toUpperCase()),
+  countryCode: z
+    .string()
+    .length(2)
+    .transform((value) => value.toUpperCase()),
   preferredContactMethod: preferredContactMethodSchema,
-  preferredContactTime: z.string().trim().max(100).optional()
+  preferredContactTime: z.string().trim().max(100).optional(),
 });
 
 export const inquirySubmissionSchema = z.object({
@@ -61,7 +69,7 @@ export const inquirySubmissionSchema = z.object({
   formIntent: z.string().min(32),
   csrfToken: z.string().min(32),
   turnstileToken: z.string().min(1).optional(),
-  honeypot: z.string().max(0).default('')
+  honeypot: z.string().max(0).default(''),
 });
 
 export type InquirySubmissionInput = z.infer<typeof inquirySubmissionSchema>;

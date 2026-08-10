@@ -24,7 +24,10 @@ export type VerifyFormIntentResult =
   | { ok: true; payload: FormIntentPayload }
   | { ok: false; reason: 'malformed' | 'invalid_signature' | 'expired' | 'not_yet_valid' };
 
-export function createSignedFormIntent(input: CreateFormIntentInput, keyMaterial: HmacKeyMaterial): string {
+export function createSignedFormIntent(
+  input: CreateFormIntentInput,
+  keyMaterial: HmacKeyMaterial,
+): string {
   const issuedAt = Date.now();
   const payload: FormIntentPayload = {
     nonce: randomUUID(),
@@ -33,7 +36,7 @@ export function createSignedFormIntent(input: CreateFormIntentInput, keyMaterial
     routeContext: input.routeContext,
     ...(input.propertySlug ? { propertySlug: input.propertySlug } : {}),
     ...(input.roomSlug ? { roomSlug: input.roomSlug } : {}),
-    ...(input.sessionHash ? { sessionHash: input.sessionHash } : {})
+    ...(input.sessionHash ? { sessionHash: input.sessionHash } : {}),
   };
 
   const encodedPayload = toBase64Url(Buffer.from(JSON.stringify(payload), 'utf8'));

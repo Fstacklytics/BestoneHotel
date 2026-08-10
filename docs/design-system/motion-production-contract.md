@@ -33,13 +33,13 @@ The `Reveal` component uses IntersectionObserver and respects `prefers-reduced-m
 
 ## Motion Tokens
 
-| Token | Duration | Easing | Use |
-|---|---:|---|---|
-| Precise | 180–220ms | `cubic-bezier(0.33, 1, 0.68, 1)` | Form focus, small state changes |
-| Calm | 280–340ms | `cubic-bezier(0.22, 0.61, 0.36, 1)` | Buttons, nav hover |
-| Editorial | 480–580ms | `cubic-bezier(0.16, 1, 0.3, 1)` | Menus, card treatments |
-| Cinematic | 700–900ms | `cubic-bezier(0.19, 1, 0.22, 1)` | Hero and section reveal |
-| Exit | 220–320ms | `cubic-bezier(0.7, 0, 0.84, 0)` | Overlay close |
+| Token     |  Duration | Easing                              | Use                             |
+| --------- | --------: | ----------------------------------- | ------------------------------- |
+| Precise   | 180–220ms | `cubic-bezier(0.33, 1, 0.68, 1)`    | Form focus, small state changes |
+| Calm      | 280–340ms | `cubic-bezier(0.22, 0.61, 0.36, 1)` | Buttons, nav hover              |
+| Editorial | 480–580ms | `cubic-bezier(0.16, 1, 0.3, 1)`     | Menus, card treatments          |
+| Cinematic | 700–900ms | `cubic-bezier(0.19, 1, 0.22, 1)`    | Hero and section reveal         |
+| Exit      | 220–320ms | `cubic-bezier(0.7, 0, 0.84, 0)`     | Overlay close                   |
 
 ## Required Interactions
 

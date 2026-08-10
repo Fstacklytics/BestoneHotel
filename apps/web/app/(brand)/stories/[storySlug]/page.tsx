@@ -4,7 +4,9 @@ import { getStoryBySlug } from '@/lib/services';
 
 export const revalidate = 300;
 
-export default async function StoryDetailPage({ params }: Readonly<{ params: { storySlug: string } }>) {
+export default async function StoryDetailPage({
+  params,
+}: Readonly<{ params: { storySlug: string } }>) {
   try {
     const story = await getStoryBySlug(params.storySlug);
 

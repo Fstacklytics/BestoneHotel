@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { MobileMenu } from '@/components/navigation/mobile-menu';
 
-
 const primaryLinks = [
   { href: '/collection', label: 'Collection' },
   { href: '/hotels', label: 'Hotels' },
   { href: '/stories', label: 'Stories' },
-  { href: '/about', label: 'About' }
+  { href: '/about', label: 'About' },
 ] as const;
 
 export function SiteHeader() {
@@ -28,7 +27,12 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="hidden md:block">
-          <Link href="/reserve" className="inline-flex min-h-10 items-center justify-center border border-border-subtle px-4 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-text-primary transition-colors duration-300 ease-luxury-shift hover:border-accent-readable">Reserve</Link>
+          <Link
+            href="/reserve"
+            className="inline-flex min-h-10 items-center justify-center border border-border-subtle px-4 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-text-primary transition-colors duration-300 ease-luxury-shift hover:border-accent-readable"
+          >
+            Reserve
+          </Link>
         </div>
         <MobileMenu />
       </div>

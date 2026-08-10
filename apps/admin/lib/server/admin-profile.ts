@@ -6,7 +6,7 @@ export async function getAdminProfileBySupabaseUserId(
 ): Promise<AdminProfile | null> {
   const profile = await prisma.adminUserProfile.findUnique({
     where: { supabaseUserId },
-    include: { propertyAccess: true }
+    include: { propertyAccess: true },
   });
 
   if (!profile) {
@@ -20,6 +20,6 @@ export async function getAdminProfileBySupabaseUserId(
     displayName: profile.displayName,
     role: profile.role,
     isActive: profile.isActive,
-    assignedPropertyIds: profile.propertyAccess.map((access) => access.propertyId)
+    assignedPropertyIds: profile.propertyAccess.map((access) => access.propertyId),
   };
 }

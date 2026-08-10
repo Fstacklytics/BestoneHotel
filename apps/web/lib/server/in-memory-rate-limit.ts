@@ -27,7 +27,7 @@ export function checkInMemorySlidingWindowRateLimit(
     return {
       allowed: false,
       remaining: 0,
-      resetAt: new Date(oldestAttempt + policy.windowMs)
+      resetAt: new Date(oldestAttempt + policy.windowMs),
     };
   }
 
@@ -37,6 +37,6 @@ export function checkInMemorySlidingWindowRateLimit(
   return {
     allowed: true,
     remaining: policy.maxAttempts - activeAttempts.length,
-    resetAt: new Date(now + policy.windowMs)
+    resetAt: new Date(now + policy.windowMs),
   };
 }
